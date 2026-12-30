@@ -384,6 +384,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/SelfAppSeam.lean` - The selfApp bottom sits at the μ=ν seam, not on either branch
 - `ZeroParadox/Multihomed/SelfClosureObstruction.lean` - Self-Closure Obstructions: the wall-side mirror of the diagonal fixed point
 - `ZeroParadox/Multihomed/SeparatedSuccession.lean` - The type bridge: a separated succession as an interface, with two known implementations
+- `ZeroParadox/Multihomed/SlowOrbit.lean` - How slowly an orbit in `ℚ_[p]` tends to a fixed point
+  - ride-along docs: `ZeroParadox/Multihomed/SlowOrbit.md` - SlowOrbit: how slowly an orbit in `ℚ_[p]` tends to a fixed point
 - `ZeroParadox/Multihomed/SnapFrameChange.lean` - The tower limit's two chart-readings: ⊥ and ∞ are two charts, swapped by `rInv`
   - ride-along docs: `ZeroParadox/Multihomed/SnapFrameChange.md` - SnapFrameChange — the tower limit's two chart-readings
 - `ZeroParadox/Multihomed/SpanObstruction.lean` - The #1↔#3 cross-root obstruction under a SPAN (THIN-BUT-HONEST)

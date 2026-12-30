@@ -88,6 +88,7 @@ import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import ZeroParadox.Multihomed.ThreeMotions
 import ZeroParadox.Multihomed.ScaleTrades
+import ZeroParadox.Multihomed.SlowOrbit
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5781,6 +5782,9 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.ContractingMultiplierConj.expansion_conj_iff -- Statement: by homeomorphisms of all of `ℚ_[p]`: for `1 < ‖c‖` and any `d`, `x ↦ c x` and `x ↦ d x` are conjugate iff `1 < ‖d‖`; on `ℚ_[p]` no contraction is conjugate to an expansion (an `example`)
 #check @ZeroParadox.ContractingMultiplierConj.scaleConj_iff_of_norm_ne_one -- Statement: on `OnePoint ℚ_[p]`, for `‖c‖ ≠ 1`, `×c` and `×d` are conjugate iff `‖d‖ ≠ 1`: one class (`onePointInvHomeo` carries `×c` to `×c⁻¹`, `lm_onePointInv_conj_scale`); the `HomeoIso` form is `homeoIso_padic_of_norm_ne_one`; `scaleConj_of_norm_ne_one` is the "if" half at `p = 2` (an `example`)
 #check @ZeroParadox.ContractingMultiplierConj.scale_north_south_iff -- Statement: on `OnePoint K`, `K` any normed field: `‖c‖ < 1` iff, for each neighbourhood of `∞` and each of `0` of `K`, every late power of `×c` carries the complement of the first into the second, and that of `×c⁻¹` the reverse, at the same exponent, how late depending on the two; `1 < ‖c‖` iff the same with `0` of `K` and `∞` exchanged (`scale_south_north_iff`). Known for `K` with compact closed balls (Lonjou, Przytycki, Urech, arXiv:2307.01334v2, p. 11)
+#check @ZeroParadox.SlowOrbit.geometric_of_hasDerivAt -- Statement: over a nontrivially normed field with ultrametric distance, if a map fixes `0` and has a derivative there, every orbit that tends to `0` has norm at most `C * r ^ n` for some `r < 1`; CONTROL over `ℝ`, `x ↦ x / (1 + x)`, derivative 1 at `0`, sends 1 to `1 / (n + 1)` after `n` steps (`real_orbit`)
+#check @ZeroParadox.SlowOrbit.not_slow_of_norm_rule -- Statement: if the norm of the image depends only on the norm, no orbit in `ℚ_[p]` tends to `0` with norm at least `c / (n + 1)` at every step
+#check @ZeroParadox.SlowOrbit.slowHomeo_rate -- Statement: for every prime `p`, a homeomorphism of `ℚ_[p]` that fixes `0` and whose orbit of 1 has norm between `1 / (n + 1)` and `p / (n + 1)`; it is not differentiable at `0` (`slowHomeo_not_differentiableAt`)
 #check @ZeroParadox.ContractingMultiplierConj.exists_untwist -- Statement: for a homeomorphism `T` of `X`, `(n, x) ↦ (n + 1, x)` and `(n, x) ↦ (n + 1, T x)` are conjugate on `ℤ × X`, by `(n, x) ↦ (n, (T ^ n) x)`; CONTROL: with `n` held fixed, only for `T` the identity (an `example`). At `p = 5`, `×2` and `×4` are not conjugate, `×(5 * 2)` and `×(5 * 4)` are (an `example`)
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/

@@ -16003,6 +16003,22 @@
           "run_id": "gate-reconstruct-2026-12-24-twosol-r3"
         },
         {
+          "blind_reading": "the unit sphere is open in ℚ_p and is not open in ℝ. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.norm_one_open_padic_not_real",
+          "elaborated_type": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)], IsOpen {m | ‖m‖ = 1} ∧ ¬IsOpen {m | ‖m‖ = 1}",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "07ea1763-5f4f-5ec4-9780-c955caf0d206",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 365,
+          "line_sha256": "ef46343ee01c4bd13f9f5e1ad7562dfec6e0423bcf730ba72556f9ba367818f1",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "83866c83-7708-496f-bb84-0a5a0604db3c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "On N with step 'a map Fin m -> Fin n exists', 0 is entered only from itself, steps to 1 and 2, and the step neither raises nor lowers.",
           "decl": "example@L2988",
           "elaborated_type": "have M := ZeroParadox.Motion.ofTotal id ⋯ fun m n => Nonempty (Fin m → Fin n);\nM.step 0 1 ∧ M.step 0 2 ∧ ¬M.StepRaises ∧ ¬M.StepLowers ∧ ∀ (a : ℕ), M.step a 0 → a = 0",
@@ -30883,6 +30899,22 @@
           "run_id": "rc-8ef2632b-PoleWithinEnsemble-2026-11-21"
         },
         {
+          "blind_reading": "on the one-point compactification of ℚ_p, infinity repels neither under +1 nor under its inverse. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.padic_addOne_not_repels",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)], ¬ZeroParadox.IsRepellingFixedPt (⇑ZeroParadox.IterationCell.addOne) OnePoint.infty ∧ ¬ZeroParadox.IsRepellingFixedPt (⇑ZeroParadox.IterationCell.addOne.symm) OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "0f35a587-9fdc-50e5-802e-48c7b25f9cac",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 206,
+          "line_sha256": "66c30695514034e710eaedabaadf00d4a2e627180633d916732960ef38731c9e",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "7ae6b2f3-9a91-4c29-9a0e-6473246fabd8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "Any map from {c0, c1} to the 2-adics that carries join-steps to path-joined pairs and sends c1 to 0 also sends c0 to 0. Holds for any totally disconnected target.",
           "decl": "ZeroParadox.th3_AB_collapse",
           "elaborated_type": "∀ (f : ZeroParadox.MachinePhase → ℚ_[2]),\n  (∀ (a b : ZeroParadox.MachinePhase),\n      ZeroParadox.machineJoinMotion.step a b → (ZeroParadox.th3PathMotion ℚ_[2]).step (f a) (f b)) →\n    f ZeroParadox.c₁ = 0 → f ZeroParadox.c₀ = 0",
@@ -35857,6 +35889,22 @@
           "registry_id": "f547511f-cce6-4a73-924d-8cc010059841",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-DIEP7-2026-11-22"
+        },
+        {
+          "blind_reading": "for a rational r ≠ 0 with |r| ≠ 1 there is a prime p such that multiplication by r on ℝ and on ℚ_p have opposite types at 0 and at infinity. Existence of one prime only; not every prime. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.forced_exchange",
+          "elaborated_type": "∀ {r : ℚ} (h0 : r ≠ 0), |r| ≠ 1 → ∃ p, ∃ (x : Fact (Nat.Prime p)), ZeroParadox.ScaleTrades.Exchanged ⇑(ZeroParadox.lmScale ↑r ⋯) ⇑(ZeroParadox.lmScale ↑r ⋯) ↑0 ↑0 ∧ ZeroParadox.ScaleTrades.Exchanged (⇑(ZeroParadox.lmScale ↑r ⋯)) (⇑(ZeroParadox.lmScale ↑r ⋯)) OnePoint.infty OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "11b9517e-eef6-59fd-bfb7-7d14977fc7f2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 292,
+          "line_sha256": "2ecacd06f8b65bcbf6861dc1303532e2a691e5b5d5c45648b4d4cb5cac848b9b",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "7e3bb4a6-67c2-416e-90d8-8769293f909d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "On ℕ, UP constant 0 is not UP-closed on [1, ∞).",
@@ -67395,6 +67443,22 @@
           "run_id": "rc-d172aa5d-RiemannSphere-2026-11-22"
         },
         {
+          "blind_reading": "the 2-adic norm of 2 is 1/2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.norm_two_q2",
+          "elaborated_type": "‖2‖ = 2⁻¹",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "213bb20c-f7e6-5882-aa22-81c78e6f7edf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 146,
+          "line_sha256": "1103db08130d2e89840d84d00ac70dab668bb5f5c67ab92ea8db5cf33cbebef4",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "68b11d4c-09dc-415d-8b9b-e6f3c9c33213",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "Dual: if steps go up and y is the only point above y, every step from y is a self-step.",
           "decl": "ZeroParadox.Motion.eq_of_step_from_of_stepRaises",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} [inst : LE α],\n  M.StepRaises → ∀ {y : α}, (∀ (b : α), y ≤ b → b = y) → ∀ (b : α), M.step y b → b = y",
@@ -91843,6 +91907,22 @@
           "run_id": "bd-M4-2026-11-16"
         },
         {
+          "blind_reading": "for c = 2, the conjugated map repels at 1 and attracts at 0 over ℝ; over ℚ_2 it attracts at 1 and repels at 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingStep_two_charts",
+          "elaborated_type": "(ZeroParadox.IsRepellingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep 2 ⋯) ↑1 ∧ ZeroParadox.IsAttractingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep 2 ⋯) ↑0) ∧ ZeroParadox.IsAttractingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep 2 ⋯) ↑1 ∧ ZeroParadox.IsRepellingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep 2 ⋯) ↑0",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "2e31a847-8626-5fd9-9b27-d55a66b87103",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 474,
+          "line_sha256": "d194697d5de3478575997abc062c5e05f34f3f4140aad12e3be23d6fd50a88f8",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "25877117-6940-4663-bcac-044e2b241b20",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "For the never-halting machine on Unit, the constant-c1 map into the two-state motion is not up-strict.",
           "decl": "example@L3322",
           "elaborated_type": "¬(ZeroParadox.runMotion fun x => some ()).UpStrict\n    (ZeroParadox.Motion.ofTotal (fun x => ZeroParadox.c₀) ⋯ fun a x => a = ZeroParadox.c₁) fun x => ZeroParadox.c₁",
@@ -110499,6 +110579,22 @@
           "run_id": "rc-140aea6e-DIEP7-2026-11-19"
         },
         {
+          "blind_reading": "where c + (1−c)s ≠ 0 the map is s ↦ s/(c+(1−c)s), equal to c⁻¹s/(1+(c⁻¹−1)s); for c ≠ 1 infinity goes to 1/(1−c). Where the denominator vanishes nothing is said. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingStep_formula",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {c : K} (hc : c ≠ 0), (∀ (s : K), c + (1 - c) * s ≠ 0 → (ZeroParadox.ScaleTrades.settingStep c hc) ↑s = ↑(s / (c + (1 - c) * s)) ∧ s / (c + (1 - c) * s) = c⁻¹ * s / (1 + (c⁻¹ - 1) * s)) ∧ (c ≠ 1 → (ZeroParadox.ScaleTrades.settingStep c hc) OnePoint.infty = ↑(1 - c)⁻¹)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "3758385b-476c-5dff-bc34-cfd112f4f270",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 408,
+          "line_sha256": "84b6666ea851246371054e2a497dc6d96d26f7000bd63882f82b8c4c540d7e08",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "1d732110-fe81-481d-a093-2405e9682a95",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "The graph of a total function always has a successor at every point.",
           "decl": "example@L2711",
           "elaborated_type": "∀ {β : Type u_1} (g : β → β) (y : β), ¬(ZeroParadox.Motion.ofFun g).NoStepAt y",
@@ -124417,6 +124513,22 @@
           "registry_id": null,
           "registry_id_reason": "generated by Lean from the declaration at this line; no registry entry",
           "run_id": "gate-reconstruct-2026-12-25-b12-snap-r2"
+        },
+        {
+          "blind_reading": "in a number field, if the product of the infinite absolute values of x (with multiplicities) exceeds 1, some finite place gives x absolute value below 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.finite_place_lt_one",
+          "elaborated_type": "∀ {K : Type u_1} [inst : Field K] [inst_1 : NumberField K] {x : K}, 1 < ∏ w, w x ^ w.mult → ∃ w, w x < 1",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "3e0c3e3a-195a-51e9-bce2-00017099ed2a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 242,
+          "line_sha256": "a5bbc3acf7970492655332895d5acc3c7e9e4c6cc59e3006be6fe001fd82d997",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "ae7d0b2c-d112-4b65-88f4-d2a0fad9c318",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "Scale conjugacy is symmetric. [propext, Classical.choice, Quot.sound]",
@@ -164963,6 +165075,22 @@
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp1"
         },
         {
+          "blind_reading": "doubling on ℝ and doubling on ℚ_2 have opposite types at 0 and at infinity, and ℝ at 0 matches ℚ_2 at infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.double_real_q2",
+          "elaborated_type": "ZeroParadox.ScaleTrades.Exchanged ⇑(ZeroParadox.lmScale 2 ⋯) ⇑(ZeroParadox.lmScale 2 ⋯) ↑0 ↑0 ∧ ZeroParadox.ScaleTrades.Exchanged (⇑(ZeroParadox.lmScale 2 ⋯)) (⇑(ZeroParadox.lmScale 2 ⋯)) OnePoint.infty OnePoint.infty ∧ ZeroParadox.ScaleTrades.Kept (⇑(ZeroParadox.lmScale 2 ⋯)) (⇑(ZeroParadox.lmScale 2 ⋯)) (↑0) OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "51b92879-aeb3-5832-91e6-8427b6258035",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 150,
+          "line_sha256": "1a6b29070e3b996a5dbe98a2bfa80e5dd3c6436923a7614e56134833b58bc482",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "de431104-f03b-4c35-8216-6c51a9d01f8b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "Up-membership in the restriction matches up-membership in the original.",
           "decl": "ZeroParadox.Motion.mem_restrict_up",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {S : Set α} (hup : M.UpClosed S)\n  (x y : ↑S), y ∈ (M.restrict S hup).up x ↔ ↑y ∈ M.up ↑x",
@@ -165425,6 +165553,22 @@
           "registry_id": "5cf62e8c-1ad4-4745-a19c-81db83abeef3",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP2-2026-11-19"
+        },
+        {
+          "blind_reading": "a rational with |r| > 1 has some p-adic norm below 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.exists_padic_norm_lt_one",
+          "elaborated_type": "∀ {r : ℚ}, 1 < |r| → ∃ p, ∃ (x : Fact (Nat.Prime p)), ‖↑r‖ < 1",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "51f3b48e-bae9-5a55-b7d6-aab5b9860b45",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 257,
+          "line_sha256": "c03dcd5cfa60d142660065632b2320d1cde6affec7bebcf554c28efc67a15464",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "82a1baec-d34c-40e8-adee-9a5dc9a68059",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "Projection: a lax map preserves the step relation.",
@@ -187281,6 +187425,22 @@
           "registry_id": "1c81d2a5-2274-4ca2-85b1-addd2f488622",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-Kleene-2026-11-22"
+        },
+        {
+          "blind_reading": "on a finite d the coordinate is the inversion of d+1 (so d = −1 goes to infinity). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingView_some",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] (d : K), ZeroParadox.ScaleTrades.settingView ↑d = ZeroParadox.onePointInv ↑(d + 1)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "5c70ed96-38d8-5e43-9be2-177c64c219bf",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 387,
+          "line_sha256": "e37ca04dbaa777a3cf82650a43e10846cd6373e268970805c00ef9a66b129cb0",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "ba146f05-f7b5-4a75-8bf9-6c04cf23229a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "The n-th bit of the first-hit sequence of r is true exactly when r is false at every position up to n.",
@@ -216963,6 +217123,22 @@
           "run_id": "bd-B15-2026-11-16"
         },
         {
+          "blind_reading": "the same as not_attracting_and_repelling with the non-isolation condition stated by the punctured neighbourhood filter. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.not_both",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {f : X → X}, Function.Injective f → ∀ {p : X} [hp : (nhdsWithin p {p}ᶜ).NeBot], ¬(ZeroParadox.IsAttractingFixedPt f p ∧ ZeroParadox.IsRepellingFixedPt f p)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "6ac9b320-b5dc-5988-bea8-a19ed5021745",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 52,
+          "line_sha256": "9b35439ac1fb98d46a713b9ff7c32e3b4c6412005a2beb27ff73d4e7a70bc2c3",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "df0a7dfe-fb89-426f-85a2-dc5248c80489",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "Some partial order in Type admits a closure-operator-with-covers structure.",
           "decl": "example@L421",
           "elaborated_type": "∃ α x, Nonempty (ZeroParadox.UpAndOver α)",
@@ -225809,6 +225985,22 @@
           "registry_id": "249406f1-b3b5-4d99-9918-429dd10d4363",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP1-2026-11-20"
+        },
+        {
+          "blind_reading": "the case c = 2 over ℚ_2 of settingStep_norm_one. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.q2_settingStep_norm_one",
+          "elaborated_type": "∀ {s : OnePoint ℚ_[2]}, s ≠ ↑0 → ∃ N, ∀ n ≥ N, ∃ y, (⇑(ZeroParadox.ScaleTrades.settingStep 2 ⋯))^[n] s = ↑y ∧ ‖y‖ = 1",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "6f744951-278f-5fea-ad95-aee753ee660a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 485,
+          "line_sha256": "9f283ac4db33aa2bb030c8cadd2bcd07ea224bef4a7727bbcd06f746ccf3a739",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "ecbce6ba-2d02-4801-8d52-2717e6f07fb1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "The inverse reshaping is also measure preserving (product of iid tapes back to one iid tape).",
@@ -260227,6 +260419,22 @@
           "run_id": "rc-6749c34a-DIEP6-2026-11-20"
         },
         {
+          "blind_reading": "definition: f at p and g at q agree on being attracting and agree on being repelling. True also when both are neither, and when neither point is fixed. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.Kept",
+          "elaborated_type": "{X : Type u_1} → {Y : Type u_2} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → X) → (Y → Y) → X → Y → Prop",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "8073ba12-2294-50dd-bf62-79b8a3b758d8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 36,
+          "line_sha256": "822939ba7e648f1e246f2611fa39f9f0eee225806a352514718b807c4176725a",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "5eb5ea25-0351-4628-9c3a-088ba5a702b0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "recursor (generated). []",
           "decl": "ZeroParadox.TrackedOutput.rec",
           "elaborated_type": "{motive : ZeroParadox.TrackedOutput → Sort u} → ((value state : ZeroParadox.MachinePhase) → motive { value := value, state := state }) → (t : ZeroParadox.TrackedOutput) → motive t",
@@ -290371,6 +290579,22 @@
           "run_id": "rc-9a9c98fc-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "definition: multiplication by c conjugated by settingView, a self-homeomorphism of the one-point compactification. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingStep",
+          "elaborated_type": "{K : Type u_1} → [inst : NontriviallyNormedField K] → [ProperSpace K] → (c : K) → c ≠ 0 → OnePoint K ≃ₜ OnePoint K",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "8fc62d08-8776-5b76-ace2-155c29c5304b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 399,
+          "line_sha256": "72c69be260508b289f0462e32c3992701607bd989893dbeac2d02dc27f825c19",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "ca344203-1339-4553-9e06-188ab527f316",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "nfp(omega^-)(succ 0) = epsilon-zero.",
           "decl": "example@L64",
           "elaborated_type": "Ordinal.nfp (fun α => Ordinal.omega0 ^ α) (Order.succ 0) = Ordinal.epsilon 0",
@@ -298803,6 +299027,22 @@
           "run_id": "rc-0823929e-OrbitDie-2026-11-19"
         },
         {
+          "blind_reading": "at 0, doubling on ℝ and doubling on ℚ_3 are neither matching nor opposite. Nothing is said of infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.double_real_q3",
+          "elaborated_type": "¬ZeroParadox.ScaleTrades.Kept ⇑(ZeroParadox.lmScale 2 ⋯) ⇑(ZeroParadox.lmScale 2 ⋯) ↑0 ↑0 ∧ ¬ZeroParadox.ScaleTrades.Exchanged ⇑(ZeroParadox.lmScale 2 ⋯) ⇑(ZeroParadox.lmScale 2 ⋯) ↑0 ↑0",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "93f0a846-eae7-5bf5-831c-75be04eda439",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 164,
+          "line_sha256": "7accca627f0873c12c727993a57362cc47fc0587dd9849aa62419a61aa655264",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "06435524-cce4-43e2-a90e-5c0b742d4f8f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "Definition; elaborated body: ∀ {α : Type u_1} (M : Motion α), M.Loop = ∃ y b, M.IsLanding y ∧ M.step y b ∧ b ≠ y ∧ y ∈ M.up b",
           "decl": "ZeroParadox.Motion.Loop",
           "elaborated_type": "{α : Type u} → ZeroParadox.Motion α → Prop",
@@ -304369,6 +304609,22 @@
           "registry_id": "f993fb74-49fb-430b-8794-63f3c6792590",
           "registry_id_reason": null,
           "run_id": "bd-B14-2026-11-16"
+        },
+        {
+          "blind_reading": "over ℝ, infinity attracts both under +1 and under its inverse. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.real_addOne_attracts_both",
+          "elaborated_type": "ZeroParadox.IsAttractingFixedPt (⇑ZeroParadox.IterationCell.addOne) OnePoint.infty ∧ ZeroParadox.IsAttractingFixedPt (⇑ZeroParadox.IterationCell.addOne.symm) OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "96b1bc6e-2633-5ab4-8d27-ba46ac53f7aa",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 180,
+          "line_sha256": "c8e8f6fa2264dfc2a4f4ab55f3e840ca7765b963909c67921746371a99d52ed0",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "22176a0e-618b-43ff-9706-19ab66f98456",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "The naturals embed order-faithfully into the conaturals.",
@@ -311169,6 +311425,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP2-2026-11-18"
+        },
+        {
+          "blind_reading": "if f at p and g at q have opposite types, g is injective and q is not isolated, then no conjugacy from f to g carries p to q. Conjugacies carrying p elsewhere are not excluded. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.exchanged_no_conj",
+          "elaborated_type": "∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → X} {g : Y → Y}, Function.Injective g → ∀ {p : X} {q : Y} [(nhdsWithin q {q}ᶜ).NeBot], ZeroParadox.ScaleTrades.Exchanged f g p q → ¬∃ e, (∀ (x : X), e (f x) = g (e x)) ∧ e p = q",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "9a2b057b-40e7-54a8-8e65-a57cf79f1033",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 60,
+          "line_sha256": "f4e3718924af7ffebb8b233699bd62fcb687a3999eb2442a4169306ace87785c",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "bee48ef9-e690-4b84-8daf-3cfc15be3a42",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "On the extended naturals, constant-top closure with step a -> min a z loops and does not climb.",
@@ -337171,6 +337443,22 @@
           "run_id": "rc-f53a7c9e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "a nonzero rational with |r| < 1 has some p-adic norm above 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.exists_one_lt_padic_norm",
+          "elaborated_type": "∀ {r : ℚ}, r ≠ 0 → |r| < 1 → ∃ p, ∃ (x : Fact (Nat.Prime p)), 1 < ‖↑r‖",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "a68b414e-9a74-52b5-b71f-bc8a9cf9f7b6",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 281,
+          "line_sha256": "5f4999bd9bcf08f1a80234594057e4f8ee9b2d8a9db275d25394d96817dcc1fb",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "292f67c8-deff-4d1d-a3c1-a2e2a2cf8d36",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "For any polynomial coalgebra, next-time has exactly one fixed point iff the coalgebra is well-founded (every fixed point is the whole set); choice-free. (Since the whole set is always fixed, uniqueness of fixed points = well-foundedness.)",
           "decl": "ZeroParadox.seam_role_unique_iff_wellFounded",
           "elaborated_type": "∀ {X : Type u} {P : PFunctor.{u, u}} (α : X → ↑P X),\n  (∃! S, (ZeroParadox.Motion.ofFun (ZeroParadox.nextTime α)).SelfOnlyAt S) ↔ ZeroParadox.IsWellFoundedCoalg α",
@@ -351345,6 +351633,22 @@
           "registry_id": "e3333d0b-813f-4927-97ae-c8490a4d9f77",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-18-turnorder"
+        },
+        {
+          "blind_reading": "if a homeomorphism e intertwines f and g, then at every point p, f at p and g at e(p) agree on \"attracting\" and agree on \"repelling\". It does not say either holds. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.conj_kept",
+          "elaborated_type": "∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → X} {g : Y → Y} (e : X ≃ₜ Y), (∀ (x : X), e (f x) = g (e x)) → ∀ (p : X), ZeroParadox.ScaleTrades.Kept f g p (e p)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "ad3787cd-e80c-5a0b-b62c-f6ab16225b6b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 47,
+          "line_sha256": "90c3e1b22d3c6335861fe1d50559a37b7f9584ef980ac8fd98cad742fcdec81c",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "0b92ff69-5ff2-428f-93bc-78a162a4dda4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "Decidable equality on ℕ∞ yields WLPO.",
@@ -407646,6 +407950,22 @@
           "run_id": "bd-Q3-2026-11-16"
         },
         {
+          "blind_reading": "over a proper nontrivially normed field, a ≠ 0 with ‖a‖ ≠ 1: multiplication by a and by a⁻¹ have opposite types at 0, opposite types at infinity; a at 0 matches a⁻¹ at infinity; and a at 0 is opposite to a at infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.scale_inverse",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {a : K} (ha : a ≠ 0), ‖a‖ ≠ 1 → ZeroParadox.ScaleTrades.Exchanged ⇑(ZeroParadox.lmScale a ha) ⇑(ZeroParadox.lmScale a⁻¹ ⋯) ↑0 ↑0 ∧ ZeroParadox.ScaleTrades.Exchanged (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale a⁻¹ ⋯)) OnePoint.infty OnePoint.infty ∧ ZeroParadox.ScaleTrades.Kept (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale a⁻¹ ⋯)) (↑0) OnePoint.infty ∧ ZeroParadox.ScaleTrades.Exchanged (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale a ha)) (↑0) OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "c3303527-5d5f-5465-b2cb-9abf136fe236",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 123,
+          "line_sha256": "ee76bd92f29e49ffc7e7953d85bc27fc70f42357787fd92a2a187e400e190960",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "f749cba3-a7ef-4932-8c53-7ea42e4dcfcc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "The transposition sends each element to the other (definitional).",
           "decl": "ZeroParadox.Pole.swap_swaps",
           "elaborated_type": "ZeroParadox.Pole.zero.swap = ZeroParadox.Pole.infty ∧\n  ZeroParadox.Pole.infty.swap = ZeroParadox.Pole.zero",
@@ -410780,6 +411100,22 @@
           "registry_id": "746018cd-8134-4595-92f1-57c838b5b2ad",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-DIEP5-2026-11-22"
+        },
+        {
+          "blind_reading": "machine-generated congruence lemma; settingView equals itself. No content. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingView.congr_simp",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K], ZeroParadox.ScaleTrades.settingView = ZeroParadox.ScaleTrades.settingView",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "c4809123-df0b-5fe0-ba75-c1a6b81fbd60",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 384,
+          "line_sha256": "35e5205a706f830ef129e19ff248f7ab6c943aff6981d6d53eb68779412d33a9",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": null,
+          "registry_id_reason": "generated by Lean from the declaration at this line",
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "the argument is 1/3-Lipschitz on the half plane of real part at least 3. [propext, Classical.choice, Quot.sound]",
@@ -423982,6 +424318,22 @@
           "run_id": "rc-27b90a3d-r2-InfinitudeFloor-2026-11-22"
         },
         {
+          "blind_reading": "for real m, x ≠ 0, log|mⁿx| = n·log|m| + log|x|; |m| < 1 sends |mⁿx| to 0 and its log to −∞; |m| > 1 sends both to +∞. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.real_log_step",
+          "elaborated_type": "∀ {m x : ℝ}, m ≠ 0 → x ≠ 0 → (∀ (n : ℕ), Real.log |m ^ n * x| = ↑n * Real.log |m| + Real.log |x|) ∧ (|m| < 1 → Filter.Tendsto (fun n => |m ^ n * x|) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun n => Real.log |m ^ n * x|) Filter.atTop Filter.atBot) ∧ (1 < |m| → Filter.Tendsto (fun n => |m ^ n * x|) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun n => Real.log |m ^ n * x|) Filter.atTop Filter.atTop)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "cabc8253-7925-5638-bd10-243c0c51e192",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 331,
+          "line_sha256": "e5ac7b03a795b029324b64744ba898dd813d877bd1ef78164597006b2df22344",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "2b501217-b583-4a35-8acd-7d48cf1b5189",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "Some computational quine's shift motion loops without climbing, while the ordinal successor motion climbs without looping.",
           "decl": "example@L2790",
           "elaborated_type": "(∃ c,\n    ZeroParadox.IsComputationalQuine c ∧ (ZeroParadox.shiftMotion c).Loop ∧ ¬(ZeroParadox.shiftMotion c).Climb) ∧\n  ZeroParadox.ordinalSuccMotion.Climb ∧ ¬ZeroParadox.ordinalSuccMotion.Loop",
@@ -425148,6 +425500,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B12-2026-11-16"
+        },
+        {
+          "blind_reading": "on the one-point compactification of ℚ_p, every prime p, infinity attracts neither under x ↦ x+1 nor under its inverse. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.padic_addOne_not_attracts",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)], ¬ZeroParadox.IsAttractingFixedPt (⇑ZeroParadox.IterationCell.addOne) OnePoint.infty ∧ ¬ZeroParadox.IsAttractingFixedPt (⇑ZeroParadox.IterationCell.addOne.symm) OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "cb37621d-4d49-59b6-bd02-f91c1b827cc5",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 187,
+          "line_sha256": "0348c44c7960730ce93b6b051a6d9916614b60bec81625f0a00893e713a22edd",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "35d031da-9e5b-4798-9883-86c154895624",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "For ANY sequence (no path hypothesis) of non-fixed points along which the map-value changes, the carrier has three distinct points; classical case split.",
@@ -431308,6 +431676,22 @@
           "registry_id": "4f0bbd4f-9a2c-4b8b-bbe5-4e14047d3e31",
           "registry_id_reason": null,
           "run_id": "bd-B20-2026-11-16"
+        },
+        {
+          "blind_reading": "the change of coordinate sends 0 to 1, infinity to 0 and −1 to infinity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingView_ends",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K], ZeroParadox.ScaleTrades.settingView ↑0 = ↑1 ∧ ZeroParadox.ScaleTrades.settingView OnePoint.infty = ↑0 ∧ ZeroParadox.ScaleTrades.settingView ↑(-1) = OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "ce506d36-4139-5687-a9e3-bdf9a1935248",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 391,
+          "line_sha256": "facc6e67028fe9a92994db9a482642dd33a98e92156de4b9ad15112d9c853a93",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "aa676f40-31ed-423f-bb7f-2d158154c833",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "The leading-zero count of the 2-adic digit stream of x is the conatural infinity iff x = 0.",
@@ -441564,6 +441948,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP2-2026-11-20"
+        },
+        {
+          "blind_reading": "definition: the homeomorphism \"add 1, then invert\", d ↦ 1/(d+1). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingView",
+          "elaborated_type": "{K : Type u_1} → [inst : NontriviallyNormedField K] → [ProperSpace K] → OnePoint K ≃ₜ OnePoint K",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "d340a5a2-fe1b-5f57-a8e0-26bc4ccff32a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 384,
+          "line_sha256": "9b8637257bc8861c03a679becc5cdb46c59491aaab977c71dc3216055b396902",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "fd8aafe7-cce3-4007-ae54-70819e588301",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "Along a constant map the image relation has steps only at that constant to itself.",
@@ -472286,6 +472686,22 @@
           "run_id": "bd-M2-2026-11-16"
         },
         {
+          "blind_reading": "over a proper field and for every a ≠ 0, norm one included, multiplication by a at 0 matches multiplication by a⁻¹ at infinity.",
+          "decl": "example@L138",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {a : K} (ha : a ≠ 0), ZeroParadox.ScaleTrades.Kept (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale a⁻¹ ⋯)) (↑0) OnePoint.infty",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "e1a2ad98-33fd-5006-a66d-5d0100e028f4",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 138,
+          "line_sha256": "85ec3ef2ae495525549d5ad011fd7aa46ba1a7df4405794cdbbb0ed07c63a4c3",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "In Type, isomorphic monos over X have the same image set.",
           "decl": "ZeroParadox.range_eq_of_monoOver_iso",
           "elaborated_type": "∀ {X : Type u} {m n : CategoryTheory.MonoOver X} (e : m ≅ n),\n  (Types.monoOverEquivalenceSet X).functor.obj m = (Types.monoOverEquivalenceSet X).functor.obj n",
@@ -484174,6 +484590,22 @@
           "run_id": "bd-M1-2026-11-16"
         },
         {
+          "blind_reading": "for a in K, b in L, two possibly different proper nontrivially normed fields, neither of norm 1: at (0,0) and (∞,∞) the types match exactly when both norms are on the same side of 1 and are opposite exactly when not; at (0,∞) the other way round. The pair (∞,0) is not listed. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.scale_table",
+          "elaborated_type": "∀ {K : Type u_1} {L : Type u_2} [inst : NontriviallyNormedField K] [ProperSpace K] [inst_2 : NontriviallyNormedField L] [ProperSpace L] {a : K} {b : L} (ha : a ≠ 0) (hb : b ≠ 0), ‖a‖ ≠ 1 → ‖b‖ ≠ 1 → ((ZeroParadox.ScaleTrades.Kept ⇑(ZeroParadox.lmScale a ha) ⇑(ZeroParadox.lmScale b hb) ↑0 ↑0 ↔ (1 < ‖a‖ ↔ 1 < ‖b‖)) ∧ (ZeroParadox.ScaleTrades.Exchanged ⇑(ZeroParadox.lmScale a ha) ⇑(ZeroParadox.lmScale b hb) ↑0 ↑0 ↔ ¬(1 < ‖a‖ ↔ 1 < ‖b‖))) ∧ ((ZeroParadox.ScaleTrades.Kept (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale b hb)) OnePoint.infty OnePoint.infty ↔ (1 < ‖a‖ ↔ 1 < ‖b‖)) ∧ (ZeroParadox.ScaleTrades.Exchanged (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale b hb)) OnePoint.infty OnePoint.infty ↔ ¬(1 < ‖a‖ ↔ 1 < ‖b‖))) ∧ (ZeroParadox.ScaleTrades.Kept (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale b hb)) (↑0) OnePoint.infty ↔ ¬(1 < ‖a‖ ↔ 1 < ‖b‖)) ∧ (ZeroParadox.ScaleTrades.Exchanged (⇑(ZeroParadox.lmScale a ha)) (⇑(ZeroParadox.lmScale b hb)) (↑0) OnePoint.infty ↔ (1 < ‖a‖ ↔ 1 < ‖b‖))",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "e7ac61fd-39da-5953-a495-8688123c4f56",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 100,
+          "line_sha256": "111d39740b05f8817c2336a2074d20952b56168874527ba29aeb7180d3d86c36",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "c393f750-593b-481a-afca-9b256a2b1d78",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "some element is below 0 (type hidden; integers with top by the name). [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.withTopInt_has_negative",
           "elaborated_type": "∃ z, z < 0",
@@ -491934,6 +492366,22 @@
           "run_id": "bd-Q3-2026-11-16"
         },
         {
+          "blind_reading": "definition: one of the two is attracting at its point and the other is repelling at its point. [propext, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.Exchanged",
+          "elaborated_type": "{X : Type u_1} → {Y : Type u_2} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → X) → (Y → Y) → X → Y → Prop",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "eb5eb1f5-5f3d-5a8c-900a-f75dc46edc9b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 41,
+          "line_sha256": "86489a6a7b9e6124e7266eba7936f14821e855eaec1507eaa6e10b80b1952dd2",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "70ef7627-ebb8-40f9-9700-6905dd63f4e7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "Builds a record from an Option-valued idempotent map and a relation.",
           "decl": "ZeroParadox.Motion.ofOption",
           "elaborated_type": "{α : Type u} →\n  (u : α → Option α) → (∀ (x y : α), y ∈ u x → y ∈ u y) → (α → α → Prop) → ZeroParadox.Motion α",
@@ -493644,6 +494092,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP3-2026-11-21"
+        },
+        {
+          "blind_reading": "for c ≠ 0: if c ≠ 1 the fixed points are exactly 1 and 0; 1 attracts iff ‖c‖ < 1 and repels iff ‖c‖ > 1; 0 attracts iff ‖c‖ > 1 and repels iff ‖c‖ < 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingStep_ends_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] {c : K} (hc : c ≠ 0), (c ≠ 1 → ∀ (s : OnePoint K), Function.IsFixedPt (⇑(ZeroParadox.ScaleTrades.settingStep c hc)) s ↔ s = ↑1 ∨ s = ↑0) ∧ (ZeroParadox.IsAttractingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep c hc) ↑1 ↔ ‖c‖ < 1) ∧ (ZeroParadox.IsRepellingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep c hc) ↑1 ↔ 1 < ‖c‖) ∧ (ZeroParadox.IsAttractingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep c hc) ↑0 ↔ 1 < ‖c‖) ∧ (ZeroParadox.IsRepellingFixedPt ⇑(ZeroParadox.ScaleTrades.settingStep c hc) ↑0 ↔ ‖c‖ < 1)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "ec349866-28c7-5a2e-a594-adfaca085803",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 430,
+          "line_sha256": "cf0b8ce8e65d78a1be48f8fe78acf4924a729452c6d4cc6dd260bc70ac823942",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "0ce30f40-2ead-402d-a753-2b6084a6ee29",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "If every non-injective self-map of Nat has a point with two distinct preimages, Markov's principle holds.",
@@ -496684,6 +497148,22 @@
           "registry_id": "e642f8fe-c43a-4d7a-8019-60d06155f5d8",
           "registry_id_reason": null,
           "run_id": "rc-8edea4ab-DIEP4-2026-11-19"
+        },
+        {
+          "blind_reading": "for a ≠ 0 over a proper field: 0 attracts iff ‖a‖ < 1 and repels iff ‖a‖ > 1; infinity the reverse. Norm one is covered (nothing holds). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.scale_ends_iff",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [ProperSpace K] {a : K} (ha : a ≠ 0), (ZeroParadox.IsAttractingFixedPt ⇑(ZeroParadox.lmScale a ha) ↑0 ↔ ‖a‖ < 1) ∧ (ZeroParadox.IsRepellingFixedPt ⇑(ZeroParadox.lmScale a ha) ↑0 ↔ 1 < ‖a‖) ∧ (ZeroParadox.IsAttractingFixedPt (⇑(ZeroParadox.lmScale a ha)) OnePoint.infty ↔ 1 < ‖a‖) ∧ (ZeroParadox.IsRepellingFixedPt (⇑(ZeroParadox.lmScale a ha)) OnePoint.infty ↔ ‖a‖ < 1)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "edc2f3ba-3a77-5176-bf44-f76f21ac7889",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 79,
+          "line_sha256": "2d225f39b18022082ad704c30f70017b4bc443d122dd489ba12eead48fa53275",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "15e94f56-f0be-4ec1-b889-304daaaa2f1d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "On Option N with step Option.map succ, no involution reverses the relation.",
@@ -509966,6 +510446,22 @@
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r1"
         },
         {
+          "blind_reading": "over a proper ultrametric field, 0 ≠ c, ‖c‖ < 1: every start s other than 0 (infinity included) has all late iterates finite and of norm exactly 1. The threshold N depends on s. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingStep_norm_one",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] [IsUltrametricDist K] {c : K} (hc : c ≠ 0), ‖c‖ < 1 → ∀ {s : OnePoint K}, s ≠ ↑0 → ∃ N, ∀ n ≥ N, ∃ y, (⇑(ZeroParadox.ScaleTrades.settingStep c hc))^[n] s = ↑y ∧ ‖y‖ = 1",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "f4201da4-f7e0-5dd0-863c-cc1af3150c10",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 449,
+          "line_sha256": "87124e15e3435262e619080b65fb75a020cf55ad4223e99052340662a1aa4f63",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "d7e245b0-06c0-48c9-b973-c22fc0d76362",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "A two-element set has 2^2 = 4 self-maps.",
           "decl": "ZeroParadox.Miniature.Pole.card_four",
           "elaborated_type": "Fintype.card (ZeroParadox.Miniature.Pole → ZeroParadox.Miniature.Pole) = 4",
@@ -517150,6 +517646,22 @@
           "run_id": "rc-6749c34a-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "the extended logarithm on [0,∞] sends 0 to −∞, 1 to 0, ∞ to ∞, turns inversion into negation, and inversion's only fixed point is 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.log_ends",
+          "elaborated_type": "ENNReal.log 0 = ⊥ ∧ ENNReal.log 1 = 0 ∧ ⊤.log = ⊤ ∧ (∀ (x : ENNReal), x⁻¹.log = -x.log) ∧ ∀ (x : ENNReal), x⁻¹ = x ↔ x = 1",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "f7a5d1fe-c6b1-5280-a1ee-61dd1d560e82",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 354,
+          "line_sha256": "20cf30aadff0606edac9976eef197c0d8784cea3875a9718b7d06ffc13ca3413",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "a19bb82c-013a-4c59-9c64-04cb17fedc69",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "For the Fin 3 map 0->0, 1->2, 2->2, the partition {0,1},{2} is not step-compatible.",
           "decl": "example@L4108",
           "elaborated_type": "have s := Setoid.ker fun x => decide (x = 2);\n¬(ZeroParadox.Motion.ofFun fun x => if x = 1 then 2 else x).StepCompat s",
@@ -521180,6 +521692,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8ef2632b-SnapCannotBe-2026-11-21"
+        },
+        {
+          "blind_reading": "for every prime p, −1 has norm 1 in two fields; the carriers are not printed (presumably ℝ and ℚ_p).",
+          "decl": "example@L323",
+          "elaborated_type": "∀ (p : ℕ) [inst : Fact (Nat.Prime p)], ‖↑(-1)‖ = 1 ∧ ‖↑(-1)‖ = 1",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "f9d771ea-d56e-5531-bb6b-2845287c95cd",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 323,
+          "line_sha256": "91cbc26bd4730ce5c07436cd250162b47dc33e31ff60e693ff46c92f561cc01b",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "If every bounded-below partial order where bottom has a cover has a two-element interval above bottom, then WLPO and LLPO hold.",
@@ -527022,6 +527550,22 @@
           "run_id": "bd-B23-2026-11-16"
         },
         {
+          "blind_reading": "settingView intertwines multiplication by c and settingStep c. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.ScaleTrades.settingStep_conj",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [inst_1 : ProperSpace K] (c : K) (hc : c ≠ 0) (x : OnePoint K), ZeroParadox.ScaleTrades.settingView ((ZeroParadox.lmScale c hc) x) = (ZeroParadox.ScaleTrades.settingStep c hc) (ZeroParadox.ScaleTrades.settingView x)",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "fc97e9b9-1696-5aaf-839f-80c797094a1b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 402,
+          "line_sha256": "47d45f45aa9cb20b017db7f24dbeb33ed02069bdfda8aa4e831c5132ea27fcc3",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": "2df2d683-b2f8-4210-ae7b-d6ad562397ed",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
+        },
+        {
           "blind_reading": "In a partial order with bottom, if every step lowers, every step out of bottom ends at bottom.",
           "decl": "example@L2939",
           "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] (M : ZeroParadox.Motion α),\n  M.StepLowers → ∀ (b : α), M.step ⊥ b → b = ⊥",
@@ -527644,6 +528188,22 @@
           "registry_id": "4ccaa25a-90ac-4b2b-8511-858f6cd5bc67",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP2-2026-11-20"
+        },
+        {
+          "blind_reading": "2/3 has absolute value below 1, one further norm below 1 and one further norm above 1; the last two carriers are not printed in the delivery (by the arithmetic they must be ℚ_2 and ℚ_3 in that order).",
+          "decl": "example@L312",
+          "elaborated_type": "|2 / 3| < 1 ∧ ‖↑(2 / 3)‖ < 1 ∧ 1 < ‖↑(2 / 3)‖",
+          "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+          "id": "fcebc668-73c7-572f-b5c8-2c55526bfc2e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 312,
+          "line_sha256": "e1fdd0fb3f5f5eaa3ac44ff6788dc5b0e374090c53c7dcea981873eff084d385",
+          "path": "ZeroParadox/Multihomed/ScaleTrades.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2"
         },
         {
           "blind_reading": "A discontinuous real map: 0 and 2 go to 2, everything else is halved.",
@@ -587731,6 +588291,34 @@
           "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3",
           "skipped": [],
           "started_utc": "2026-12-29T23:13:36+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "04d8c1df0b9346528833c9104094ef82d9c77f02",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "84f1358afc5c73f1946596e7f4887182086df92c",
+              "path": "ZeroParadox/Multihomed/ScaleTrades.lean"
+            },
+            {
+              "git_blob_id": "a13a8428b0e15d3bc86816a4c4d7942c24b9b326",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-30T03:33:49+00:00",
+          "line_sha256": "b027ea96bda78fb2075d223a8c28191a0d5e79bdd065b0479e7f123c5c357054",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "c87121acabbe3796fa9c0b16ed97ca1adacadff4",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/c87121acabbe3796fa9c0b16ed97ca1adacadff4.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2",
+          "skipped": [],
+          "started_utc": "2026-12-30T03:24:17+00:00"
         }
       ],
       "schema_version": "1"
@@ -588411,8 +588999,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8456,
-        "files": 334
+        "declarations": 8495,
+        "files": 335
       },
       "entries": [
         {
@@ -593051,6 +593639,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "04023c7c-13b9-4a80-a0d4-c94f037fe2ec",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.tI_pow_sign",
+            "short": "tI_pow_sign"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.tI_pow_sign",
+            "short": "tI_pow_sign",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0411df20-acfb-4df7-8866-0e0335873743",
           "new": {
             "file": "ZeroParadox/Valuation/IrreversibilityProbe.lean",
@@ -597504,6 +598129,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/TwoRequirements.lean (experimental): BotHasFirstStep (cover of bot of L, AX-B1's form) and tape typicality (zero-block, local Martin-Loef, frequency/strong law) as hypotheses giving t_snap_given_cover's conclusion; tape-to-real dyadic iff. Hypotheses, neither discharged.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0760a151-7255-4913-bb98-c7c5bb1c47ca",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels_continuous",
+            "short": "swapLevels_continuous"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels_continuous",
+            "short": "swapLevels_continuous",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -606687,6 +607349,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "0ebad699-9754-4802-ad9c-3e6ed1754245",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels_invol",
+            "short": "swapLevels_invol"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels_invol",
+            "short": "swapLevels_invol",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "0ebd852a-dde8-4f7d-a5ee-88dc5b01df66",
           "new": {
@@ -614159,6 +614858,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1433def9-9fd8-4738-b311-e68e5aaac0f1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.Φ_symm_apply",
+            "short": "Φ_symm_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.Φ_symm_apply",
+            "short": "Φ_symm_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1442423f-7037-470f-8540-3627080169d9",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryOrder.lean",
@@ -616182,6 +616918,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "160046e5-3050-4914-a73f-9e5d6198b033",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_tendsto",
+            "short": "slowHomeo_tendsto"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_tendsto",
+            "short": "slowHomeo_tendsto",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "16093ad0-9601-4888-ad12-479689f42c47",
           "new": {
             "file": "ZeroParadox/Category/LawvereTaboo.lean",
@@ -616966,6 +617739,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "16c579b1-c136-42b7-8de0-dfacf883b627",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_rate",
+            "short": "slowHomeo_rate"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_rate",
+            "short": "slowHomeo_rate",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "16c813c4-10a5-48e1-9a28-c131d05b40e8",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -617361,6 +618171,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "17148542-a4f6-4f63-80b9-2815cf62d771",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.tI",
+            "short": "tI"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.tI",
+            "short": "tI",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -620863,6 +621710,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "1a23c098-afdb-4d04-8d2c-db55447a28f4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.t_val",
+            "short": "t_val"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.t_val",
+            "short": "t_val",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "1a26c11d-2dc6-4cda-8536-00ecbe53de03",
           "new": {
@@ -621521,6 +622405,43 @@
             "role": []
           },
           "reason": "Per-carrier calibrations of ChoiceCannotBe § IV cases against local operators (ChoicePerCarrier.lean, 2026-12-20)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1a946555-0964-4ab1-920b-493476e5a815",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.neg_p_orbit",
+            "short": "neg_p_orbit"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.neg_p_orbit",
+            "short": "neg_p_orbit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -623294,6 +624215,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1c09840b-0cfd-490f-a42a-c5140c7e0e1e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_no_norm_rule",
+            "short": "slowHomeo_no_norm_rule"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_no_norm_rule",
+            "short": "slowHomeo_no_norm_rule",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -674739,6 +675697,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "47998c31-6a6d-495d-9603-6b06c53caccc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels",
+            "short": "swapLevels"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels",
+            "short": "swapLevels",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "4799c1ee-9b54-4008-9160-ffbaca1e86b8",
           "new": {
@@ -690525,6 +691520,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "546445f3-b478-438b-8f15-0e1211c766cb",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.norm_tI",
+            "short": "norm_tI"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.norm_tI",
+            "short": "norm_tI",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5468b985-61d8-453c-9f43-9b80aced5b25",
           "new": {
             "file": "ZeroParadox/Category/ChoiceCalibration.lean",
@@ -695435,6 +696467,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "587da02a-231b-4ea6-8a17-de4e68f76afe",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_eq",
+            "short": "slowHomeo_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_eq",
+            "short": "slowHomeo_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5881b05d-bb91-4f26-a448-233880582dab",
           "new": {
             "file": "ZeroParadox/Valuation/RiemannSphere.lean",
@@ -697245,6 +698314,43 @@
             ]
           },
           "reason": "Landing 2026-12-08 (HistoryTree.lean § XI-XIII, HistorySplit.lean): idempotent self-maps of words and their direction in the prefix order (tip, fast-forward partial UP, squash, constant-root control); rebase and squash as maps of motions with the back clause; no fan-in in the tree, bowtie fan-in control; the play-from-the-cut idempotent split through List beta by cutWord (retraction, back clause) and padPlay (section, no back clause).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5973bffd-f5ce-4ef3-be65-e597f98e4d4a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.sq_sub",
+            "short": "sq_sub"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.sq_sub",
+            "short": "sq_sub",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -705010,6 +706116,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "60209f89-7f4b-4e1a-a5a3-68a399630953",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.isClopen_swap",
+            "short": "isClopen_swap"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.isClopen_swap",
+            "short": "isClopen_swap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "602a7486-3057-4c62-be3b-38bc6d671470",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -705071,6 +706214,43 @@
             "role": []
           },
           "reason": "Prices of the choice index's cases (ChoicePrices.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6068dd70-5459-4fcf-94f0-6d100ccd9aa8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_orbit",
+            "short": "slowHomeo_orbit"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_orbit",
+            "short": "slowHomeo_orbit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -718124,6 +719304,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6b968ce0-65f3-4694-9e5a-d72433c27af8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels_fst",
+            "short": "swapLevels_fst"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swapLevels_fst",
+            "short": "swapLevels_fst",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6b99619e-92c7-45a2-b662-290353463a21",
           "new": {
@@ -730778,6 +731995,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "770a0db2-fca5-492d-9c13-cdc6352fc447",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.Φ",
+            "short": "Φ"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.Φ",
+            "short": "Φ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "77110104-d7dd-4c7a-a11b-4523f91760ec",
           "new": {
@@ -733652,6 +734906,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "79153e78-b389-49a1-8977-7b6c51680953",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swap_disj",
+            "short": "swap_disj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swap_disj",
+            "short": "swap_disj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "791856ae-ebe7-4de2-b465-f5977251d86c",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -734087,6 +735378,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "799a902b-dd1e-47cb-ab53-7369957c5ddc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.t",
+            "short": "t"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.t",
+            "short": "t",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -739570,6 +740898,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "7eb365c1-5a3c-409b-a997-ba5a6c943c93",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.e",
+            "short": "e"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.e",
+            "short": "e",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "7eb81867-3290-454f-b18f-58d77390ef1b",
           "new": {
@@ -742854,6 +744219,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8101f7a4-7b07-40f6-98f7-909b8ee2e199",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.real_orbit",
+            "short": "real_orbit"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.real_orbit",
+            "short": "real_orbit",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -762311,6 +763713,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "91bac119-4db1-4f44-b09c-0f9c276e9cb7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_slow_of_norm_rule",
+            "short": "not_slow_of_norm_rule"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_slow_of_norm_rule",
+            "short": "not_slow_of_norm_rule",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "91bc99a6-9626-424b-a508-d6b4721860d0",
           "new": {
             "file": "ZeroParadox/Ordinal/NaturalOpsPow.lean",
@@ -763108,6 +764547,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9264e704-4efd-4fd8-a7c8-59278e6c1bd9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.dvd_iff",
+            "short": "dvd_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.dvd_iff",
+            "short": "dvd_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -768006,6 +769482,43 @@
             ]
           },
           "reason": "QubitMerminSquare: Weyl commutation relation on functions of binary words (from walsh_wordTape_levelFlip), Peres-Mermin square in real 4x4 matrices, parity obstruction to a product-respecting assignment (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "963603af-3709-4ba5-9378-451ad3a4997e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_polar",
+            "short": "slowHomeo_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_polar",
+            "short": "slowHomeo_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -783969,6 +785482,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a2cd8223-ba7d-44bf-911c-caa31d1337ea",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.emultiplicity_tI",
+            "short": "emultiplicity_tI"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.emultiplicity_tI",
+            "short": "emultiplicity_tI",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a2cd9bbc-cea1-45de-885c-ce99f060e618",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -787805,6 +789355,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a6af1add-c769-4649-8a92-7bc9e549c418",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.Φ_apply",
+            "short": "Φ_apply"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.Φ_apply",
+            "short": "Φ_apply",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a6b313e6-3344-414f-95fc-b1413a965f73",
           "new": {
             "file": "ZeroParadox/Valuation/HenonTwo.lean",
@@ -789445,6 +791032,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a8108780-cff2-44d8-8c96-cfb9364a8966",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_dvd",
+            "short": "not_dvd"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_dvd",
+            "short": "not_dvd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a81dff83-4feb-4c7f-b34e-60befea88b03",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -789621,6 +791245,43 @@
             "role": []
           },
           "reason": "die-wpb-1029: weak-pullback preservation for Part x Set (elementwise form) and, for motions, Rutten 5.1, 5.2, 5.4*, the greatest-bisimulation and equivalence clauses of 5.6, the bisimulation half of 5.7*, and 5.9*(2) (Die § XXII); Tim ruling 2026-10-29",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a8481741-eb78-4206-8af7-4c4bc24994e2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.near_fixed",
+            "short": "near_fixed"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.near_fixed",
+            "short": "near_fixed",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -807499,6 +809160,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b618475b-6b12-4e96-b11b-e1a3126fba48",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swap_pow",
+            "short": "swap_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.swap_pow",
+            "short": "swap_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b61e7a1b-114f-4c94-9728-66a2218f1e05",
           "new": {
             "file": "ZeroParadox/Category/WellFoundedCoalgebra.lean",
@@ -807859,6 +809557,43 @@
             ]
           },
           "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b666c8e6-804e-4933-bd3d-3ceac4c90660",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_zero",
+            "short": "slowHomeo_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_zero",
+            "short": "slowHomeo_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -816145,6 +817880,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bd3e3024-8485-4518-828a-1d0c97b6a9c1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.geometric_of_hasDerivAt",
+            "short": "geometric_of_hasDerivAt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.geometric_of_hasDerivAt",
+            "short": "geometric_of_hasDerivAt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -839626,6 +841398,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d0042515-3fb8-4668-96af-f5d7e23713eb",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_not_differentiableAt",
+            "short": "slowHomeo_not_differentiableAt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo_not_differentiableAt",
+            "short": "slowHomeo_not_differentiableAt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d010943f-d0eb-43f0-bbea-d6d34223e9fb",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -847494,6 +849303,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d5fa7141-2595-4de0-8134-089953a86c73",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo",
+            "short": "slowHomeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.slowHomeo",
+            "short": "slowHomeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d608354a-fc35-43d2-aa12-5d62b80b1019",
           "new": {
             "file": "ZeroParadox/Valuation/OneWayFlow.lean",
@@ -850052,6 +851898,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d8275067-8bef-45ba-813c-e71cc2b6a9a8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_slow_of_geometric",
+            "short": "not_slow_of_geometric"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_slow_of_geometric",
+            "short": "not_slow_of_geometric",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d8396a7f-1253-46c5-af4a-8c738e995869",
           "new": {
             "file": "ZeroParadox/Category/NextTimeCategorical.lean",
@@ -852371,6 +854254,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "da11a513-eb74-4487-834c-40b72711c649",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.p_dvd",
+            "short": "p_dvd"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.p_dvd",
+            "short": "p_dvd",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -867907,6 +869827,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e5d9007e-74e5-489f-9a39-b9eeb90b09ff",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.dvd_sub_iff",
+            "short": "dvd_sub_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.dvd_sub_iff",
+            "short": "dvd_sub_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e5df4cdb-dcee-4ee0-8026-2d9b366720b4",
           "new": {
             "file": "ZeroParadox/Order/AtlasDie.lean",
@@ -868592,6 +870549,43 @@
             ]
           },
           "reason": "Arc f fix r1 (reconstruct K1): the four Kolmogorov bounds over any code map g : N -> BitString; computability stays a hypothesis on the forward forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e693a522-143c-49f6-ba1a-c443f8f5f613",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_slow_of_differentiableAt",
+            "short": "not_slow_of_differentiableAt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.not_slow_of_differentiableAt",
+            "short": "not_slow_of_differentiableAt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -897363,6 +899357,43 @@
             ]
           },
           "reason": "DS1113-1 fix (values-not-domain control, total corollary, isometric iso carries UpOrthogonal) and the qubit as a die: measurement, bit flip as isometric StrictIso, flip vs orthocomplement on lines (Tim approved 2026-11-13)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd15f135-a77f-4200-93c7-83d1c3706003",
+          "new": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "namespace": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.SwapAt",
+            "short": "SwapAt"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/SlowOrbit.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.SlowOrbit",
+            "qualified": "ZeroParadox.SlowOrbit.SwapAt",
+            "short": "SwapAt",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 15: how slowly an orbit in the p-adic numbers can tend to a fixed point",
           "verify": {
             "axioms": null,
             "sorry_free": null
