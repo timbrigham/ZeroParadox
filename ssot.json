@@ -20659,6 +20659,22 @@
           "run_id": "rc-8edea4ab-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "in a group where any two elements miss a third, no element has the property.",
+          "decl": "example@L111",
+          "elaborated_type": "∀ {G : Type u_1} [inst : AddGroup G], (∀ (x y : G), ∃ z, z ≠ x ∧ z ≠ y) → ∀ (p : G), ¬ZeroParadox.SumIndecomposable.IsSumIndecomposable p",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "0a4245c2-8e81-5828-a319-6df1fbcfbe37",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 111,
+          "line_sha256": "482d2f33ebee4b2374f8df353c8b4322bf74b42979853c455494122e95cac4ef",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "Definition: antisymmetrization of inclusion on MemGraph n (hypersets presentable on n nodes).",
           "decl": "ZeroParadox.MemGraph.HSet",
           "elaborated_type": "ℕ → Type",
@@ -20737,6 +20753,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a900a11d-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "for c nonzero, every continuous injection of [0, omega^c] into itself fixes the last point; no surjectivity. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.injective_fixes_opow",
+          "elaborated_type": "∀ (c : Ordinal.{u}), c ≠ 0 → ∀ {f : ↑(Set.Iic (Ordinal.omega0 ^ c)) → ↑(Set.Iic (Ordinal.omega0 ^ c))}, Continuous f → Function.Injective f → f ⟨Ordinal.omega0 ^ c, ⋯⟩ = ⟨Ordinal.omega0 ^ c, ⋯⟩",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "0a4c6614-2880-5123-b0af-75f4f3921cc2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 392,
+          "line_sha256": "ef018392d6a2ad34047c146c4e1d215a0ceba8d2151873574b08f13fdf022e0e",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "863e677c-54ee-43ca-b9a4-38bdaae4375e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "On Fin 3 the map 1->2 (others fixed) is not step-compatible with the partition {0,1},{2}.",
@@ -53779,6 +53811,22 @@
           "run_id": "gate-reconstruct-2026-12-23-atlasfu-r3"
         },
         {
+          "blind_reading": "some self-homeomorphism (type not printed) of [0, epsilon-zero doubled] sends the last point to epsilon-zero.",
+          "decl": "example@L478",
+          "elaborated_type": "∃ h, ↑(h ⟨ε_ 0 + ε_ 0, ⋯⟩) = ε_ 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "1aa925b8-1456-545e-a295-95975daceedd",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 478,
+          "line_sha256": "171b6e0a17921bce0e76abc8d6c577d80635a53c3b35dc5f97fd155e06d6eb04",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "The length-m prefix of s is a list-prefix of the length-n prefix of t exactly when m ≤ n and s, t agree on the first m positions.",
           "decl": "ZeroParadox.tapePrefix_prefix_iff",
           "elaborated_type": "∀ (s t : ℕ → Bool) (m n : ℕ),\n  ZeroParadox.tapePrefix s m <+: ZeroParadox.tapePrefix t n ↔ m ≤ n ∧ ∀ i < m, s i = t i",
@@ -70129,6 +70177,22 @@
           "registry_id": "50573fd2-821b-4340-adc0-0c576fe0ca7b",
           "registry_id_reason": null,
           "run_id": "rc-d172aa5d-Disjunctive-2026-11-22"
+        },
+        {
+          "blind_reading": "epsilon-zero + epsilon-zero does not have it.",
+          "decl": "example@L126",
+          "elaborated_type": "¬ZeroParadox.SumIndecomposable.IsSumIndecomposable (ε_ 0 + ε_ 0)",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "22b7a13a-48ff-5b3c-be10-21697a743a0e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 126,
+          "line_sha256": "83c8fc2a4c51259ccdc481759ebfafc2fdfd939ed05042c615e50903c7b18ec9",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "Ordinals carry no Primcodable (effective countable coding) structure.",
@@ -100547,6 +100611,22 @@
           "run_id": "bd-B22-2026-11-16"
         },
         {
+          "blind_reading": "among the natural numbers only 0 and 1 have the property. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.nat_iff",
+          "elaborated_type": "∀ (n : ℕ), ZeroParadox.SumIndecomposable.IsSumIndecomposable n ↔ n = 0 ∨ n = 1",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "327ae100-41a9-5e00-857a-7e004615e449",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 60,
+          "line_sha256": "1aaf913fc8137db891beafbce78cfba1f4dbb622f2809e75912ea6448c9f70a7",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "a484e06c-5695-4106-9be9-e6d8b00c8ba8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "In the Kleisli category of PMF, for n > 0 the object fC(n) is not isomorphic to fC(0) (fC(0) admits no morphism from fC(n); it behaves as an empty type).",
           "decl": "ZeroParadox.kleisli_obj_not_iso_bot",
           "elaborated_type": "∀ {n : ℕ},\n  0 < n → IsEmpty (ZeroParadox.fC_functor.obj n ≅ ZeroParadox.fC_functor.obj 0)",
@@ -104195,6 +104275,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP2-2026-11-22"
         },
         {
+          "blind_reading": "1 does not have it, type not printed.",
+          "decl": "example@L119",
+          "elaborated_type": "¬ZeroParadox.SumIndecomposable.IsSumIndecomposable 1",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "344028ba-6b46-503e-bc8f-54dbafb8fa6d",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 119,
+          "line_sha256": "572f945635fb26c72af3f8716691692c4cf48a60e7bd0eb0705e767e619e48f9",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "Two predecessors is monotone.",
           "decl": "ZeroParadox.Motion.fanIn_mono",
           "elaborated_type": "∀ {α : Type u} {M N : ZeroParadox.Motion α}, M ≤ N → ∀ (y : α), M.FanIn y → N.FanIn y",
@@ -105249,6 +105345,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP2-2026-11-22"
+        },
+        {
+          "blind_reading": "2 does not have it, type not printed.",
+          "decl": "example@L117",
+          "elaborated_type": "¬ZeroParadox.SumIndecomposable.IsSumIndecomposable 2",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "34ba1809-c979-58cf-9991-41d88115dee3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 117,
+          "line_sha256": "bb88093dc1cb27b5927a5ba131b216ed898e9d398b8b9893749d3527aeb8490f",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "<e0, i e0> = i, and no lax morphism sends the lower point to i e0.",
@@ -111395,6 +111507,22 @@
           "run_id": "bd-B13-2026-11-16"
         },
         {
+          "blind_reading": "the two-point segment [0, 1] has a self-homeomorphism that moves 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.not_lastPointFixed_one",
+          "elaborated_type": "¬ZeroParadox.SumIndecomposable.LastPointFixed 1",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "37cf96d8-af98-59b9-b10a-e5e7ff0e82bd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 442,
+          "line_sha256": "c971d9a921453323d2db257282f9b5d7c663ed3596528eb7b94677c89f15107b",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "536eff03-f72e-4cfa-be37-7a65afe2a3d2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "On the one-point compactification of Q_2 under multiplication-by-2^n scaling, rInv reverses the step; 0 and infinity are self-only; no source, no sink.",
           "decl": "example@L2442",
           "elaborated_type": "∀ (n : ℤ),\n  have M := ZeroParadox.Motion.ofTotal id ⋯ fun a b => b = ZeroParadox.rScale n a;\n  (∀ (a b : ZeroParadox.Sphere), M.step a b ↔ M.step (ZeroParadox.rInv b) (ZeroParadox.rInv a)) ∧\n    M.SelfOnlyAt ↑0 ∧\n      M.SelfOnlyAt OnePoint.infty ∧\n        (∀ (y : ZeroParadox.Sphere), ¬M.reverse.NoStepAt y) ∧ ∀ (y : ZeroParadox.Sphere), ¬M.NoStepAt y",
@@ -113089,6 +113217,22 @@
           "registry_id": "4012b753-bda5-4196-88c1-170935d1a436",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r1"
+        },
+        {
+          "blind_reading": "no such map sends 0 to omega + 0, so r > 0 is needed in the exchange.",
+          "decl": "example@L380",
+          "elaborated_type": "¬∃ f, f 0 = ω + 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "3881caa4-223f-5a32-a262-e9cd33748b1e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 380,
+          "line_sha256": "34b4b10b04706e7e60802e6f199474443c62854e8159d10b122c147acb193614",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "Cluster reading: Abstract class: a pointed (semilattice) carrier with a self-map and an N-infinity valued function, infinite exactly at the base point and increasing by 1 under the map off the base point; consequence: the base point is the unique fixed point. Concrete Z_2 instances: 2-adic valuation (top at 0), order-reversal against the norm, doubling.",
@@ -117571,6 +117715,22 @@
           "run_id": "bd-B02b-2026-11-16"
         },
         {
+          "blind_reading": "an ordinal fails the property exactly when it is a + r with 0 < r <= a. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.not_iff_exists_split",
+          "elaborated_type": "∀ (b : Ordinal.{u}), ¬ZeroParadox.SumIndecomposable.IsSumIndecomposable b ↔ ∃ a r, 0 < r ∧ r ≤ a ∧ a + r = b",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "3adff8a8-de17-5358-ae8a-63f36633022f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 419,
+          "line_sha256": "20a0877b3d427ac9d4ab4716922a6cf050ed25e18c544e81a1cd272ded611bbe",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "d3961f2c-1d8a-4e87-87ea-986f7a9159ef",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "The one-point order has a least and greatest element (the same point), the empty order has neither, and Fin 3 has both.",
           "decl": "example@L3709",
           "elaborated_type": "ZeroParadox.PoleEnds PUnit.{u_1 + 1} true true ∧\n  (IsBot PUnit.unit ∧ IsTop PUnit.unit) ∧\n    ZeroParadox.PoleEnds Empty false false ∧ ZeroParadox.PoleEnds (Fin 3) true true",
@@ -120931,6 +121091,22 @@
           "run_id": "bd-M3-2026-11-16"
         },
         {
+          "blind_reading": "for r > 0 and any a there is a self-homeomorphism of all the ordinals exchanging r and a + r and preserving [0, a + r] (in both directions). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.exchange_add",
+          "elaborated_type": "∀ (a r : Ordinal.{u}), 0 < r → ∃ f, f r = a + r ∧ f (a + r) = r ∧ ∀ (x : Ordinal.{u}), x ≤ a + r ↔ f x ≤ a + r",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "3c686794-7183-5bc9-a5ab-37ee20ef3252",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 235,
+          "line_sha256": "7bbb645e6506697308159841eeba44a4695ef10cc448d4421e17ee38f687c8f1",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "11a07f53-4777-4665-ad6f-9cabfba1e6b7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "Some motion on Bool has a corner and does not climb.",
           "decl": "example@L233",
           "elaborated_type": "∃ M, M.Corner ∧ ¬M.Climb",
@@ -123633,6 +123809,22 @@
           "registry_id": "e1a65f52-3d06-40ba-815e-c12f22aa38b3",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r3"
+        },
+        {
+          "blind_reading": "every self-homeomorphism of [0, b] fixes b exactly when b is 0 or omega^c with c > 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.lastPointFixed_iff_opow",
+          "elaborated_type": "∀ (b : Ordinal.{u}), ZeroParadox.SumIndecomposable.LastPointFixed b ↔ b = 0 ∨ ∃ c, 0 < c ∧ Ordinal.omega0 ^ c = b",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "3dc18e2b-e41d-53f7-8933-a8114b240253",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 462,
+          "line_sha256": "c8ed927a5de95d44962d7dd329e1391c9a5f1c516ed0d91973138e15067669c0",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "504ae95b-69d7-4d2d-ba7c-27a772701371",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "On N, the identity step raises, steps 0 to 0, and only 0 steps into 0.",
@@ -132323,6 +132515,22 @@
           "run_id": "rc-505b637f-WD-DCBP2-2026-11-26"
         },
         {
+          "blind_reading": "for ordinals the property is the library's additively principal, 0 included. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.ordinal_iff_isPrincipal",
+          "elaborated_type": "∀ (p : Ordinal.{u}), ZeroParadox.SumIndecomposable.IsSumIndecomposable p ↔ Ordinal.IsPrincipal (fun x1 x2 => x1 + x2) p",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "41e3319e-56d9-5fcb-86e1-ae7f5fc91cd3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 66,
+          "line_sha256": "7508e5773134cf5e49ebde34fad1cf5add856e845a0ddf919b18ea72fa2af310",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "e8c727e4-9ad8-46e4-9860-13ae9551f6d5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "On the conaturals every decidable transition relation satisfies the halted/self-loop-only/leaves trichotomy at every point, with no extra hypothesis and choice-free.",
           "decl": "ZeroParadox.Motion.overTrichotomy_ninf_boolStep",
           "elaborated_type": "∀ (r : ZeroParadox.NInf → ZeroParadox.NInf → Bool)\n  (y : ZeroParadox.NInf), (ZeroParadox.Motion.ofTotal id ⋯ fun a b => r a b = true).OverTrichotomy y",
@@ -139379,6 +139587,22 @@
           "run_id": "gate-reconstruct-2026-12-24-henon-r4"
         },
         {
+          "blind_reading": "the order isomorphism between [0, b) with a top added and [0, b]. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.topIso",
+          "elaborated_type": "(b : Ordinal.{u}) → WithTop ↑(Set.Iio b) ≃o ↑(Set.Iic b)",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "44ef60f0-0dd1-5035-a542-054ce0073944",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 159,
+          "line_sha256": "f2ae203defbf0280f8ef30f08314de49d45996235c0cc85179ab35566644c62d",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "b061fef9-9806-40d3-b4c8-0ff6cbe907a6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "in a normed field, conjugate scalings: c^{t(n)} → 1 implies d^{t(n)} → 1. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.scaleConj_return_times",
           "elaborated_type": "∀ {K : Type u_1} [inst : NormedField K] {c d : K} {hc : c ≠ 0} {hd : d ≠ 0}, ZeroParadox.ScaleConj c d hc hd → ∀ (t : ℕ → ℕ), Filter.Tendsto (fun n => c ^ t n) Filter.atTop (nhds 1) → Filter.Tendsto (fun n => d ^ t n) Filter.atTop (nhds 1)",
@@ -141233,6 +141457,22 @@
           "registry_id": "9c514d6a-c7ee-405f-ab74-c1d5675c91e4",
           "registry_id_reason": null,
           "run_id": "bd-B06-2026-11-16"
+        },
+        {
+          "blind_reading": "in a linear order every element has it, for an addition not printed (max or min fits).",
+          "decl": "example@L130",
+          "elaborated_type": "∀ {L : Type u_1} [inst : LinearOrder L] (p : L), ZeroParadox.SumIndecomposable.IsSumIndecomposable p",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "45f36d40-77fd-5d7a-a32c-af09a4896344",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 130,
+          "line_sha256": "25abf1a21836df44649047676be4abb33d20fbf13f0e5650037ef7a3ffaeaad0",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "An explicit non-injective self-map of N has fan-in at 0 and no point entered only from itself and no point stepping only to itself.",
@@ -173395,6 +173635,22 @@
           "run_id": "gate-reconstruct-2026-12-29-b10-fix-r2"
         },
         {
+          "blind_reading": "that isomorphism sends the added top to b. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.topIso_top",
+          "elaborated_type": "∀ (b : Ordinal.{u}), ↑((ZeroParadox.SumIndecomposable.topIso b) ⊤) = b",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "561cffa5-cc7f-5955-90e9-aa2ecbaa64ab",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 173,
+          "line_sha256": "9b6fcdf561b3f0f605a564c127e0451f24088be14a96f210372e0aed2988f33c",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "ab0cd737-0d01-438b-93bb-cc03d87d8800",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "the cast of the numeral 2 is 2. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.HenonTwo.coe_two'",
           "elaborated_type": "↑2 = 2",
@@ -174353,6 +174609,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-DCBP3-2026-11-22"
+        },
+        {
+          "blind_reading": "epsilon-zero < epsilon-zero + 1, while top + 1 = top.",
+          "decl": "example@L193",
+          "elaborated_type": "ε_ 0 < ε_ 0 + 1 ∧ ⊤ + 1 = ⊤",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "568b549a-fbf0-5e9d-bd4b-1d57034c6269",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 193,
+          "line_sha256": "d1707c8c359803d752a175a3db31bdcfe43b1a3ea87baed23c748bd353ebdc53",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "There is phi with underlying function complement such that tapeCons false fixes the all-false sequence and tapeCons true fixes phi(all-false) = all-true.",
@@ -179281,6 +179553,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d7091882-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "omega^0 = 1, omega^1 = omega, omega^(epsilon-zero) = epsilon-zero.",
+          "decl": "example@L79",
+          "elaborated_type": "ω ^ 0 = 1 ∧ ω ^ 1 = ω ∧ ω ^ ε_ 0 = ε_ 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "58defbc4-5f14-5f75-bc95-47d5bd7112ab",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 79,
+          "line_sha256": "618636d879e5d93ceb0fb56302c93e702a038ee5bdd82c07ca14d5312fe6f7cb",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "Basis vectors of ℂ^n indexed by a label sequence with no immediate repeats; consecutive ones orthogonal.",
@@ -193379,6 +193667,22 @@
           "run_id": "rc-6749c34a-DIEP6-2026-11-20"
         },
         {
+          "blind_reading": "in the ordinals with a top, a + omega^c = omega^c exactly when a < omega^c. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.add_opow_eq_iff",
+          "elaborated_type": "∀ (c : Ordinal.{u}) (a : WithTop Ordinal.{u}), a + ↑(Ordinal.omega0 ^ c) = ↑(Ordinal.omega0 ^ c) ↔ a < ↑(Ordinal.omega0 ^ c)",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "5f676cbd-4f8c-57a4-9257-afb8acf4ad5e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 136,
+          "line_sha256": "1d82f09ef581b4d6ed9220e5e7f6b54ed4e8a0befa4b0a6f674464d21806d12c",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "14dc2b49-c685-4851-b63c-b03b477af5ed",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "Every x in Q_2 equals 2^(v(x)) times its unit part.",
           "decl": "ZeroParadox.fieldLine_decomp",
           "elaborated_type": "∀ (x : ℚ_[2]), x = 2 ^ x.valuation * ZeroParadox.fieldLineLabel x",
@@ -194561,6 +194865,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP1-2026-11-20"
+        },
+        {
+          "blind_reading": "for r > 0, some self-homeomorphism of [0, a + r] sends the last point to r. (For a + r = r this says nothing is moved.) [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.lastPoint_moved",
+          "elaborated_type": "∀ (a r : Ordinal.{u}), 0 < r → ∃ h, ↑(h ⟨a + r, ⋯⟩) = r",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "5fe51980-03ee-5564-a6ea-9c36f0f0a647",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 413,
+          "line_sha256": "97e6817964b92756420056c777d8b4bab8afa1613d4662af20ea79ce45789d2a",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "a16724f2-4daf-4149-9f03-2147e5a0137f",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "A nonempty word has exactly one lower cover in the prefix order, its dropLast.",
@@ -200851,6 +201171,22 @@
           "run_id": "gate-reconstruct-2026-12-24-henon-r9"
         },
         {
+          "blind_reading": "a continuous self-map of [0, omega] need not fix omega, so injectivity cannot simply be dropped.",
+          "decl": "example@L405",
+          "elaborated_type": "∃ f, Continuous f ∧ f ⟨ω, ⋯⟩ ≠ ⟨ω, ⋯⟩",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "6307aad7-f29d-5b98-97b8-4896aafc013a",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 405,
+          "line_sha256": "4ffd48b9a65c0129bb80d5e1753d4a0d29a4cb8aed279cbe06fccdd0dd8a912d",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "If a run has all its points in a common non-landing stage with UP value c, no element of c is inevitably reached from the run start.",
           "decl": "ZeroParadox.Motion.not_arrives_of_stageClosure",
           "elaborated_type": "∀ {α : Type u} {M : ZeroParadox.Motion α} {s : ℕ → α},\n  M.IsRun s → ∀ {c : Part α}, M.StageClosure (Set.range s) c → ∀ {y : α}, y ∈ c → ¬M.Arrives y (s 0)",
@@ -206883,6 +207219,22 @@
           "run_id": "rc-8d5e325e-DIEP5-2026-11-19"
         },
         {
+          "blind_reading": "an adjoined zero (the types print only 0; the name says WithZero R) has the property over any type with an addition, no hypothesis. [propext]",
+          "decl": "ZeroParadox.SumIndecomposable.withZero_zero",
+          "elaborated_type": "∀ {R : Type u_1} [inst : Add R], ZeroParadox.SumIndecomposable.IsSumIndecomposable 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "65e38be9-9564-5903-aa50-661f78282f72",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 56,
+          "line_sha256": "4268e3b9c04f05edffd74288bb4d468baacd4ba78a0e4c27a77f126ede2e92c5",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "0c39c34f-ba4b-4ccf-8574-53de02a94d7b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "(b, n) -> some (b, n+1).",
           "decl": "ZeroParadox.carry",
           "elaborated_type": "Bool × ℕ → Option (Bool × ℕ)",
@@ -208593,6 +208945,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "for every nonzero ordinal exponent c, every self-homeomorphism of the closed initial segment [0, omega^c] fixes its last point. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.lastPointFixed_opow",
+          "elaborated_type": "∀ (c : Ordinal.{u}), c ≠ 0 → ZeroParadox.SumIndecomposable.LastPointFixed (Ordinal.omega0 ^ c)",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "66b0cd1c-0e00-5b52-802d-0c61396fe977",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 409,
+          "line_sha256": "2a62510d40faa4b64763c8896003bc2a24fd61c4889f436ce1ddbd3496dffffb",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "6ac044fc-6b6f-43e1-b5fd-366ccb5aceca",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "a 2-adic sequence with norm at most 2^(-n) and nonzero first term converges to 0. The nonzero hypothesis is not used by the conclusion (probed). [propext, Classical.choice, Quot.sound]",
@@ -215057,6 +215425,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d7091882-DCBP1-2026-11-21"
+        },
+        {
+          "blind_reading": "adding a top changes nothing for the old elements. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.withTop_coe_iff",
+          "elaborated_type": "∀ {M : Type u_1} [inst : Add M] (p : M), ZeroParadox.SumIndecomposable.IsSumIndecomposable ↑p ↔ ZeroParadox.SumIndecomposable.IsSumIndecomposable p",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "69f66388-558c-5401-96d4-9d985dd20600",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 87,
+          "line_sha256": "1d3d4333488133db916c67c8d55953ea8b807f9e6171ff77d9dd0b40531a23fb",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "e252c4df-9f54-46b8-8210-e9e82905e086",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "Ordinal successor motion agrees and does not loop; for a code with nonzero Goedel number the shift motion opposes and loops.",
@@ -228323,6 +228707,22 @@
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
         },
         {
+          "blind_reading": "in the space of all ordinals, x is in the g-th derived set (g a lifted small index) exactly when g = 0 or x is a nonzero multiple of omega^g. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_ordinal",
+          "elaborated_type": "∀ (g x : Ordinal.{u}), x ∈ CantorBendixson.iteratedDerivedSet Set.univ (Ordinal.lift.{u + 1, u} g) ↔ g = 0 ∨ x ≠ 0 ∧ Ordinal.omega0 ^ g ∣ x",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "70d0b3e5-2732-56af-94f1-a55e8c505610",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 347,
+          "line_sha256": "56bb6ae453e91cbd89a89887dd8ed599f11cbf1f209598b3d42fa0d811d304c5",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "8f6a9603-7a45-4801-b90b-a48e458f42d0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "The motion homomorphism from a coalgebra homomorphism satisfies the back condition.",
           "decl": "ZeroParadox.Motion.ofCoalgHom_stepBack",
           "elaborated_type": "∀ {α β : Type u} {M : ZeroParadox.Motion α} {N : ZeroParadox.Motion β}\n  (h : M.toCoalgebra ⟶ N.toCoalgebra), M.StepBack N (ZeroParadox.Motion.ofCoalgHom h).toFun",
@@ -238947,6 +239347,22 @@
           "run_id": "bd-B21-2026-11-16"
         },
         {
+          "blind_reading": "x is in the g-th derived set of a space exactly when it is an accumulation point of every earlier derived set. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_univ",
+          "elaborated_type": "∀ {X : Type u} [inst : TopologicalSpace X] (g : Ordinal.{u}) (x : X), x ∈ CantorBendixson.iteratedDerivedSet Set.univ g ↔ ∀ d < g, AccPt x (Filter.principal (CantorBendixson.iteratedDerivedSet Set.univ d))",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "765d36c7-c35c-5784-ae3e-3e99cdac5d1b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 276,
+          "line_sha256": "82afcec195babd06c513c9153f88076af92d82ae8bb44155d68614977cb843eb",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "4624c024-51a2-4e66-894b-690c6c206503",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "The run motion of any Option-valued step function has a total successor selector.",
           "decl": "example@L1305",
           "elaborated_type": "∀ {σ : Type} (f : σ → Option σ), (ZeroParadox.runMotion f).SelectedTotal",
@@ -243553,6 +243969,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
+        },
+        {
+          "blind_reading": "in some type not printed (the two-element group fits), 1 has the property and 0 does not.",
+          "decl": "example@L114",
+          "elaborated_type": "ZeroParadox.SumIndecomposable.IsSumIndecomposable 1 ∧ ¬ZeroParadox.SumIndecomposable.IsSumIndecomposable 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "7894cc89-cd4f-5584-8b70-f1c7b61dc3f5",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 114,
+          "line_sha256": "97f7cd570c51dd2a61f1b6d009b86ab77faf57cc22c0e1ab7005a1099726d635",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "For Option.map f on Option sigma, none is self-only forwards and backwards and not a source or sink.",
@@ -248179,6 +248611,22 @@
           "run_id": "rc-27b90a3d-r2-Kleene-2026-11-22"
         },
         {
+          "blind_reading": "a top does not have it, for another addition or type not printed.",
+          "decl": "example@L123",
+          "elaborated_type": "¬ZeroParadox.SumIndecomposable.IsSumIndecomposable ⊤",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "7ab32309-2565-5828-9dbc-48f20c6a2898",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 123,
+          "line_sha256": "bdd88510e4a5d5ca24e3992e000df946b40ec79911dd02e9301555d879b59af9",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "Constructor.",
           "decl": "ZeroParadox.Tok.t0",
           "elaborated_type": "ZeroParadox.Tok",
@@ -249057,6 +249505,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2b"
+        },
+        {
+          "blind_reading": "in the ordinals with a top: a + 0 = 0 only for a = 0, and the top absorbs on both sides.",
+          "decl": "example@L153",
+          "elaborated_type": "∀ (a : WithTop Ordinal.{u}), (a + 0 = 0 ↔ a = 0) ∧ a + ⊤ = ⊤ ∧ ⊤ + a = ⊤",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "7b31251f-e6c9-5680-8843-e3b4a9943cf8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 153,
+          "line_sha256": "f22348845d31ba86a89015cef9c3a4a4f12ecf671f81ad526d1ac667650cff84",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "Xor with a fixed mask is its own inverse (choice-free: propext, Quot.sound).",
@@ -259585,6 +260049,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-be7d3578-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "in a group, p has the property exactly when every element is p or 0; so the group has at most two elements, and for p = 0 one. [propext]",
+          "decl": "ZeroParadox.SumIndecomposable.addGroup_iff",
+          "elaborated_type": "∀ {G : Type u_1} [inst : AddGroup G] (p : G), ZeroParadox.SumIndecomposable.IsSumIndecomposable p ↔ ∀ (z : G), z = p ∨ z = 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "80663db7-096e-572f-9d7a-75ee6c7274ea",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 106,
+          "line_sha256": "e22ae35149604d7c30f6ec47d164daf845f2d55bc6d4c781e8bfd95a71724756",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "fd60b330-88ee-45d7-9fd3-54c96f15b528",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "Strong law of large numbers: Bernoulli(p)-almost every sequence has limiting frequency p.",
@@ -275185,6 +275665,22 @@
           "registry_id": "a4fb8336-281e-4b90-aff4-387d3fe71d79",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP4-2026-11-19"
+        },
+        {
+          "blind_reading": "some map (its type is not printed, presumably a self-homeomorphism of the ordinals) sends epsilon-zero to its double.",
+          "decl": "example@L269",
+          "elaborated_type": "∃ f, f (ε_ 0) = ε_ 0 + ε_ 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "884eb350-84b8-5976-9b96-ceb3d81a1fce",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 269,
+          "line_sha256": "315fdf408150e93861470da6ee431ec1553ea6591cd3c9f1070c9d1c96bd6f7f",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "If u is 1 mod p then u^(p^j) is 1 mod p^(j+1). [propext, Classical.choice, Quot.sound]",
@@ -306419,6 +306915,22 @@
           "run_id": "rc-55e0da61-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "two disjoint clopen sets A, B of any space that are homeomorphic by e: there is a self-homeomorphism of the whole space that agrees with e on A, is its own inverse, and fixes every point outside A and B. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.swap_clopen",
+          "elaborated_type": "∀ {X : Type u_1} [inst : TopologicalSpace X] {A B : Set X}, IsClopen A → IsClopen B → Disjoint A B → ∀ (e : ↑A ≃ₜ ↑B), ∃ f, (∀ (a : ↑A), f ↑a = ↑(e a)) ∧ Function.Involutive ⇑f ∧ ∀ z ∉ A, z ∉ B → f z = z",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "97f3c519-18b6-57de-9185-6fb4dd5081a7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 201,
+          "line_sha256": "842f211bbfa8eef965edbdf031e079dbbf00800b58d5046f8d893e0585d14491",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "c61bbdfd-4b40-4736-986b-7798d4c303cc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "Any order isomorphism X ~ X x X sends bottom to (bottom, bottom) (generic, elementary).",
           "decl": "ZeroParadox.pole_is_pair",
           "elaborated_type": "∀ {X : Type u_1} [inst : PartialOrder X] [inst_1 : OrderBot X] (e : X ≃o X × X), e ⊥ = (⊥, ⊥)",
@@ -309745,6 +310257,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp1"
+        },
+        {
+          "blind_reading": "an added absorbing top has the property over any type with an addition, no hypothesis. [propext]",
+          "decl": "ZeroParadox.SumIndecomposable.withTop_top",
+          "elaborated_type": "∀ {M : Type u_1} [inst : Add M], ZeroParadox.SumIndecomposable.IsSumIndecomposable ⊤",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "998f0a31-b19d-5015-aeb9-d987743bb4d2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 83,
+          "line_sha256": "2d8f06cec9abc8b85f9bb4a0161b5dbaa202b7cff6fb10d7f580eb70d49d5b1e",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "2a519d34-bd6f-4d77-b87e-539e8b7b73fe",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "The n-th bit of the first-hit sequence of r is true iff r is false at every k <= n.",
@@ -323299,6 +323827,22 @@
           "run_id": "gate-reconstruct-2026-12-25-henon-cycles-r3"
         },
         {
+          "blind_reading": "an ordinal has the property exactly when it is 0 or a power of omega (1 = omega^0 included). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.ordinal_iff",
+          "elaborated_type": "∀ (p : Ordinal.{u}), ZeroParadox.SumIndecomposable.IsSumIndecomposable p ↔ p = 0 ∨ ∃ c, Ordinal.omega0 ^ c = p",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "a028515b-f183-5564-b1fa-40eefa552105",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 74,
+          "line_sha256": "eae7a473ee3274a5e8c4dde771b33abdf2b54ce4033cf66e549071b2efc045af",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "af4efa68-d481-46ae-8728-b759747533a5",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "Structure predicate with two fields: s is a fixed point of f, and some state reachable from s differs from s.",
           "decl": "ZeroParadox.IsComputationalBottom",
           "elaborated_type": "{σ} → (σ → Option σ) → σ → Prop",
@@ -328819,6 +329363,22 @@
           "run_id": "bd-B23-2026-11-16"
         },
         {
+          "blind_reading": "0 does not have it, type not printed.",
+          "decl": "example@L118",
+          "elaborated_type": "¬ZeroParadox.SumIndecomposable.IsSumIndecomposable 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "a2e311a9-c2a6-55d4-8834-46c44b341a01",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 118,
+          "line_sha256": "f0ee668bf42ff063a6a5bd6e0a4607c0f1cbfeac0cee3a4eebd4ba9b4decd7ea",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "If every state of N has a successor, the first projection from the synchronous product satisfies the back condition.",
           "decl": "ZeroParadox.Motion.prod_fst_stepBack",
           "elaborated_type": "∀ {α β : Type u} (M : ZeroParadox.Motion α) (N : ZeroParadox.Motion β),\n  (∀ (b : β), ∃ b', N.step b b') → (M.prod N).StepBack M Prod.fst",
@@ -330177,6 +330737,22 @@
           "registry_id": "7fe0269c-81a7-4610-8283-12e847251f90",
           "registry_id_reason": null,
           "run_id": "rc-belnap-r1-opus"
+        },
+        {
+          "blind_reading": "an open embedding preserves and reflects membership in the g-th derived set. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.mem_iteratedDerivedSet_openEmbedding",
+          "elaborated_type": "∀ {X Y : Type u} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → Y}, Topology.IsOpenEmbedding f → ∀ (g : Ordinal.{u}) (x : X), x ∈ CantorBendixson.iteratedDerivedSet Set.univ g ↔ f x ∈ CantorBendixson.iteratedDerivedSet Set.univ g",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "a38653d2-ce09-5dd6-8d83-5dad715574c0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 297,
+          "line_sha256": "d3efcc98364004b7d7c192e859aa79a5d39366d18fc185e2bb1a58abf6c17900",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "5a530b32-d990-49c0-844b-0e0e1957dc1e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "With nowhere-defined closure and empty step on Nat, 0 has no step and its closure is undefined.",
@@ -352323,6 +352899,22 @@
           "run_id": "gate-reconstruct-2026-12-24-henon-r6"
         },
         {
+          "blind_reading": "with a two-sided neutral zero, 0 has the property exactly when no nonzero a has a + b = 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.zero_iff_not_reentered",
+          "elaborated_type": "∀ (M : Type u_1) [inst : AddZeroClass M], ZeroParadox.SumIndecomposable.IsSumIndecomposable 0 ↔ ¬ZeroParadox.TwoZeros.Reentered M",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "adf0c628-4f0a-57f7-b7ab-9c0275e0a4c4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 44,
+          "line_sha256": "65eb6a98a2242aff7c9762276c91bbf90d40d927df8148d48c674bab877ac796",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "3343a740-82f8-45e2-a78b-63c6f581c922",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "In a partial order, the least element strictly above a point covers it.",
           "decl": "example@L217",
           "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] (bot a : α),\n  IsLeast {x | bot < x} a → bot ⋖ a",
@@ -354129,6 +354721,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c2b3e465-ComputationCannotBe-2026-11-21-r3"
+        },
+        {
+          "blind_reading": "that isomorphism is the identity on ordinals below b. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.topIso_coe",
+          "elaborated_type": "∀ (b : Ordinal.{u}) (x : ↑(Set.Iio b)), ↑((ZeroParadox.SumIndecomposable.topIso b) ↑x) = ↑x",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "aed20207-b63f-59a7-8714-6fe009aa87e1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 176,
+          "line_sha256": "3f7c4585da02002961c9da8135a35133e6e7e3a147aa1a307697ded9033a4b1f",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "b5a2ce28-4b73-4ec0-b10a-42f20db8c571",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "With step \"b < a\" on N, every start inevitably reaches 0.",
@@ -380083,6 +380691,22 @@
           "run_id": "rc-505b637f-WD-DCBP1-2026-11-26"
         },
         {
+          "blind_reading": "the last point is fixed for epsilon-zero and for omega.",
+          "decl": "example@L474",
+          "elaborated_type": "ZeroParadox.SumIndecomposable.LastPointFixed (ε_ 0) ∧ ZeroParadox.SumIndecomposable.LastPointFixed ω",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "bbd45efa-2ccb-507d-8992-3315b15ebff4",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 474,
+          "line_sha256": "3140b5ab0336e41d686f6fabe69e51144794ed1c4ac3d57a7fb9d7c1a76e1f23",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "A type receiving an injection from ℕ is infinite (Mathlib's Infinite.of_injective).",
           "decl": "example@L3868",
           "elaborated_type": "∀ {α : Type} (s : ℕ → α), Function.Injective s → Infinite α",
@@ -382273,6 +382897,22 @@
           "registry_id": "03b16f1f-ef68-4bdb-b95f-5d5bea260d40",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-25-b12-snap-r2"
+        },
+        {
+          "blind_reading": "a top has it, type not printed.",
+          "decl": "example@L122",
+          "elaborated_type": "ZeroParadox.SumIndecomposable.IsSumIndecomposable ⊤",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "bce94788-71a9-5bc6-bb02-e37efca37f24",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 122,
+          "line_sha256": "9e2dfb505bce5897a7c6d2ca883e4e423716f2f9288b0ef1ccb9cf7ee1a9ed39",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "The functional graphs of identity and a constant map are not isomorphic.",
@@ -402382,6 +403022,22 @@
           "run_id": "rc-55e0da61-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "a predicate on an ordinal b: every self-homeomorphism of [0, b] sends b to b. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.LastPointFixed",
+          "elaborated_type": "Ordinal.{u} → Prop",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "c0eb75e8-4174-5a43-a7aa-e853a1dd57ba",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 388,
+          "line_sha256": "6247eb1e157678d73d28b54c2843b33aa396126a10a2aa83c2cd71e37bfb73e6",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "f09f445f-03cd-4453-8335-9eaf43edec2b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "The adele ring of Q (over Z) is, by definition, the product of the infinite adele ring and the finite adele ring (an equality of types).",
           "decl": "ZeroParadox.adele_is_infinite_times_finite",
           "elaborated_type": "NumberField.AdeleRing ℤ ℚ =\n  (NumberField.InfiniteAdeleRing ℚ × IsDedekindDomain.FiniteAdeleRing ℤ ℚ)",
@@ -403436,6 +404092,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8edea4ab-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "in the ordinals with a top added, an ordinal p plus a (on the right) gives p exactly when a = 0; so an ordinal, unlike the top, absorbs nothing on its right. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.coe_add_eq_iff",
+          "elaborated_type": "∀ (p : Ordinal.{u}) (a : WithTop Ordinal.{u}), ↑p + a = ↑p ↔ a = 0",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "c15ffa8f-24ed-5c33-889d-ad4f406077c0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 146,
+          "line_sha256": "9e316c6277f1399e3c7d2c178b432e4d86c5d529e71560710a2893f65c2d0dac",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "1384c46c-ab71-4735-9581-35b43ab3fd04",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "From budget 0 only the budget changes.",
@@ -424734,6 +425406,22 @@
           "run_id": "rc-26e2ba68-DXII-Dial-2026-11-27"
         },
         {
+          "blind_reading": "in the ordinals with a top, the elements with the property are 0, the powers of omega and the top. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.withTop_ordinal_iff",
+          "elaborated_type": "∀ (p : WithTop Ordinal.{u}), ZeroParadox.SumIndecomposable.IsSumIndecomposable p ↔ p = 0 ∨ (∃ c, ↑(Ordinal.omega0 ^ c) = p) ∨ p = ⊤",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "cb55eb39-a4a1-5eb2-ae62-4e8a7f06d0b7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 97,
+          "line_sha256": "6d2bae5d542cd7e3969be009dd87d80112cfd837564cfd6d2f8b643901a0e591",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "81ab6248-d9d9-4e45-9c12-9e7aab4b46e0",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "The corner step sends the n-th iterate from 0 to the (n+1)-th iterate (definitional unfolding).",
           "decl": "example@L3473",
           "elaborated_type": "∀ (n : ℕ), ZeroParadox.ordinalCornerStep ↑⊥ = ↑⊥",
@@ -435374,6 +436062,22 @@
           "run_id": "bd-B03b-2026-11-16"
         },
         {
+          "blind_reading": "a continuous injection carries the g-th Cantor-Bendixson derived set of its domain into the g-th derived set of its codomain, for every ordinal g. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.mapsTo_iteratedDerivedSet",
+          "elaborated_type": "∀ {X Y : Type u} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → Y}, Continuous f → Function.Injective f → ∀ (g : Ordinal.{u}), Set.MapsTo f (CantorBendixson.iteratedDerivedSet Set.univ g) (CantorBendixson.iteratedDerivedSet Set.univ g)",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "d071c39c-d6db-59f1-8aa9-2e944ef008e0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 286,
+          "line_sha256": "4888820ba272fe13c6d8e9e20fa8c71fe5ed569217b5f7766d62e143885af1e3",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "4c913908-a579-40d7-b22f-c08e090ac7f6",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "For finite-dimensional complex vector spaces, X isomorphic to X (+) X forces X = 0, while the infinite-dimensional free module freeNat is a nonzero class fixed by doubling (Eilenberg-swindle-type counterexample); stated over C only.",
           "decl": "example@L2806",
           "elaborated_type": "∀ (X : ModuleCat ℂ) [Module.Finite ℂ ↑X],\n  have D := Quotient.map (fun Y => Y ⊞ Y) ⋯;\n  ((ZeroParadox.Motion.ofFun D).SelfOnlyAt ⟦X⟧ → CategoryTheory.Limits.IsZero X) ∧\n    (ZeroParadox.Motion.ofFun D).SelfOnlyAt ⟦ZeroParadox.freeNat⟧ ∧\n      ¬CategoryTheory.Limits.IsZero ZeroParadox.freeNat ∧ ¬Module.Finite ℂ ↑ZeroParadox.freeNat (re-elaborated as zpExample_L2806)",
@@ -442220,6 +442924,22 @@
           "registry_id": "75de773e-fdb0-4f79-9555-7c101576b619",
           "registry_id_reason": null,
           "run_id": "bd-M3-2026-11-16"
+        },
+        {
+          "blind_reading": "p has the property exactly when the elements other than p are closed under addition; any type with an addition. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.iff_others_closed",
+          "elaborated_type": "∀ {M : Type u_1} [inst : Add M] (p : M), ZeroParadox.SumIndecomposable.IsSumIndecomposable p ↔ ∀ (a b : M), a ≠ p → b ≠ p → a + b ≠ p",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "d3d04729-69b7-5389-aedd-37beef95a89a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 38,
+          "line_sha256": "d6514e71ca31ffbde0b7fca441ad30adb1e561f4b67f4020e1ce1d50e811ad7e",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "d32b6351-91a7-4405-89b9-7b96ad408952",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "Sequences that are all 0 from index N on.",
@@ -456028,6 +456748,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-d172aa5d-DIEP3-2026-11-22"
+        },
+        {
+          "blind_reading": "if S agrees off 0 with the multiples of omega^d, its accumulation points are exactly the nonzero multiples of omega^(d+1). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.accPt_multiples",
+          "elaborated_type": "∀ (d x : Ordinal.{u}) {S : Set Ordinal.{u}}, (∀ (y : Ordinal.{u}), y ≠ 0 → (y ∈ S ↔ Ordinal.omega0 ^ d ∣ y)) → (AccPt x (Filter.principal S) ↔ x ≠ 0 ∧ Ordinal.omega0 ^ (d + 1) ∣ x)",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "da880407-fe49-5d71-8ac2-808a4907bbcd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 309,
+          "line_sha256": "cb28ca27becb2dcc017d7799727176c128a4ff099c17515624d0bd80b863e3bf",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "9888cda2-2c65-42c6-bd51-e9d72cb427cb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "With inversion conjugated by 2^k, the overlap is exactly the valuation-k shell.",
@@ -473916,6 +474652,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a346c837-DCBP5-2026-11-25"
+        },
+        {
+          "blind_reading": "b absorbs every smaller ordinal added on its left exactly when b is 0 or a power of omega. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.absorbs_below_iff",
+          "elaborated_type": "∀ (b : Ordinal.{u}), (∀ x < b, x + b = b) ↔ b = 0 ∨ ∃ c, Ordinal.omega0 ^ c = b",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "e2e54d70-a1c6-578f-9cfd-a834c812416a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 186,
+          "line_sha256": "846823e5d2f83734bf1ebebf6dab7d5e2fbbd5204030f93a8f47f3e7db6d54de",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "1d72865f-a3f8-40d7-9d63-28674fe94e75",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "On R with constant-1 UP and step !=, negation underlies no strict self-map.",
@@ -515118,6 +515870,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP7-2026-11-22"
         },
         {
+          "blind_reading": "the ordinals below b are closed under addition exactly when b is 0 or a power of omega. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.sums_below_iff",
+          "elaborated_type": "∀ (b : Ordinal.{u}), (∀ x < b, ∀ y < b, x + y < b) ↔ b = 0 ∨ ∃ c, Ordinal.omega0 ^ c = b",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "f7197564-7c8c-5e4b-b447-6d23f27c8573",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 179,
+          "line_sha256": "9a6b87cb62360b9912060d85c4bc45e87a13e31143ee3b040c0f76829d18488e",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "1fd0ee0a-34ba-46e6-8c14-1cf781a22704",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
+        },
+        {
           "blind_reading": "A Fin 3 motion (UP 1|->2, OVER 0->1) has a corner and no elbow.",
           "decl": "example@L2784",
           "elaborated_type": "have M :=\n  ZeroParadox.Motion.ofTotal (fun x => if x = 1 then 2 else x) ⋯ fun a b => a = 0 ∧ b = 1;\nM.Corner ∧ ¬M.Elbow",
@@ -516140,6 +516908,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "a predicate on an element p of any type with an addition: whenever a + b = p, one of the two summands is p itself. No law of addition is assumed. []",
+          "decl": "ZeroParadox.SumIndecomposable.IsSumIndecomposable",
+          "elaborated_type": "{M : Type u_1} → [Add M] → M → Prop",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "f78e86be-b73b-5a75-a78e-c86d5a66a398",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 35,
+          "line_sha256": "97c72b88847507fb560de7a038e0551ddf1fe6174ac79fee6bf214188493b422",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "356b9d97-0a07-41cf-9e27-974be1d15724",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "if A and B each have a member, then \"every subset at which the exchange undoes itself has decidable membership at every point\" holds if and only if EM does. No axioms. []",
@@ -523932,6 +524716,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-8edea4ab-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "every self-homeomorphism of [0, b] fixes b exactly when b has the property and b is not 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SumIndecomposable.lastPointFixed_iff",
+          "elaborated_type": "∀ (b : Ordinal.{u}), ZeroParadox.SumIndecomposable.LastPointFixed b ↔ ZeroParadox.SumIndecomposable.IsSumIndecomposable b ∧ b ≠ 1",
+          "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+          "id": "fb9c91ee-7f32-5972-b72c-ebead9105b46",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 450,
+          "line_sha256": "550058290ff5fb41721068742938cbde4196270b80076e53483bbe2a7706a3bd",
+          "path": "ZeroParadox/Ordinal/SumIndecomposable.lean",
+          "registry_id": "6b7a23f0-c575-484c-98d1-ca47e6412dbf",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3"
         },
         {
           "blind_reading": "If, in every partial order on a Type, a cover a<.b has closed interval exactly {a,b}, then excluded middle holds. So Mathlib's CovBy.Icc_eq, in that generality, is equivalent-strength to LEM (reverse-math style). Footprint [propext].",
@@ -586899,6 +587699,38 @@
           "run_id": "gate-reconstruct-2026-12-29-b12-fix-r2",
           "skipped": [],
           "started_utc": "2026-12-29T21:26:47+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "eaf6397c999bebff74e40fdb9d13139ca8a8f606",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "88d7b7d01ae961fd14b47322bdd89904e46d509e",
+              "path": "ZeroParadox/Ordinal/SumIndecomposable.lean"
+            },
+            {
+              "git_blob_id": "5d8900aa89aa59e9736dd82f16d161349ecb4aad",
+              "path": "ZeroParadox/Ordinal/Epsilon0CannotBe.lean"
+            },
+            {
+              "git_blob_id": "9ccb72f1afcf964e7b292bc95477435e16958092",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-29T23:26:26+00:00",
+          "line_sha256": "0cfabe6fed6a493e6668a4f5172eab6e924d962e3e130fad7c256cf0d8044a86",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "f5b491e8ff526bdf37c4623b32d282ea0f8620b4",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/f5b491e8ff526bdf37c4623b32d282ea0f8620b4.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-29-b13-sum-r3",
+          "skipped": [],
+          "started_utc": "2026-12-29T23:13:36+00:00"
         }
       ],
       "schema_version": "1"
@@ -587579,8 +588411,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8425,
-        "files": 333
+        "declarations": 8456,
+        "files": 334
       },
       "entries": [
         {
@@ -594941,6 +595773,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "06435524-cce4-43e2-a90e-5c0b742d4f8f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.double_real_q3",
+            "short": "double_real_q3"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.double_real_q3",
+            "short": "double_real_q3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "06568563-c8f4-4ac3-9f8c-aec4682a53e9",
           "new": {
             "file": "ZeroParadox/Category/ChoiceCantorTopology.lean",
@@ -601795,6 +602664,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0b92ff69-5ff2-428f-93bc-78a162a4dda4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.conj_kept",
+            "short": "conj_kept"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.conj_kept",
+            "short": "conj_kept",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "0baa2081-759d-4ccc-9647-c41a6d1004be",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -603675,6 +604581,43 @@
             ]
           },
           "reason": "Batch 10: a gap over the reals that closes at the rate of adding one",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "0ce30f40-2ead-402d-a753-2b6084a6ee29",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_ends_iff",
+            "short": "settingStep_ends_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_ends_iff",
+            "short": "settingStep_ends_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -615128,6 +616071,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "15e94f56-f0be-4ec1-b889-304daaaa2f1d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.scale_ends_iff",
+            "short": "scale_ends_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.scale_ends_iff",
+            "short": "scale_ends_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "15f08110-d852-4766-b121-13d9f9f51ff4",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -624209,6 +625189,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "1d732110-fe81-481d-a093-2405e9682a95",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_formula",
+            "short": "settingStep_formula"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_formula",
+            "short": "settingStep_formula",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "1d7a81a8-1262-42dd-933c-8eb9d6c044a7",
           "new": {
             "file": "ZeroParadox/Computability/ArrivalRungs.lean",
@@ -629065,6 +630082,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "22176a0e-618b-43ff-9706-19ab66f98456",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.real_addOne_attracts_both",
+            "short": "real_addOne_attracts_both"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.real_addOne_attracts_both",
+            "short": "real_addOne_attracts_both",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "221f9628-fc11-4182-b70d-e61edf34edbb",
           "new": {
@@ -632764,6 +633818,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "25877117-6940-4663-bcac-044e2b241b20",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_two_charts",
+            "short": "settingStep_two_charts"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_two_charts",
+            "short": "settingStep_two_charts",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -637817,6 +638908,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "292f67c8-deff-4d1d-a3c1-a2e2a2cf8d36",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.exists_one_lt_padic_norm",
+            "short": "exists_one_lt_padic_norm"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.exists_one_lt_padic_norm",
+            "short": "exists_one_lt_padic_norm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "2930d889-34ee-49a9-83f7-ceef621fe5a8",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -640031,6 +641159,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2b501217-b583-4a35-8acd-7d48cf1b5189",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.real_log_step",
+            "short": "real_log_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.real_log_step",
+            "short": "real_log_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -643108,6 +644273,43 @@
             ]
           },
           "reason": "Price of a self-copy map on every infinite type (SelfCopyPrice.lean, 2026-12-23)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2df2d683-b2f8-4210-ae7b-d6ad562397ed",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_conj",
+            "short": "settingStep_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_conj",
+            "short": "settingStep_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -652646,6 +653848,43 @@
             ]
           },
           "reason": "Occurrence link (2026-11-03): CrossingTrials § VIII — a tape that fired at least once gives t_snap_given's hcc1/hocc by dropping the stutter prefix; firing at least once has measure one; typicality gives firing at least once. hw is the occurrence commitment as an explicit hypothesis.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "35d031da-9e5b-4798-9883-86c154895624",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.padic_addOne_not_attracts",
+            "short": "padic_addOne_not_attracts"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.padic_addOne_not_attracts",
+            "short": "padic_addOne_not_attracts",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -701679,6 +702918,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5eb5ea25-0351-4628-9c3a-088ba5a702b0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.Kept",
+            "short": "Kept"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.Kept",
+            "short": "Kept",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "5eb769de-4ec3-400a-b914-0be2d3cb3cb4",
           "new": {
@@ -713401,6 +714677,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "68b11d4c-09dc-415d-8b9b-e6f3c9c33213",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.norm_two_q2",
+            "short": "norm_two_q2"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.norm_two_q2",
+            "short": "norm_two_q2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "68b3aa5c-686a-4468-8f7a-ff500e7008a7",
           "new": {
@@ -722582,6 +723895,43 @@
             ]
           },
           "reason": "die-negswap-1111: negation on the double-negation layer as the pole swap (PoleCorners § VI); the corner's DNE reduction to excluded middle (Die § III); Escardó searchability against Bool-valued OVER (Die § XXIII); Tim 'Land it' 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "70ef7627-ebb8-40f9-9700-6905dd63f4e7",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.Exchanged",
+            "short": "Exchanged"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.Exchanged",
+            "short": "Exchanged",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -733975,6 +735325,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7ae6b2f3-9a91-4c29-9a0e-6473246fabd8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.padic_addOne_not_repels",
+            "short": "padic_addOne_not_repels"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.padic_addOne_not_repels",
+            "short": "padic_addOne_not_repels",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14 round 1 corrections: wider forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7af2c61f-9f70-45eb-84e5-b3aa9f5d5205",
           "new": {
             "file": "ZeroParadox/Information/ConservationRandomInput.lean",
@@ -737840,6 +739227,43 @@
             ]
           },
           "reason": "RiemannSphere § IX: rounding the 2-adic valuation to an even landing (UP/DOWN), the flip conjugating one into the other, and rInv conjugating multiplication by u into multiplication by u^-1",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7e3bb4a6-67c2-416e-90d8-8769293f909d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.forced_exchange",
+            "short": "forced_exchange"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.forced_exchange",
+            "short": "forced_exchange",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -743527,6 +744951,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "82a1baec-d34c-40e8-adee-9a5dc9a68059",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.exists_padic_norm_lt_one",
+            "short": "exists_padic_norm_lt_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.exists_padic_norm_lt_one",
+            "short": "exists_padic_norm_lt_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "82a81d64-b0eb-4b86-8186-b1584d089330",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -744589,6 +746050,43 @@
             ]
           },
           "reason": "Dipole (pointwise north-south dynamics on the UP leg) in LimitMotion § VI: lmSinkOf, lmDipole, the OnePoint Q2 doubling/halving instance, OVER-level and reverse-partner facts, R and identity controls (Tim ruling 33, 2026-11-22)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "83866c83-7708-496f-bb84-0a5a0604db3c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.norm_one_open_padic_not_real",
+            "short": "norm_one_open_padic_not_real"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.norm_one_open_padic_not_real",
+            "short": "norm_one_open_padic_not_real",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -781363,6 +782861,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "a19bb82c-013a-4c59-9c64-04cb17fedc69",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.log_ends",
+            "short": "log_ends"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.log_ends",
+            "short": "log_ends",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "a19c9f6f-64ef-4b54-aed5-a4080a3c69eb",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -790946,6 +792481,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "aa676f40-31ed-423f-bb7f-2d158154c833",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingView_ends",
+            "short": "settingView_ends"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingView_ends",
+            "short": "settingView_ends",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "aa79c5ef-c334-4632-b6bb-9916b98ee4f2",
           "new": {
             "file": "ZeroParadox/Order/Atlas.lean",
@@ -796052,6 +797624,43 @@
             ]
           },
           "reason": "ForkSchema.lean: fork schema as initial algebra vs terminal coalgebra (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ae7d0b2c-d112-4b65-88f4-d2a0fad9c318",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.finite_place_lt_one",
+            "short": "finite_place_lt_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.finite_place_lt_one",
+            "short": "finite_place_lt_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -810623,6 +812232,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ba146f05-f7b5-4a75-8bf9-6c04cf23229a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingView_some",
+            "short": "settingView_some"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingView_some",
+            "short": "settingView_some",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ba160d3e-82a8-4106-83e7-afb6ed5a9bba",
           "new": {
             "file": "ZeroParadox/Information/Surprisal.lean",
@@ -816278,6 +817924,43 @@
             ]
           },
           "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "bee48ef9-e690-4b84-8daf-3cfc15be3a42",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.exchanged_no_conj",
+            "short": "exchanged_no_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.exchanged_no_conj",
+            "short": "exchanged_no_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -822335,6 +824018,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c393f750-593b-481a-afca-9b256a2b1d78",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.scale_table",
+            "short": "scale_table"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.scale_table",
+            "short": "scale_table",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -830112,6 +831832,43 @@
             ]
           },
           "reason": "One flip exchanging two dyadic solenoids in the 3-sphere (TwoSolenoids.lean, 2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ca344203-1339-4553-9e06-188ab527f316",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep",
+            "short": "settingStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep",
+            "short": "settingStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -847849,6 +849606,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d7e245b0-06c0-48c9-b973-c22fc0d76362",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_norm_one",
+            "short": "settingStep_norm_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_norm_one",
+            "short": "settingStep_norm_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14 round 1 corrections: wider forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d7e52547-7854-4bdd-966b-6a9692b8f957",
           "new": {
             "file": "ZeroParadox/Algebra/WheelMotions.lean",
@@ -856348,6 +858142,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "de431104-f03b-4c35-8216-6c51a9d01f8b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.double_real_q2",
+            "short": "double_real_q2"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.double_real_q2",
+            "short": "double_real_q2",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "de439962-132b-4906-a11b-0d24af4e388b",
           "new": {
             "file": "ZeroParadox/Multihomed/CollapseDie.lean",
@@ -857263,6 +859094,43 @@
             ]
           },
           "reason": "New file Order/Atlas.lean — atlas slice 1: category of elements over the free category on named generators; two-chart instance Ordinal / WithBot Ordinal (D-1220-4..6)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "df0a7dfe-fb89-426f-85a2-dc5248c80489",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.not_both",
+            "short": "not_both"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.not_both",
+            "short": "not_both",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -875086,6 +876954,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ecbce6ba-2d02-4801-8d52-2717e6f07fb1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.q2_settingStep_norm_one",
+            "short": "q2_settingStep_norm_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.q2_settingStep_norm_one",
+            "short": "q2_settingStep_norm_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ecc25bb4-d4ce-482f-99ff-1a29ce21c940",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -888197,6 +890102,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f749cba3-a7ef-4932-8c53-7ea42e4dcfcc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.scale_inverse",
+            "short": "scale_inverse"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.scale_inverse",
+            "short": "scale_inverse",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f74fc6c8-44be-491c-ac63-3011b15b9dca",
           "new": {
             "file": "ZeroParadox/Ordinal/Epsilon0LeastFP.lean",
@@ -895972,6 +897914,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd8aafe7-cce3-4007-ae54-70819e588301",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingView",
+            "short": "settingView"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingView",
+            "short": "settingView",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 14: scalings under a change of chart, which end attracts, kept or exchanged",
           "verify": {
             "axioms": null,
             "sorry_free": null
