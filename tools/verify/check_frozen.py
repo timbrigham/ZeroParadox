@@ -244,6 +244,9 @@ def push_base():
 
     Falls back to HEAD when there is no upstream (a fresh clone, a detached probe), and the basis is
     PRINTED on every run so a fallback can never be mistaken for a comparison."""
+    told = common.pushed_base()
+    if told:
+        return told, 'upstream'
     p = subprocess.run(['git', 'rev-parse', '--abbrev-ref', '@{upstream}'], cwd=REPO,
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     ref = (p.stdout or '').strip()
@@ -539,10 +542,16 @@ def _plant(root, baseline, source=True):
 # the wrong reason (`DC-22`). The gap is named in `queue/tooling-retire-last-two-signal-files.md`.
 
 
-def _invoke(root):
-    """Run the checker the way a caller does: as a subprocess, reading only exit code and text."""
+def _invoke(root, pushed_onto=None):
+    """Run the checker the way a caller does: as a subprocess, reading only exit code and text.
+
+    The exact-checkout variables are this fixture's own, never inherited from the push running it."""
+    env = {k: v for k, v in os.environ.items()
+           if k not in (common.EXACT_ENV, common.PUSH_BASE_ENV)}
+    if pushed_onto:
+        env[common.EXACT_ENV], env[common.PUSH_BASE_ENV] = '1', pushed_onto
     p = subprocess.run([sys.executable, os.path.join(root, 'tools', 'verify', 'check_frozen.py'),
-                        '--block'], cwd=root, capture_output=True, text=True,
+                        '--block'], cwd=root, capture_output=True, text=True, env=env,
                        encoding='utf-8', errors='replace')
     return p.returncode, (p.stdout or '') + (p.stderr or '')
 
@@ -579,6 +588,17 @@ def _case_growth_behind_upstream(root, bare):
     _fix_git(['add', '-A'], root)
     _fix_git(['commit', '-m', 'grow'], root)                       # … and COMMIT it
     return _invoke(root)
+
+
+def _case_growth_detached(root):
+    """Committed growth on NO branch, as in a temporary checkout of the pushed commit."""
+    _seed(root, '# header\n%s\n' % _FIX_A)
+    base = (_fix_git(['rev-parse', 'HEAD'], root).stdout or '').strip()
+    _plant(root, '# header\n%s\n%s\n' % (_FIX_A, _FIX_B))
+    _fix_git(['add', '-A'], root)
+    _fix_git(['commit', '-m', 'grow'], root)
+    _fix_git(['checkout', '--detach'], root)
+    return _invoke(root, pushed_onto=base)
 
 
 def selftest_behaviour():
@@ -621,6 +641,11 @@ def selftest_behaviour():
         rows.append(('…and the basis it reports is the UPSTREAM, not HEAD',
                      'upstream' in out and 'what the REMOTE already has' in out,
                      'FRZ-4: a silent fallback must never read as a remote comparison'))
+
+        code, out = _case_growth_detached(os.path.join(tmp, 'detached'))
+        rows.append(('growth in a temporary checkout still EXITS 1',
+                     code == 1 and 'GREW' in out and 'what the REMOTE already has' in out,
+                     'push_base() ignoring common.pushed_base() -> compares HEAD with itself'))
 
         code, out = _case_removal(os.path.join(tmp, 'noupstream'))
         rows.append(('with NO upstream the banner does NOT claim the remote',
