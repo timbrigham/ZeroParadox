@@ -55,13 +55,13 @@ Searched 2026-12-30. A null result says nothing about what exists.
   [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit `147a587f`, `PaperLib/Dynamics/Complex/Multiplier/Basin.lean`.
   Near a fixed point `z₀` with derivative of norm below `ρ < 1`, `‖f^[n] z - z₀‖ ≤ ρ ^ n * ‖z - z₀‖` (`IsAttractingFixedPt.exists_ball_mapsTo_and_norm_iterate_le`);
   with derivative of norm above `σ > 1`, `σ * ‖z - z₀‖ ≤ ‖f z - z₀‖` (`IsRepellingFixedPt.exists_ball_le_norm_and_inter_fixedPoints_eq`). Read, not built.
-  Over `ℝⁿ` the attracting case is classical: H. De Sterck and Y. He, arXiv:2109.14176, p. 3, Theorem 1.3, there called the Ostrowski Theorem. § I starts from an orbit
-  that is assumed to tend to `0`.
+  Over `ℝⁿ`, for a derivative whose spectral radius is above 0 and below 1, such a rate is classical: H. De Sterck and Y. He, arXiv:2109.14176, p. 3, Theorem 1.3,
+  there called the Ostrowski Theorem.
 - § I, derivative of norm 1 over `ℚ_[p]`. S. Albeverio and S. V. Kozyrev, arXiv:1105.1506, p. 6, Lemma 4: if `f : ℚ_p → ℚ_p` is differentiable at `a` with nonzero derivative, then
   `|f(x) - f(a)| = |f'(a)| |x - a|` on a small ball about `a`; if the derivative is zero, `|f(x) - f(a)| ≤ C |x - a|` on a small ball, for every `C > 0`.
   They cite W. H. Schikhof, "Ultrametric Calculus" (1984), which was not opened here. The part of § I at `‖d‖ = 1` applies this to orbits.
 - § I, orbits. R. L. Benedetto, "Non-Archimedean Dynamics in Dimension One: Lecture Notes" (Arizona Winter School 2010), p. 29, proof of Proposition 4.3: for a rational function
-  over a complete, algebraically closed non-Archimedean field (the page says that the argument over `ℂ` is essentially the same) with fixed point 0 and multiplier `λ ≠ 0`, `|φ(z)| = |λ| |z|` on a disk about 0, and `|φⁿ(z)| = |λ|ⁿ |z|` there if `|λ| ≤ 1`; if `|λ| > 1`, every point near 0 other than 0 leaves the disk; for `λ = 0`,
+  over a complete, algebraically closed non-Archimedean field with fixed point 0 and multiplier `λ ≠ 0`, `|φ(z)| = |λ| |z|` on a disk about 0, and `|φⁿ(z)| = |λ|ⁿ |z|` there if `|λ| ≤ 1`; if `|λ| > 1`, every point near 0 other than 0 leaves the disk; for `λ = 0`,
   `|φⁿ(z)| ≤ εⁿ |z|` near 0 for some `ε < 1`. P. 30, Remark 4.4: over `ℂ`, attraction to a rationally indifferent fixed point is far slower than exponential,
   like that of `∞` under `z ↦ z + 1`.
 - § I, the map of the control over a p-adic field. In Lean:
