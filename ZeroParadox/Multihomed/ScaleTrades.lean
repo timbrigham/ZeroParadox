@@ -1,4 +1,4 @@
--- what a change of chart does to an attracting or repelling fixed point: a homeomorphism carrying one map to the other keeps it, and for two scalings off norm 1 it is kept or exchanged by one rule in the two norms; for a fraction of size other than 1 the real and some p-adic chart disagree at 0; the Beverton-Holt map as a scaling seen through `d ↦ 1 / (1 + d)`; credits in `ScaleTrades.md`.
+-- what a change of chart does to an attracting or repelling fixed point: a homeomorphism carrying one map to the other keeps it, and for two scalings off norm 1 it is kept or exchanged by one rule in the two norms; for a nonzero fraction of size other than 1 the real and some p-adic chart disagree at 0; the Beverton-Holt map as a scaling seen through `d ↦ 1 / (1 + d)`; credits in `ScaleTrades.md`.
 import ZeroParadox.Multihomed.ThreeMotions
 import Mathlib.NumberTheory.NumberField.ProductFormula
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
@@ -74,21 +74,24 @@ section Scale
 variable {K L : Type*} [NontriviallyNormedField K] [ProperSpace K]
   [NontriviallyNormedField L] [ProperSpace L]
 
-/-- `Statement:` for `a ≠ 0`, `a ≠ 1`: `0` of `K` attracts iff `‖a‖ < 1` and repels iff `1 < ‖a‖`; `∞` attracts
+/-- `Statement:` for `a ≠ 0`: `0` of `K` attracts iff `‖a‖ < 1` and repels iff `1 < ‖a‖`; `∞` attracts
     iff `1 < ‖a‖` and repels iff `‖a‖ < 1`. -/
-theorem scale_ends_iff {a : K} (ha : a ≠ 0) (ha1 : a ≠ 1) :
+theorem scale_ends_iff {a : K} (ha : a ≠ 0) :
     (IsAttractingFixedPt (lmScale a ha) (OnePoint.some 0) ↔ ‖a‖ < 1) ∧
     (IsRepellingFixedPt (lmScale a ha) (OnePoint.some 0) ↔ 1 < ‖a‖) ∧
     (IsAttractingFixedPt (lmScale a ha) OnePoint.infty ↔ 1 < ‖a‖) ∧
     (IsRepellingFixedPt (lmScale a ha) OnePoint.infty ↔ ‖a‖ < 1) := by
-  obtain ⟨-, lo, hi, at1⟩ := scale_three_cases ha ha1
+  have lo (h : ‖a‖ < 1) := (scale_three_cases ha (by rintro rfl; simp at h)).2.1 h
+  have hi (h : 1 < ‖a‖) := (scale_three_cases ha (by rintro rfl; simp at h)).2.2.1 h
   have n0 := not_both (lmScale a ha).injective (p := OnePoint.some 0)
   have ni := not_both (lmScale a ha).injective (p := OnePoint.infty)
   rcases lt_trichotomy ‖a‖ 1 with h | h | h
   · exact ⟨iff_of_true (lo h).1 h, iff_of_false (fun t => n0 ⟨(lo h).1, t⟩) h.not_gt,
       iff_of_false (fun t => ni ⟨t, (lo h).2⟩) h.not_gt, iff_of_true (lo h).2 h⟩
-  · exact ⟨iff_of_false (at1 h _).1 h.not_lt, iff_of_false (at1 h _).2 h.not_gt,
-      iff_of_false (at1 h _).1 h.not_gt, iff_of_false (at1 h _).2 h.not_lt⟩
+  · have i := scale_infty_neither_of_norm_one ha h
+    exact ⟨iff_of_false (tb_zero_not_attracting_of_norm_one ha h) h.not_lt,
+      iff_of_false (tb_zero_not_repelling_of_norm_one ha h) h.not_gt,
+      iff_of_false i.1 h.not_gt, iff_of_false i.2 h.not_lt⟩
   · exact ⟨iff_of_false (fun t => n0 ⟨t, (hi h).2⟩) h.not_gt, iff_of_true (hi h).2 h,
       iff_of_true (hi h).1 h, iff_of_false (fun t => ni ⟨(hi h).1, t⟩) h.not_gt⟩
 
@@ -104,10 +107,8 @@ theorem scale_table {a : K} {b : L} (ha : a ≠ 0) (hb : b ≠ 0) (ha1 : ‖a‖
     (Kept (lmScale a ha) (lmScale b hb) (OnePoint.some 0) OnePoint.infty ↔ ¬ (1 < ‖a‖ ↔ 1 < ‖b‖)) ∧
       (Exchanged (lmScale a ha) (lmScale b hb) (OnePoint.some 0) OnePoint.infty ↔
         (1 < ‖a‖ ↔ 1 < ‖b‖)) := by
-  have a1 : a ≠ 1 := by rintro rfl; exact ha1 norm_one
-  have b1 : b ≠ 1 := by rintro rfl; exact hb1 norm_one
-  obtain ⟨p1, p2, p3, p4⟩ := scale_ends_iff ha a1
-  obtain ⟨q1, q2, q3, q4⟩ := scale_ends_iff hb b1
+  obtain ⟨p1, p2, p3, p4⟩ := scale_ends_iff ha
+  obtain ⟨q1, q2, q3, q4⟩ := scale_ends_iff hb
   unfold Kept Exchanged
   rw [p1, p2, p3, p4, q1, q2, q3, q4]
   have ea : ‖a‖ < 1 ↔ ¬ 1 < ‖a‖ := ⟨fun h => h.not_gt, fun h => (not_lt.1 h).lt_of_ne ha1⟩
@@ -167,8 +168,8 @@ theorem double_real_q3 :
       (OnePoint.some 0) (OnePoint.some 0) := by
   have h2 : ‖(2 : ℚ_[3])‖ = 1 := by
     simpa using (Padic.norm_natCast_eq_one_iff (p := 3) (n := 2)).2 (by norm_num)
-  obtain ⟨-, p2, -, -⟩ := scale_ends_iff (two_ne_zero (α := ℝ)) (by norm_num)
-  obtain ⟨q1, q2, -, -⟩ := scale_ends_iff (two_ne_zero (α := ℚ_[3])) (by norm_num)
+  obtain ⟨-, p2, -, -⟩ := scale_ends_iff (two_ne_zero (α := ℝ))
+  obtain ⟨q1, q2, -, -⟩ := scale_ends_iff (two_ne_zero (α := ℚ_[3]))
   unfold Kept Exchanged
   rw [p2, q1, q2, h2]
   norm_num
@@ -201,14 +202,50 @@ theorem padic_addOne_not_attracts {p : ℕ} [Fact p.Prime] :
     obtain ⟨x, hx⟩ := key U hU
     exact (padic_addOne_both_ways x).1.2 (h _ hx)
 
+/-- `Statement:` adding one on `OnePoint ℚ_[p]`, every prime `p`: `∞` repels neither forwards nor backwards. -/
+theorem padic_addOne_not_repels {p : ℕ} [Fact p.Prime] :
+    ¬ IsRepellingFixedPt (addOne : OnePoint ℚ_[p] ≃ₜ OnePoint ℚ_[p]) OnePoint.infty ∧
+      ¬ IsRepellingFixedPt (addOne : OnePoint ℚ_[p] ≃ₜ OnePoint ℚ_[p]).symm OnePoint.infty := by
+  have key : ∀ U ∈ 𝓝 (OnePoint.infty : OnePoint ℚ_[p]), ∃ x : ℚ_[p], ∀ n : ℕ,
+      OnePoint.some (x + n) ∈ U ∧ OnePoint.some (x - n) ∈ U := by
+    intro U hU
+    have h := OnePoint.tendsto_coe_infty hU
+    rw [coclosedCompact_eq_cocompact, ← Metric.cobounded_eq_cocompact, mem_map,
+      hasBasis_cobounded_norm.mem_iff] at h
+    obtain ⟨R, -, hR⟩ := h
+    obtain ⟨x, hx⟩ := NormedField.exists_lt_norm ℚ_[p] (max R 1)
+    refine ⟨x, fun n => ?_⟩
+    have hn : ‖(n : ℚ_[p])‖ < ‖x‖ :=
+      (by simpa using Padic.norm_int_le_one (p := p) (n : ℤ) : ‖(n : ℚ_[p])‖ ≤ 1).trans_lt
+        ((le_max_right _ _).trans_lt hx)
+    have hx' : R ≤ ‖x‖ := (le_max_left _ _).trans hx.le
+    constructor <;> apply hR <;> rw [Set.mem_ofPred_eq]
+    · rwa [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm hn.ne', max_eq_left hn.le]
+    · rwa [sub_eq_add_neg, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [norm_neg]; exact hn.ne'),
+        norm_neg, max_eq_left hn.le]
+  constructor
+  · rintro ⟨-, U, hU, h⟩
+    obtain ⟨x, hx⟩ := key U hU
+    obtain ⟨n, hn⟩ := h _ (by simpa using (hx 0).1) (OnePoint.coe_ne_infty x)
+    exact hn ((addOne_iterate_both x n).1 ▸ (hx n).1)
+  · rintro ⟨-, U, hU, h⟩
+    obtain ⟨x, hx⟩ := key U hU
+    obtain ⟨n, hn⟩ := h _ (by simpa using (hx 0).1) (OnePoint.coe_ne_infty x)
+    exact hn ((addOne_iterate_both x n).2 ▸ (hx n).2)
+
 /-! ## § IV. One fraction, all charts: the exchange is forced -/
 
 section Forced
 
 /-- `Statement:` over a number field, if the product over the infinite places is above 1, some finite place has
     `w x < 1`. From Mathlib's product formula. -/
-theorem finite_place_lt_one {K : Type*} [Field K] [NumberField K] {x : K} (hx : x ≠ 0)
+theorem finite_place_lt_one {K : Type*} [Field K] [NumberField K] {x : K}
     (h : 1 < ∏ w : InfinitePlace K, w x ^ w.mult) : ∃ w : FinitePlace K, w x < 1 := by
+  have hx : x ≠ 0 := by
+    rintro rfl
+    obtain ⟨w⟩ : Nonempty (InfinitePlace K) := inferInstance
+    rw [Finset.prod_eq_zero (Finset.mem_univ w) (by simp [InfinitePlace.mult_ne_zero])] at h
+    exact absurd h (by norm_num)
   by_contra! hc
   have hf : 1 ≤ ∏ᶠ w : FinitePlace K, w x :=
     finprod_induction (fun y : ℝ => 1 ≤ y) le_rfl
@@ -216,7 +253,7 @@ theorem finite_place_lt_one {K : Type*} [Field K] [NumberField K] {x : K} (hx : 
   have := prod_abs_eq_one hx
   nlinarith
 
-/-- `Statement:` a fraction of size above 1 has norm below 1 at some prime, one dividing its numerator. -/
+/-- `Statement:` a fraction of size above 1 has norm below 1 at some prime. -/
 theorem exists_padic_norm_lt_one {r : ℚ} (h : 1 < |r|) :
     ∃ (p : ℕ) (_ : Fact p.Prime), ‖(r : ℚ_[p])‖ < 1 := by
   have hn : r.num.natAbs ≠ 1 := by
@@ -388,17 +425,17 @@ theorem settingStep_formula {c : K} (hc : c ≠ 0) :
     rw [← (settingView_ends (K := K)).2.2, ← settingStep_conj, lm_scale_some, settingView_some, e,
       onePointInv_coe_ne (sub_ne_zero.2 (Ne.symm h1))]
 
-/-- `Statement:` for `c ≠ 0`, `c ≠ 1`: `settingStep c` fixes exactly `1` and `0` of `K`; `1` attracts iff `‖c‖ < 1` and
-    repels iff `1 < ‖c‖`, and `0` of `K` the reverse. So `1` has the role `0` has for `×c`, and `0` the role of `∞`. -/
-theorem settingStep_ends_iff {c : K} (hc : c ≠ 0) (hc1 : c ≠ 1) :
-    (∀ s, IsFixedPt (settingStep c hc) s ↔ s = OnePoint.some 1 ∨ s = OnePoint.some 0) ∧
+/-- `Statement:` for `c ≠ 0`: if `c ≠ 1`, `settingStep c` fixes exactly `1` and `0` of `K`; for `c = 1` too, `1`
+    attracts iff `‖c‖ < 1` and repels iff `1 < ‖c‖`, and `0` of `K` the reverse. So `1` has the role `0` has for `×c`, and `0` the role of `∞`. -/
+theorem settingStep_ends_iff {c : K} (hc : c ≠ 0) :
+    (c ≠ 1 → ∀ s, IsFixedPt (settingStep c hc) s ↔ s = OnePoint.some 1 ∨ s = OnePoint.some 0) ∧
     (IsAttractingFixedPt (settingStep c hc) (OnePoint.some 1) ↔ ‖c‖ < 1) ∧
     (IsRepellingFixedPt (settingStep c hc) (OnePoint.some 1) ↔ 1 < ‖c‖) ∧
     (IsAttractingFixedPt (settingStep c hc) (OnePoint.some 0) ↔ 1 < ‖c‖) ∧
     (IsRepellingFixedPt (settingStep c hc) (OnePoint.some 0) ↔ ‖c‖ < 1) := by
-  obtain ⟨p1, p2, p3, p4⟩ := scale_ends_iff hc hc1
+  obtain ⟨p1, p2, p3, p4⟩ := scale_ends_iff hc
   have hj := settingStep_conj c hc
-  refine ⟨fun s => ?_, ?_⟩
+  refine ⟨fun hc1 s => ?_, ?_⟩
   · obtain ⟨x, rfl⟩ := settingView.surjective s
     rw [IsFixedPt, ← hj, settingView.injective.eq_iff, ← settingView_ends.1,
       ← (settingView_ends (K := K)).2.1, settingView.injective.eq_iff, settingView.injective.eq_iff]
@@ -406,6 +443,29 @@ theorem settingStep_ends_iff {c : K} (hc : c ≠ 0) (hc1 : c ≠ 1) :
   · rw [← settingView_ends.1, ← (settingView_ends (K := K)).2.1]
     exact ⟨(attracting_conj_iff _ hj _).trans p1, (repelling_conj_iff _ hj _).trans p2,
       (attracting_conj_iff _ hj _).trans p3, (repelling_conj_iff _ hj _).trans p4⟩
+
+/-- `Statement:` if the distance of `K` is ultrametric and `‖c‖ < 1`, then from every start other than `0` of `K` the
+    orbit of `settingStep c` is in `K` with norm exactly 1 from some step on. -/
+theorem settingStep_norm_one [IsUltrametricDist K] {c : K} (hc : c ≠ 0) (h1 : ‖c‖ < 1) {s : OnePoint K}
+    (hs : s ≠ OnePoint.some 0) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ y : K, (settingStep c hc)^[n] s = OnePoint.some y ∧ ‖y‖ = 1 := by
+  obtain ⟨x, rfl⟩ := settingView.surjective s
+  induction x using OnePoint.rec with
+  | infty => exact absurd settingView_ends.2.1 hs
+  | coe d =>
+    have ht : Tendsto (fun n : ℕ => c ^ n * d) atTop (𝓝 0) := by
+      simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one h1).mul_const d
+    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 ht 1 one_pos
+    refine ⟨N, fun n hn => ⟨(c ^ n * d + 1)⁻¹, ?_⟩⟩
+    have h := hN n hn
+    rw [dist_zero_right] at h
+    have h2 : ‖c ^ n * d + 1‖ = 1 := by
+      rw [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [norm_one]; exact h.ne), norm_one,
+        max_eq_right h.le]
+    have hsem : Semiconj settingView (lmScale c hc) (settingStep c hc) := settingStep_conj c hc
+    refine ⟨?_, by rw [norm_inv, h2, inv_one]⟩
+    rw [← hsem.iterate_right n _, lm_scale_iterate_some, settingView_some,
+      onePointInv_coe_ne (norm_pos_iff.1 (by rw [h2]; exact one_pos))]
 
 end Setting
 
@@ -416,35 +476,16 @@ theorem settingStep_two_charts :
       IsAttractingFixedPt (settingStep (2 : ℝ) two_ne_zero) (OnePoint.some 0)) ∧
     IsAttractingFixedPt (settingStep (2 : ℚ_[2]) two_ne_zero) (OnePoint.some 1) ∧
       IsRepellingFixedPt (settingStep (2 : ℚ_[2]) two_ne_zero) (OnePoint.some 0) := by
-  obtain ⟨-, -, r1, r0, -⟩ := settingStep_ends_iff (two_ne_zero (α := ℝ)) (by norm_num)
-  obtain ⟨-, q1, -, -, q0⟩ := settingStep_ends_iff (two_ne_zero (α := ℚ_[2])) (by norm_num)
+  obtain ⟨-, -, r1, r0, -⟩ := settingStep_ends_iff (two_ne_zero (α := ℝ))
+  obtain ⟨-, q1, -, -, q0⟩ := settingStep_ends_iff (two_ne_zero (α := ℚ_[2]))
   have h : ‖(2 : ℚ_[2])‖ < 1 := by rw [norm_two_q2]; norm_num
   exact ⟨⟨r1.2 (by norm_num), r0.2 (by norm_num)⟩, q1.2 h, q0.2 h⟩
 
-/-- `Statement:` over `ℚ_[2]`, for `c = 2`, from every start other than `0`, the orbit is in `ℚ_[2]` with norm exactly
-    1 from some step on. -/
+/-- `Statement:` the case `c = 2` over `ℚ_[2]` of `settingStep_norm_one`. -/
 theorem q2_settingStep_norm_one {s : OnePoint ℚ_[2]} (hs : s ≠ OnePoint.some 0) :
     ∃ N : ℕ, ∀ n ≥ N, ∃ y : ℚ_[2],
-      (settingStep (2 : ℚ_[2]) two_ne_zero)^[n] s = OnePoint.some y ∧ ‖y‖ = 1 := by
-  obtain ⟨x, rfl⟩ := settingView.surjective s
-  induction x using OnePoint.rec with
-  | infty => exact absurd settingView_ends.2.1 hs
-  | coe d =>
-    have ht : Tendsto (fun n : ℕ => (2 : ℚ_[2]) ^ n * d) atTop (𝓝 0) := by
-      simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one
-        (show ‖(2 : ℚ_[2])‖ < 1 by rw [norm_two_q2]; norm_num)).mul_const d
-    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 ht 1 one_pos
-    refine ⟨N, fun n hn => ⟨(2 ^ n * d + 1)⁻¹, ?_⟩⟩
-    have h := hN n hn
-    rw [dist_zero_right] at h
-    have h1 : ‖2 ^ n * d + 1‖ = 1 := by
-      have := Padic.norm_eq_of_norm_sub_lt_right (z1 := 2 ^ n * d + 1) (z2 := (1 : ℚ_[2])) (by simpa using h)
-      simpa using this
-    have hsem : Semiconj settingView (lmScale (2 : ℚ_[2]) two_ne_zero) (settingStep 2 two_ne_zero) :=
-      settingStep_conj 2 two_ne_zero
-    refine ⟨?_, by rw [norm_inv, h1, inv_one]⟩
-    rw [← hsem.iterate_right n _, lm_scale_iterate_some, settingView_some,
-      onePointInv_coe_ne (norm_pos_iff.1 (by rw [h1]; exact one_pos))]
+      (settingStep (2 : ℚ_[2]) two_ne_zero)^[n] s = OnePoint.some y ∧ ‖y‖ = 1 :=
+  settingStep_norm_one two_ne_zero (by rw [norm_two_q2]; norm_num) hs
 
 end ZeroParadox.ScaleTrades
 
@@ -464,6 +505,7 @@ open ZeroParadox.ScaleTrades
 #print axioms double_real_q3
 #print axioms real_addOne_attracts_both
 #print axioms padic_addOne_not_attracts
+#print axioms padic_addOne_not_repels
 #print axioms finite_place_lt_one
 #print axioms exists_padic_norm_lt_one
 #print axioms exists_one_lt_padic_norm
@@ -478,6 +520,7 @@ open ZeroParadox.ScaleTrades
 #print axioms settingStep_conj
 #print axioms settingStep_formula
 #print axioms settingStep_ends_iff
+#print axioms settingStep_norm_one
 #print axioms settingStep_two_charts
 #print axioms q2_settingStep_norm_one
 end PurityCheck

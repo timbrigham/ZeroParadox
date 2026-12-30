@@ -588411,7 +588411,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8454,
+        "declarations": 8456,
         "files": 334
       },
       "entries": [
@@ -735325,6 +735325,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7ae6b2f3-9a91-4c29-9a0e-6473246fabd8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.padic_addOne_not_repels",
+            "short": "padic_addOne_not_repels"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.padic_addOne_not_repels",
+            "short": "padic_addOne_not_repels",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14 round 1 corrections: wider forms",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7af2c61f-9f70-45eb-84e5-b3aa9f5d5205",
           "new": {
             "file": "ZeroParadox/Information/ConservationRandomInput.lean",
@@ -849558,6 +849595,43 @@
             ]
           },
           "reason": "Power map z ↦ z^n on OnePoint C (OnePoint.map): n points over w ≠ 0, one turn-orbit; one-point fibres exactly over 0 of C and ∞ of OnePoint C for n ≥ 2; scalings preserving it are the n-th roots of unity; one-point fibres = fixed points of any scaling c ≠ 1 (not turn-specific, control c = 2); Q_2 has no square root of 2 (ZeroParadox/Multihomed/PowerMap.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d7e245b0-06c0-48c9-b973-c22fc0d76362",
+          "new": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "namespace": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_norm_one",
+            "short": "settingStep_norm_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/ScaleTrades.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.ScaleTrades",
+            "qualified": "ZeroParadox.ScaleTrades.settingStep_norm_one",
+            "short": "settingStep_norm_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 14 round 1 corrections: wider forms",
           "verify": {
             "axioms": null,
             "sorry_free": null
