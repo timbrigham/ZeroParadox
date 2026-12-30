@@ -1286,7 +1286,12 @@ def check_enumeration_widening_strands():
 
     # THE RANGE. `@{u}` is the branch's own upstream, never a hardcoded name — a pinned `origin/…`
     # would be a second copy of the branch's configuration and would be wrong in a worktree.
-    rc, out = sh("git", "rev-list", "@{u}..HEAD")
+    # In a temporary checkout of the pushed commit there is no branch, and git's own answer is passed.
+    rc, out = sh("git", "rev-list", "%s..HEAD" % (common.pushed_base() or "@{u}"))
+    if rc != 0 and common.pushed_base():
+        row("range resolvable", False,
+            "*** the commit being pushed onto could not be read (%s) ***" % out.strip()[:200])
+        return rows, bad
     if rc != 0:
         row("range resolvable", True,
             "NOT APPLICABLE — no upstream is configured for this branch, so there is no set of "

@@ -1256,8 +1256,16 @@ def check_prior_art_attribution(ranges=None):
     basis = "the pushed range(s)" if ranges is not None else "the WORKING TREE (manual run)"
     if not touched:
         return True, ("no attributable file in %s — no attribution owed" % basis)
-    ref = record.read_ref("HEAD")
-    owing = record.owing_paths(ATTRIB_STEP, ref, "push")
+    # ⚠ ASK AT THE CONTENT BEING PUSHED, AT EVERY TIP, as `check_signals` does. This asked about `HEAD`,
+    #   so a newer unreviewed edit to a file blocked the push of the reviewed commit under it. The
+    #   ledger resolves a symbolic ref in the MAIN checkout, so `HEAD` was wrong from a worktree too.
+    owing = set()
+    for ref in (_range_tips(ranges) if ranges is not None else [record.read_ref("HEAD")]):
+        at_tip = record.owing_paths(ATTRIB_STEP, ref, "push")
+        if at_tip is None:                 # one unanswered tip leaves the whole question unanswered
+            owing = None
+            break
+        owing |= set(at_tip)
     if owing is None:
         return False, ("could not ask the ledger which attributable files carry a passing prior_art "
                        "verdict, so the %d edited file(s) in %s cannot be shown attributed. "
@@ -1408,8 +1416,8 @@ def _range_tips(ranges):
     has, so every question about what a push PUBLISHES belongs at the right. `a...b` (symmetric
     difference) takes the same answer.
 
-    Its caller is `check_signals`, which asks the ledger about review freshness at the content being
-    PUSHED (RLY36-2).
+    Its callers are `check_signals` and `check_prior_art_attribution`, which ask the ledger about
+    review freshness and attribution at the content being PUSHED (RLY36-2).
 
     ⚠ A blank or malformed range yields `HEAD` rather than an empty ref — `step_status("")` would
     ask the ledger about nothing and get a confident answer about the wrong thing. Empty push scopes
@@ -3060,6 +3068,31 @@ def selftest():
         print("  %-46s %s" % ("unreachable at ANY tip fails CLOSED", "ok" if ok else "*** WRONG ***"))
         bad += 0 if ok else 1
         total += 1
+
+        # The attribution leg asks at the same place. `owed` is what each ref's content owes: a debt
+        # that exists only at `HEAD` is not this push's, and one at either pushed tip is.
+        _real_owing, _real_attr = record.owing_paths, changed_attributable
+        try:
+            globals()["changed_attributable"] = lambda ranges=None: ["README.md"]
+            for label, owed, want, refs in [
+                    ("attribution: a debt only at HEAD is not owed",
+                     {"HEAD": ["README.md"], "A": [], "B": []}, True, ["A", "B"]),
+                    ("attribution: a debt at the first tip blocks",
+                     {"HEAD": [], "A": ["README.md"], "B": []}, False, ["A", "B"]),
+                    ("attribution: a debt at the last tip blocks",
+                     {"HEAD": [], "A": [], "B": ["README.md"]}, False, ["A", "B"]),
+                    ("attribution: one unanswered tip fails CLOSED",
+                     {"HEAD": [], "A": [], "B": None}, False, ["A", "B"])]:
+                asked = []
+                record.owing_paths = lambda step, ref, action="push": (asked.append(ref), owed[ref])[1]
+                got = check_prior_art_attribution(["o/m..A", "o/m..B"])[0]
+                ok = got is want and asked == refs
+                print("  %-46s %s" % (label, "ok" if ok else "*** got %s, asked %s ***" % (got, asked)))
+                bad += 0 if ok else 1
+                total += 1
+        finally:
+            record.owing_paths = _real_owing
+            globals()["changed_attributable"] = _real_attr
 
         # ⚠⚠ `REFUSED` BLOCKED BEFORE THIS BRANCH EXISTED — the generic `else` fails closed — so a
         # control that only asserted BLOCKING would have been green against the defect. The defect

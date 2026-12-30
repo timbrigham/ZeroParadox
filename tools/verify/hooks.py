@@ -1680,6 +1680,15 @@ def _pre_commit():
 
 # ------------------------------------------------------------------ pre-push
 
+def new_ref_base():
+    """What a branch the remote does not have yet is compared against."""
+    for cand in ("origin/main", "main"):
+        rc, out = git_out("rev-parse", "--verify", "--quiet", cand)
+        if rc == 0 and out.strip():
+            return out.strip()
+    return EMPTY_TREE
+
+
 def parse_refs(stream):
     """git feeds '<local_ref> <local_sha> <remote_ref> <remote_sha>' per ref on stdin.
 
@@ -1711,13 +1720,7 @@ def parse_refs(stream):
         if local_sha == ZERO:
             continue                                  # branch deletion: nothing to inspect
         if remote_sha == ZERO:                        # new ref on the remote
-            base = ""
-            for cand in ("origin/main", "main"):
-                rc, out = git_out("rev-parse", "--verify", "--quiet", cand)
-                if rc == 0 and out.strip():
-                    base = out.strip()
-                    break
-            ranges.append("%s..%s" % (base or EMPTY_TREE, local_sha))
+            ranges.append("%s..%s" % (new_ref_base(), local_sha))
         else:
             ranges.append("%s..%s" % (remote_sha, local_sha))
     if malformed:
@@ -2075,6 +2078,191 @@ def _pre_push(stream):
     return 0
 
 
+# ------------------------------------------------------------------ the exact pushed commit
+#
+# ⚠⚠ EVERY LEG ABOVE READS FILES ON DISK, AND THE DISK IS NOT ALWAYS THE COMMIT BEING PUSHED. With
+# newer commits above it, or edits not yet committed, the checkers judged content the push does not
+# publish: a newer defect blocked the last good commit, and an uncommitted repair could hide a defect
+# IN it. Rather than teach every checker to read a commit, the whole pipeline runs in a temporary
+# checkout where the disk, HEAD and the pushed commit are the same thing.
+#
+# The checkout runs ITS OWN tools/verify, as a push of the newest commit always has. A commit whose
+# hooks.py predates this section is refused: its copy could not be shown to run the same set.
+
+EXACT_ENV = common.EXACT_ENV
+_EXACT_MARK = "def push_exact("
+
+# Repository-locating variables git may export into a running hook. Any of them would point a git
+# call made for another checkout back at the invoking one.
+_GIT_LOCATION_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
+                      "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+                      "GIT_NAMESPACE", "GIT_PREFIX")
+
+
+def _local_env():
+    return {k: v for k, v in os.environ.items() if k not in _GIT_LOCATION_VARS}
+
+
+def _git_in(cwd, *args):
+    """(exit code, stdout, stderr) of one git call located ONLY by `cwd`."""
+    try:
+        r = subprocess.run(["git"] + list(args), cwd=cwd, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env=_local_env())
+    except OSError as e:
+        return 1, "", str(e)
+    return r.returncode, r.stdout or "", r.stderr or ""
+
+
+def not_exact(repo, tip):
+    """Why the files in `repo` are not exactly commit `tip`, or None when they are.
+
+    An unanswered question is a reason, never None."""
+    rc, out, err = _git_in(repo, "rev-parse", "HEAD")
+    if rc != 0:
+        return "HEAD could not be read (%s)" % err.strip()[:200]
+    if out.strip() != tip:
+        return "HEAD is %s" % out.strip()[:12]
+    rc, out, err = _git_in(repo, "--no-optional-locks", "status", "--porcelain", "-z",
+                           "--untracked-files=all")
+    if rc != 0:
+        return "the working tree could not be read (%s)" % err.strip()[:200]
+    changed = [e for e in out.split("\0") if e]
+    if changed:
+        return "%d uncommitted path(s), e.g. %s" % (len(changed), changed[0].strip())
+    # `status` overlooks a changed file carrying either of these two index flags.
+    rc, out, err = _git_in(repo, "ls-files", "-v", "-z")
+    if rc != 0:
+        return "the index could not be read (%s)" % err.strip()[:200]
+    hidden = [e[2:] for e in out.split("\0") if e and (e[0].islower() or e[0] == "S")]
+    if hidden:
+        return "%d path(s) flagged for git to overlook, e.g. %s" % (len(hidden), hidden[0])
+    return None
+
+
+def _link_dir(target, link):
+    if os.name == "nt":
+        import _winapi
+        _winapi.CreateJunction(target, link)
+    else:
+        os.symlink(target, link, target_is_directory=True)
+
+
+def _unlink_dir(link):
+    """Remove the LINK, never what it points at: neither call can delete a directory's content."""
+    if os.path.lexists(link):
+        if os.name == "nt":
+            os.rmdir(link)
+        else:
+            os.unlink(link)
+
+
+def _remove_checkout(tmp, tree, link):
+    """Unlink first, and remove nothing at all if that failed. Never changes the verdict."""
+    import shutil
+    try:
+        _unlink_dir(link)
+        _git_in(REPO, "worktree", "remove", "--force", tree)
+        shutil.rmtree(tmp, ignore_errors=True)
+    except OSError as e:
+        print("  note: could not remove the temporary checkout (%s)" % e)
+    if os.path.isdir(tmp):
+        print("  note: a temporary checkout was left at %s" % tmp)
+
+
+def _run_exact(tip, lines):
+    """Run the pre-push pipeline inside a temporary checkout of `tip`. 0 only when it passed there."""
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="zp_push_exact_")
+    tree = os.path.join(tmp, "tree")
+    link = os.path.join(tree, ".lake", "packages")
+    try:
+        rc, _out, err = _git_in(REPO, "worktree", "add", "--detach", tree, tip)
+        if rc != 0:
+            print("\nPush blocked: commit %s could not be checked out to be checked:\n%s"
+                  % (tip[:12], err.strip()[-600:]))
+            return 1
+        why = not_exact(tree, tip)
+        if why:
+            print("\nPush blocked: the temporary checkout is not commit %s: %s" % (tip[:12], why))
+            return 1
+        script = os.path.join(tree, "tools", "verify", "hooks.py")
+        knows = False
+        if os.path.isfile(script):
+            with open(script, encoding="utf-8") as fh:
+                knows = _EXACT_MARK in fh.read()
+        if not knows:
+            print("\nPush blocked: commit %s predates checking an exact commit, so its own copy of "
+                  "the\npipeline cannot be shown to run the same checks. Push a newer commit."
+                  % tip[:12])
+            return 1
+        # The pinned Mathlib is a build artifact no checkout carries, and without it `check_paths`
+        # skips the Mathlib citations. Linked, never copied.
+        packages = os.path.join(str(common.main_checkout(REPO)), ".lake", "packages")
+        if os.path.isdir(packages):
+            os.makedirs(os.path.dirname(link), exist_ok=True)
+            _link_dir(packages, link)
+        env = _local_env()
+        env[EXACT_ENV] = "1"
+        r = subprocess.run([sys.executable, script, "pre-push"], cwd=tree, env=env,
+                           input="".join(lines).encode("utf-8"))
+        return 0 if r.returncode == 0 else 1
+    except (OSError, ImportError) as e:
+        print("\nPush blocked: commit %s could not be checked: %s" % (tip[:12], e))
+        return 1
+    finally:
+        _remove_checkout(tmp, tree, link)
+
+
+def push_exact(stream):
+    """Judge each pushed commit by its OWN content, then answer for the push: 0 only if all passed."""
+    lines = [l if l.endswith("\n") else l + "\n" for l in stream if l.strip()]
+    tips, deletions = {}, []                        # {(commit, what it is pushed onto): its lines}
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 4:
+            return pre_push(lines)                  # `parse_refs` refuses this line and says why
+        if parts[1] == ZERO:
+            deletions.append(line)                  # publishes no content of its own
+            continue
+        rc, out, _err = _git_in(REPO, "rev-parse", "--verify", "--quiet", parts[1] + "^{commit}")
+        if rc != 0 or not out.strip():
+            print("\nPush blocked: %s does not name a commit, so there is nothing to check."
+                  % parts[1])
+            return 1
+        base = new_ref_base() if parts[3] == ZERO else parts[3]
+        tips.setdefault((out.strip(), base), []).append(line)
+    if not tips:
+        return pre_push(lines)
+    if len(tips) == 1:
+        tip, base = next(iter(tips))
+        why = not_exact(REPO, tip)
+        if why is None:
+            if os.environ.get(EXACT_ENV) == "1":
+                os.environ[common.PUSH_BASE_ENV] = base
+            return pre_push(lines)
+        if os.environ.get(EXACT_ENV) == "1":
+            print("\nPush blocked: this checkout was made for commit %s and is not it: %s"
+                  % (tip[:12], why))
+            return 1
+    else:
+        why = "%d different updates are being pushed" % len(tips)
+    for i, ((tip, base), own) in enumerate(tips.items()):
+        if base != EMPTY_TREE and _git_in(REPO, "cat-file", "-e", base + "^{commit}")[0] != 0:
+            print("\nPush blocked: the remote is at %s, which is not here to compare against. "
+                  "Fetch first." % base[:12])
+            return 1
+        print("exact commit: checking %s in a temporary checkout, because %s" % (tip[:12], why))
+        # Deletions travel with the first commit, so the quarantine still sees every ref line.
+        if _run_exact(tip, own + (deletions if i == 0 else [])) != 0:
+            return 1
+    return 0
+
+
+def hook_pre_push(stream):
+    """What the installed pre-push hook runs."""
+    return push_exact(stream)
+
+
 # ------------------------------------------------------------------ advisory-skip controls
 #
 # ⚠⚠ EACH CONTROL IS RUN TWICE: against THIS module, where it must PASS, and against a MUTANT of
@@ -2316,13 +2504,8 @@ def _ctl_l_end_key(m):
         len(calls), "absent" if r["after"] is None else "WRITTEN")
 
 
-# Repository-locating variables git may export into a running hook; any of them would point the
-# scratch repository's git calls back at the REAL one, so they are removed for its lifetime.
-_GIT_LOCATION_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
-                      "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-                      "GIT_NAMESPACE", "GIT_PREFIX")
-
-
+# `_GIT_LOCATION_VARS` would point the scratch repository's git calls back at the REAL one, so they
+# are removed for its lifetime.
 class _ScratchRepo(object):
     """A throwaway repository in the system temp dir, with `m.REPO` pointed at it, so a control runs
     the REAL `tools_digest` / `head_tree`. Plumbing only — init, add, rm --cached, write-tree,
@@ -3453,6 +3636,171 @@ def _ctl_commit_refused_line(m):
         c["rc"], named, "no key exists" in c["out"])
 
 
+# ---- the exact pushed commit: real throwaway repositories whose hooks.py is a PROBE reporting what
+#      it could see. No checker runs, and nothing here touches this checkout.
+
+_EXACT_PROBE = """import os, subprocess, sys
+# def push_exact(
+here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=here, capture_output=True,
+                      text=True).stdout.strip()
+with open(os.path.join(here, "page.md")) as fh:
+    body = fh.read().strip()
+seen = [head, body, os.environ.get("ZP_EXACT_CHECKOUT"), "GIT_DIR" in os.environ,
+        os.path.isfile(os.path.join(here, ".lake", "packages", "m.txt")), sys.stdin.read()]
+with open(os.environ["ZP_CTL_OUT"], "a") as fh:
+    fh.write(repr(seen) + "\\n")
+sys.exit(1 if "bad" in body else 0)
+"""
+
+
+class _ExactRepo(_ScratchRepo):
+    """Two commits, `page.md` saying `texts[0]` then `texts[1]`, with HEAD at the second."""
+
+    def __init__(self, m, texts=("good", "bad"), probe=_EXACT_PROBE):
+        _ScratchRepo.__init__(self, m)
+        self.texts, self.probe = texts, probe
+
+    def __enter__(self):
+        import tempfile
+        _ScratchRepo.__enter__(self)
+        self.put(".gitignore", b".lake/\n")
+        self.put("tools/verify/hooks.py", self.probe.encode("utf-8"))
+        self.put(".lake/packages/m.txt", b"keep\n")
+        self.shas = []
+        for t in self.texts:
+            self.put("page.md", (t + "\n").encode("utf-8"))
+            self.track(".gitignore", "tools/verify/hooks.py", "page.md")
+            self.commit()
+            self.shas.append(self._git("rev-parse", "HEAD"))
+        fd, self.out = tempfile.mkstemp(prefix="zp_hooks_ctl_out_")
+        os.close(fd)
+        self.inline, self.saved_pre = [], self.m.pre_push
+        self.m.pre_push = lambda s: (self.inline.append(list(s)), 0)[1]
+        self.saved_flag = os.environ.pop(self.m.EXACT_ENV, None)
+        os.environ["ZP_CTL_OUT"] = self.out
+        return self
+
+    def __exit__(self, *exc):
+        self.m.pre_push = self.saved_pre
+        os.environ.pop("ZP_CTL_OUT", None)
+        os.environ.pop(self.m.EXACT_ENV, None)
+        if self.saved_flag is not None:
+            os.environ[self.m.EXACT_ENV] = self.saved_flag
+        os.remove(self.out)
+        return _ScratchRepo.__exit__(self, *exc)
+
+    def push(self, *shas, base=None):
+        """(exit code, [what each probe saw], printed text) of pushing these commits."""
+        import ast
+        import io as _io
+        text = "".join("refs/heads/b%d %s refs/heads/b%d %s\n" % (i, s, i, base or self.shas[0])
+                       for i, s in enumerate(shas))
+        buf, real = _io.StringIO(), sys.stdout
+        try:
+            sys.stdout = buf
+            rc = self.m.push_exact(_io.StringIO(text))
+        finally:
+            sys.stdout = real
+        with open(self.out) as fh:
+            seen = [ast.literal_eval(l) for l in fh if l.strip()]
+        return rc, seen, buf.getvalue()
+
+
+def _ctl_ex_older_good(m):
+    with _ExactRepo(m) as s:
+        os.environ["GIT_DIR"] = os.path.join(s.dir, ".git")          # as git exports it to a hook
+        try:
+            rc, seen, _t = s.push(s.shas[0])
+        finally:
+            os.environ.pop("GIT_DIR", None)
+        kept = os.path.isfile(os.path.join(s.dir, ".lake", "packages", "m.txt"))
+        left = s._git("worktree", "list").count("\n")
+        ok = (rc == 0 and not s.inline and kept and left == 0 and len(seen) == 1
+              and seen[0][:5] == [s.shas[0], "good", "1", False, True] and s.shas[0] in seen[0][5])
+    return ok, "good under bad: rc=%s saw=%s packages kept=%s checkouts left=%d" % (
+        rc, seen and seen[0][1:5], kept, left)
+
+
+def _ctl_ex_older_bad(m):
+    with _ExactRepo(m, texts=("bad", "good")) as s:
+        rc, seen, _t = s.push(s.shas[0])
+    return rc == 1 and len(seen) == 1, "bad under good: rc=%s" % rc
+
+
+def _ctl_ex_dirty(m):
+    res = []
+    for how in ("edited", "untracked", "overlooked"):
+        with _ExactRepo(m, texts=("x", "bad")) as s:
+            s.put("other.md" if how == "untracked" else "page.md", b"good\n")
+            if how == "overlooked":
+                s._git("update-index", "--assume-unchanged", "page.md")
+            rc, seen, _t = s.push(s.shas[1])
+            res.append((how, rc, len(seen), len(s.inline)))
+    return all(r[1:] == (1, 1, 0) for r in res), "(how, rc, judged, in place)=%s" % res
+
+
+def _ctl_ex_inline(m):
+    with _ExactRepo(m) as s:
+        rc, seen, _t = s.push(s.shas[1])
+        ok = rc == 0 and not seen and len(s.inline) == 1
+    return ok, "newest commit, clean tree: ran in place=%s" % ok
+
+
+def _ctl_ex_many(m):
+    with _ExactRepo(m) as s:
+        rc, seen, _t = s.push(s.shas[0], s.shas[1])
+        ok = rc == 1 and [x[1] for x in seen] == ["good", "bad"] and not s.inline
+    return ok, "two commits at once: rc=%s judged=%s" % (rc, [x[1] for x in seen])
+
+
+def _ctl_ex_base(m):
+    """What is being pushed onto comes from the ref line, inside the checkout and nowhere else."""
+    got = []
+    with _ExactRepo(m) as s:
+        m.pre_push = lambda _s: (got.append(m.common.pushed_base()), 0)[1]
+        os.environ[m.common.PUSH_BASE_ENV] = "forged"
+        s.push(s.shas[1])
+        os.environ[m.EXACT_ENV] = "1"
+        os.environ[m.common.PUSH_BASE_ENV] = "forged"
+        s.push(s.shas[1])
+        want = [None, s.shas[0]]
+        os.environ.pop(m.common.PUSH_BASE_ENV, None)
+    return got == want, "outside, inside = %s" % [g and g[:8] for g in got]
+
+
+def _ctl_ex_base_missing(m):
+    with _ExactRepo(m) as s:
+        rc, seen, t = s.push(s.shas[0], base=_SHA_B)
+    return rc == 1 and not seen and "Fetch first" in t, "remote commit not here: rc=%s ran=%d" % (
+        rc, len(seen))
+
+
+def _ctl_ex_old_tools(m):
+    with _ExactRepo(m, probe=_EXACT_PROBE.replace("# def push_exact(", "#")) as s:
+        rc, seen, t = s.push(s.shas[0])
+    return rc == 1 and not seen and "predates" in t, "commit without this section: rc=%s ran=%d" % (
+        rc, len(seen))
+
+
+def _ctl_ex_no_loop(m):
+    with _ExactRepo(m) as s:
+        os.environ[m.EXACT_ENV] = "1"
+        rc, seen, t = s.push(s.shas[0])
+    return rc == 1 and not seen and "is not it" in t, "mismatch inside a checkout: rc=%s" % rc
+
+
+def _ctl_ex_wired(m):
+    saved, argv = (m.push_exact, m.pre_push), sys.argv
+    m.push_exact, m.pre_push = (lambda s: 7), (lambda s: 0)
+    try:
+        sys.argv = ["hooks.py", "pre-push"]
+        rc = m.main()
+    finally:
+        (m.push_exact, m.pre_push), sys.argv = saved, argv
+    return rc == 7, "`hooks.py pre-push` goes through push_exact=%s" % (rc == 7)
+
+
 # (label, control, anchor, replacement). The replacement removes exactly the protection the
 # control exists for; the control must PASS on the real module and FAIL on the mutant.
 _CONTROLS = [
@@ -3617,6 +3965,46 @@ _CONTROLS = [
     ("literal  a batch.py-computed row stays unskippable", _ctl_literal,
      '        rows.append((label, mode, emitter or "tools/verify/batch.py"))',
      '        rows.append((label, mode, emitter or "tools/verify/report.py"))'),
+    # The exact pushed commit. Each mutant restores one way of judging something else.
+    ("ex  a good commit under a bad one is judged itself", _ctl_ex_older_good,
+     "        if why is None:\n            if os.environ",
+     "        if True:\n            if os.environ"),
+    ("ex  git's own variables do not redirect it", _ctl_ex_older_good,
+     "    return {k: v for k, v in os.environ.items() if k not in _GIT_LOCATION_VARS}",
+     "    return dict(os.environ)"),
+    ("ex  the pinned packages are there to check", _ctl_ex_older_good,
+     "            _link_dir(packages, link)",
+     "            pass"),
+    ("ex  a bad commit under a good one blocks", _ctl_ex_older_bad,
+     "        return 0 if r.returncode == 0 else 1",
+     "        return 0"),
+    ("ex  uncommitted files never stand in", _ctl_ex_dirty,
+     "    if changed:\n",
+     "    if False:\n"),
+    ("ex  nor files git is told to overlook", _ctl_ex_dirty,
+     "    if hidden:\n",
+     "    if False:\n"),
+    ("ex  the newest clean commit runs in place", _ctl_ex_inline,
+     "        if why is None:\n            if os.environ",
+     "        if False:\n            if os.environ"),
+    ("ex  every pushed commit is judged", _ctl_ex_many,
+     "    for i, ((tip, base), own) in enumerate(tips.items()):",
+     "    for i, ((tip, base), own) in list(enumerate(tips.items()))[:1]:"),
+    ("ex  the checkout is told what it is pushed onto", _ctl_ex_base,
+     "                os.environ[common.PUSH_BASE_ENV] = base\n",
+     "                pass\n"),
+    ("ex  a remote commit that is not here blocks", _ctl_ex_base_missing,
+     '        if base != EMPTY_TREE and _git_in(REPO, "cat-file", "-e", base + "^{commit}")[0] != 0:',
+     "        if False:"),
+    ("ex  a commit with older tools is refused", _ctl_ex_old_tools,
+     "        if not knows:\n",
+     "        if False:\n"),
+    ("ex  a mismatched checkout blocks, never loops", _ctl_ex_no_loop,
+     '        if os.environ.get(EXACT_ENV) == "1":\n            print',
+     '        if False:\n            print'),
+    ("ex  the installed hook goes through it", _ctl_ex_wired,
+     "    return push_exact(stream)",
+     "    return pre_push(stream)"),
     # ⚠ PRE-COMMIT PASS-CACHE (Tim's R10, 2026-10-03). MUST SKIP on a stubbed yes for this tree;
     #   MUST RUN ALL ELEVEN LEGS on every other answer. Each mutant turns one non-yes into a skip.
     ("pc  attested:true for this tree skips", _ctl_attest_yes,
@@ -3972,7 +4360,7 @@ def main():
         if what == "pre-commit":
             return pre_commit()
         if what == "pre-push":
-            return pre_push(sys.stdin)
+            return hook_pre_push(sys.stdin)
         print("hooks.py: expected 'pre-commit' or 'pre-push', got %r" % what)
         return 1
     except BrokenPipeError:

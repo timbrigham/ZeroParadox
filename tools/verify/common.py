@@ -62,8 +62,41 @@ from pathlib import Path
 # plausible.
 HERE = Path(__file__).resolve().parent           # this bundle: tools/verify
 REPO = HERE.parent.parent                        # the repository root
-PRIV = REPO / '.claude-local'                    # private state; ABSENT in a public clone
 SRC = REPO / 'ZeroParadox'                       # the Lean corpus
+
+# Set by `hooks.push_exact` for the pipeline it runs inside a temporary checkout of the pushed commit.
+EXACT_ENV = 'ZP_EXACT_CHECKOUT'
+
+
+def main_checkout(repo):
+    """The checkout that owns `repo`: `repo` itself, or the main one when `repo` is a linked worktree.
+
+    Read from the `.git` FILE a linked worktree carries, never from the environment."""
+    dot = Path(repo) / '.git'
+    if not dot.is_file():
+        return Path(repo)
+    named = dot.read_text(encoding='utf-8').partition('gitdir:')[2].strip()
+    target = Path(os.path.normpath(os.path.join(str(repo), named)))      # may be written relative
+    if target.parent.name == 'worktrees' and target.parent.parent.name == '.git':
+        return target.parent.parent.parent
+    return Path(repo)
+
+
+# Private state; ABSENT in a public clone. It is gitignored, so a temporary checkout of the pushed
+# commit has none, and `batch_state.json` (which BLOCKS a push while a batch is open) would read there
+# as "no batch in progress". So there, and only there, it is read from the main checkout.
+PRIV = (main_checkout(REPO) if os.environ.get(EXACT_ENV) == '1' else REPO) / '.claude-local'
+
+# What the remote already has, as git told the hook. A temporary checkout is on no branch, so
+# `@{upstream}` cannot answer there, and a check that fell back to HEAD would compare the pushed
+# commit with itself and pass anything.
+PUSH_BASE_ENV = 'ZP_PUSH_BASE'
+
+
+def pushed_base():
+    """The commit being pushed ONTO, inside `hooks.push_exact`'s checkout; None everywhere else."""
+    base = os.environ.get(PUSH_BASE_ENV, '')
+    return base if os.environ.get(EXACT_ENV) == '1' and base else None
 
 
 def self_rel(file):
@@ -1578,9 +1611,39 @@ def selftest():
                           'ok' if _caught else '*** NOT CAUGHT ***'))
     bad += 0 if _caught else 1
 
+    bad += _root_controls()
     bad += _subject_controls()
     print('\nselftest: %s' % ('PASS' if not bad else 'FAIL (%d)' % bad))
     return 1 if bad else 0
+
+
+def _root_controls():
+    """Where PRIV points, in a linked worktree, with the exact-checkout flag on and off."""
+    import tempfile
+    bad = 0
+    print('ROOTS (private state in a temporary checkout of the pushed commit)')
+    with tempfile.TemporaryDirectory(prefix='zp_common_ctl_') as d:
+        main_, wt = Path(d) / 'main', Path(d) / 'wt'
+        (main_ / '.git' / 'worktrees' / 'wt').mkdir(parents=True)
+        (wt / 'tools' / 'verify').mkdir(parents=True)
+        (wt / '.git').write_text('gitdir: %s\n' % (main_ / '.git' / 'worktrees' / 'wt').as_posix())
+        copy = wt / 'tools' / 'verify' / 'common.py'
+        copy.write_bytes(Path(__file__).read_bytes())
+        for label, flag, want in (('flag on: the main checkout\'s', '1', main_),
+                                  ('flag off: this checkout\'s own', None, wt)):
+            env = {k: v for k, v in os.environ.items() if k != EXACT_ENV}
+            if flag:
+                env[EXACT_ENV] = flag
+            r = subprocess.run([sys.executable, '-c', 'import common; print(common.PRIV)'],
+                               cwd=str(copy.parent), env=env, capture_output=True, text=True)
+            got = r.stdout.strip()
+            ok = bool(got) and os.path.realpath(got) == os.path.realpath(str(want / '.claude-local'))
+            print('  %-40s %s' % (label, 'ok' if ok else '*** got %r ***' % (got or r.stderr[-200:])))
+            bad += 0 if ok else 1
+        ok = main_checkout(main_) == main_
+        print('  %-40s %s' % ('a main checkout is its own', 'ok' if ok else '*** FAILED ***'))
+        bad += 0 if ok else 1
+    return bad
 
 
 def _subject_controls():
