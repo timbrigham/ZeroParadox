@@ -20,7 +20,7 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
   containing a corner is the corners (`corner_closure`); when `2 ≠ 0`, one containing `1/2` contains `2` and `-1` (`half_closure`). When
   `3 = 0`, `1/2`, `2` and `-1` are one point, and no instance contains it (`exactly_one_char_three`). The three fixed-point fields of
   `Instance` follow from the three-point and closure fields (`instance_iff_closed`, through `Equiv.Perm.exists_fixed_point_of_prime` in the
-  pinned Mathlib), and on a two-point set closure alone gives no fixed point (the CONTROL `example` in § II).
+  pinned Mathlib), and for the two-point set `{0, 1}` over `ℚ` closure under `s01` gives no fixed point (the CONTROL `example` in § II).
 - § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the instances are exactly `corners` and `trio` over `ℚ`, over
   `ℝ`, and over `ZMod p` for every prime `p ≥ 5`; the Lean sets `corners` and `trio` differ in every field, since `∞` is in one and not the
   other (`trio` is written with `2⁻¹`, `2`, `-1`, three points when `2 ≠ 0` and `3 ≠ 0` by `card_trio`); and
@@ -58,12 +58,16 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
   isomorphism of `Motion.ofFun halfStep` with itself, `halfStep` being `x ↦ (2x + 1) / (2x)` (`kSwapIso`), and `hSwap` is not a map of that
   motion to itself (`no_hSwap_twin_halfStep`).
 
+Which Möbius maps commute with all three maps is proved in `ZeroParadox/Multihomed/CornerCentralizer.lean`: the identity and `hSwap`
+over `ℚ` (`centralizer_rat`), and inside the group the swaps generate, the identity alone (`center_anharmonic`).
+
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 ## Not proved here
 
-- Which Möbius maps commute with all three maps is proved in `ZeroParadox/Multihomed/CornerCentralizer.lean`: the identity and `hSwap`
-  over `ℚ` (`centralizer_rat`), and inside the group the swaps generate, the identity alone (`center_anharmonic`).
+- Which maps of the projective line, of any kind, commute with all three maps. Among Möbius maps the answer is proved elsewhere (below);
+  maps that are not Möbius maps also commute with all three (`patch_commutes`, `patch_not_mob` in
+  `ZeroParadox/Multihomed/CornerCentralizer.lean`), and no classification of them is proved.
 - `swapMotion`, `hSwap` and the three obstructions over a field other than `ℚ`. `twin_iff`, `rest_to_rest` and `fanIn_to` do not use the
   field: their general forms are `Motion.semiconj_iff_exists_hom` and `Motion.LaxHom.fanIn` in `ZeroParadox/Die.lean`, and, for
   `rest_to_rest`, the `example` after it.
@@ -76,7 +80,7 @@ The classification is an instance of the classical orbit structure of the anharm
 RamanujanPetersson's `LegendreJ.lean` (below) has the orbit `{-1, 2, 1/2}` over any field with `2 ≠ 0`; that file, read whole, has no
 classification of the three-point sets the group carries into themselves, and so in particular none in the cases `2 = 0` or `3 = 0`.
 Not located as of 2026-12-31: a Lean proof of that classification, with the cases `2 = 0` and `3 = 0`. Searched as follows: our corpus; the
-local papers library; the pinned public repositories, through repoSearch; theoremsearch; GitHub code search for Lean, Coq, Isabelle and
+local papers library; the pinned public repositories; theoremsearch; GitHub code search for Lean, Coq, Isabelle and
 Agda; LeanExplore, on a local copy with data of 2026-07-14; the open web; and RamanujanPetersson and TauCeti, read at the commits below.
 
 - A. W. Bluher, "Explicit Artin maps into PGL2", Expositiones Mathematicae 40(1) (2022), arXiv:1906.08944, § 8, the paragraph before Lemma
