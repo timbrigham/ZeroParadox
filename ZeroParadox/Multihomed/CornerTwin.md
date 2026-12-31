@@ -68,10 +68,10 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - Which maps of the projective line, of any kind, commute with all three maps. Among Möbius maps the answer is proved in
   `ZeroParadox/Multihomed/CornerCentralizer.lean` (Controls, above). Over `ℚ`, some maps that are not Möbius maps also commute with all
   three (`patch_commutes`, `patch_not_mob` in the same file), and no classification of them is proved.
-- `swapMotion` and the three obstructions over a field other than `ℚ`. For `hSwap`, the same map over any field with `3 ≠ 0` is `halfTurn`
-  in `ZeroParadox/Multihomed/CornerCentralizer.lean` (`halfTurn_eq_hSwap`). `twin_iff`, `rest_to_rest` and `fanIn_to` do not use the
-  field: their general forms are `Motion.semiconj_iff_exists_hom` and `Motion.LaxHom.fanIn` in `ZeroParadox/Die.lean`, and, for
-  `rest_to_rest`, the `example` after it.
+- `swapMotion` and the three obstructions over a field other than `ℚ`. The formula of `hSwap` is given over any field with `3 ≠ 0` by
+  `halfTurn` in `ZeroParadox/Multihomed/CornerCentralizer.lean`; over `ℚ` the two are equal (`halfTurn_eq_hSwap`). `twin_iff`,
+  `rest_to_rest` and `fanIn_to` do not use the field: their general forms are `Motion.semiconj_iff_exists_hom` and `Motion.LaxHom.fanIn`
+  in `ZeroParadox/Die.lean`, and, for `rest_to_rest`, the `example` after it.
 
 ## Sources
 
@@ -115,10 +115,11 @@ A map that semiconjugates `g` to itself carries points `g` fixes to points it fi
 `Function.IsFixedPt.map`, and here, for maps of the motion of `g`, it is `rest_to_rest` and the `example` after it. When the map is
 one-to-one it also carries a point with two different predecessors to such a point: proved here for strict isomorphisms as `fanIn_to`,
 from `Motion.LaxHom.fanIn`.
-Not located as of 2026-12-31: a source naming a map that commutes with all three maps; the die-motion packaging of § III, that is
-`swapMotion`, `hSwapIso`, the `no_twin_*` obstructions, and `kSwap` with `halfStep`. Searched as follows: our
-corpus; the pinned Mathlib; theoremsearch, informal and formal phrasings; GitHub code search; pinned public repositories; Metamath's
-`set.mm` and `iset.mm`; Reservoir; LeanExplore, on a local copy; GigaLean, by fragments of declaration names; local papers; the open web; and the references of arXiv:2603.03413.
+Not located as of 2026-12-31: a source naming a map that commutes with all three maps, in these coordinates (for a conjugate group,
+Beauville names one: `ZeroParadox/Multihomed/CornerCentralizer.md`); the die-motion packaging of § III, that is `swapMotion`, `hSwapIso`,
+the `no_twin_*` obstructions, and `kSwap` with `halfStep`. Searched as follows: our corpus; the pinned Mathlib; theoremsearch, informal
+and formal phrasings; GitHub code search; pinned public repositories; Metamath's `set.mm` and `iset.mm`; Reservoir; LeanExplore, on a
+local copy; GigaLean, by fragments of declaration names; local papers; the open web; and the references of arXiv:2603.03413.
 On `ℂ` with `0` and `1` removed, the formal-papers file `Symmetry.lean` above, at commit `e40841e3`, proves that `z ↦ 1 - z`,
 `z ↦ z / (z - 1)` and `z ↦ 1 / z` each fix exactly one point, `1/2`, `2` and `-1` respectively (`swap_zero_one_smul_eq_self_iff`,
 `swap_one_two_smul_eq_self_iff`, `swap_zero_two_smul_eq_self_iff`).
