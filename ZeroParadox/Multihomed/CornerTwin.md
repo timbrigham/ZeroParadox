@@ -62,7 +62,8 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 ## Not proved here
 
-- Which other maps of the projective line commute with all three maps.
+- Which Möbius maps commute with all three maps is proved in `ZeroParadox/Multihomed/CornerCentralizer.lean`: the identity and `hSwap`
+  over `ℚ` (`centralizer_rat`), and inside the group the swaps generate, the identity alone (`center_anharmonic`).
 - `swapMotion`, `hSwap` and the three obstructions over a field other than `ℚ`. `twin_iff`, `rest_to_rest` and `fanIn_to` do not use the
   field: their general forms are `Motion.semiconj_iff_exists_hom` and `Motion.LaxHom.fanIn` in `ZeroParadox/Die.lean`, and, for
   `rest_to_rest`, the `example` after it.
