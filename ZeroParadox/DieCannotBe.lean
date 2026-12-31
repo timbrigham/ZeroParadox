@@ -5965,11 +5965,11 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 /-! ### § XLVIII. The corners `0`, `1`, `∞` and their twin `1/2`, `2`, `-1` -/
 -- Reading: CARRIER — the count depends on the field; results in `ZeroParadox/Multihomed/CornerTwin.lean`, credits and what is
 -- not proved in `ZeroParadox/Multihomed/CornerTwin.md`.
-#check @ZeroParadox.CornerTwin.exactly_two -- Statement: over a field with `2 ≠ 0` and `3 ≠ 0`, the sets of three points carried into themselves by the three corner swaps, each swap holding one still, are exactly the corners and `1/2`, `2`, `-1`
+#check @ZeroParadox.CornerTwin.exactly_two -- Statement: over a field with `2 ≠ 0` and `3 ≠ 0`, the sets of three points carried into themselves by the three corner swaps, each swap fixing one of them, are exactly the corners and `1/2`, `2`, `-1`
 #check @ZeroParadox.CornerTwin.exactly_one_char_two -- Statement: when `2 = 0`, the only such set is the corners; when `3 = 0` likewise (`exactly_one_char_three`)
 #check @ZeroParadox.CornerTwin.self_iff -- Statement: in the die motion over `ℚ` whose step applies one of the three swaps, a point steps to itself exactly at the corners and at `1/2`, `2`, `-1`
 #check @ZeroParadox.CornerTwin.hSwapIso -- Statement: `x ↦ (x - 2) / (2x - 1)` is a strict isomorphism of that motion with itself, sending `∞`, `0`, `1` to `1/2`, `2`, `-1` (`hSwap_corners`)
-#check @ZeroParadox.CornerTwin.twin_iff -- Statement: for the motion of one map `g`, that relabeling is a map of the motion to itself iff it commutes with `g`
+#check @ZeroParadox.CornerTwin.twin_iff -- Statement: `Motion.semiconj_iff_exists_hom` at that relabeling: for the motion of one map `g`, it is a map of the motion to itself iff it commutes with `g`
 #check @ZeroParadox.CornerTwin.no_twin_vote -- Statement: for the majority vote `x ↦ 3x² - 2x³`, no strict isomorphism sends `0` to `1/2`, `2` or `-1`; likewise doubling and squaring (`no_twin_dbl`, `no_twin_sq`)
 
 end DieCannotBeIndex

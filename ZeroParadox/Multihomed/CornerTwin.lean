@@ -1,4 +1,4 @@
--- the three swaps of the corners `0`, `1`, `∞`: in every field the three-point role they define has two instances, the corners and the harmonic points `1/2`, `2`, `-1`, when `2 ≠ 0` and `3 ≠ 0`, and one otherwise; over `ℚ` a relabeling exchanging the two is a strict isomorphism of the die motion of the swaps; doubling, squaring and the majority vote break it; credits in `CornerTwin.md`.
+-- the three swaps of the corners `0`, `1`, `∞`: in every field the three-point role they define has two instances, the corners and the harmonic points `1/2`, `2`, `-1`, when `2 ≠ 0` and `3 ≠ 0`, and one otherwise; over `ℚ` a relabeling exchanging the two is a strict isomorphism of the die motion of the swaps; for the one-map motions of doubling, squaring and the majority vote, no strict isomorphism sends `0` to a harmonic point; credits in `CornerTwin.md`.
 import ZeroParadox.Die
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Data.ZMod.Basic
@@ -39,7 +39,7 @@ attribute [local instance] decEqOnePoint
 section Field
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- `Statement:` the swap of `0` and `1` on the line with `∞` added: `x ↦ 1 - x`, fixing `∞`. -/
+/-- `Statement:` the swap of `0` and `1` on the projective line (the line with `∞` added): `x ↦ 1 - x`, fixing `∞`. -/
 def s01 : OnePoint K → OnePoint K
   | ∞ => ∞
   | OnePoint.some x => OnePoint.some (1 - x)
@@ -57,7 +57,7 @@ def corners : Finset (OnePoint K) := {(∞ : OnePoint K), OnePoint.some 0, OnePo
 /-- `Statement:` the harmonic points `1/2`, `2`, `-1`. -/
 def trio : Finset (OnePoint K) := {OnePoint.some 2⁻¹, OnePoint.some 2, OnePoint.some (-1)}
 
-/-- `Statement:` the corner role: three points, carried into themselves by the three swaps, each swap holding one of them still. -/
+/-- `Statement:` the corner role: three points, carried into themselves by the three swaps, each swap fixing one of them. -/
 structure Instance (S : Finset (OnePoint K)) : Prop where
   three : S.card = 3
   c01 : ∀ y ∈ S, s01 y ∈ S
@@ -81,7 +81,7 @@ theorem corners_instance : Instance (corners : Finset (OnePoint K)) := by
     simp only [corners, Finset.mem_insert, Finset.mem_singleton] at hy
     rcases hy with rfl | rfl | rfl <;> simp [corners, s01, s0i, s1i]
 
-/-- `Statement:` an instance holding a corner is the corners. -/
+/-- `Statement:` an instance containing a corner is the corners. -/
 theorem corner_closure {S : Finset (OnePoint K)} (h : Instance S) {y : OnePoint K} (hy : y ∈ S)
     (hc : y ∈ corners) : S = corners := by
   have sub : corners ⊆ S := by
@@ -115,7 +115,7 @@ theorem corner_closure {S : Finset (OnePoint K)} (h : Instance S) {y : OnePoint 
   exact Finset.eq_of_subset_of_card_le sub (by rw [h.three, card_corners])
 
 omit [DecidableEq K] in
-/-- `Statement:` the swap of `0` and `1` holds still only `∞`, and `1/2` when `2 ≠ 0`. -/
+/-- `Statement:` a point the swap of `0` and `1` fixes is `∞`, or `1/2` with `2 ≠ 0`. -/
 theorem fix01 (y : OnePoint K) (h : s01 y = y) :
     y = ∞ ∨ ((2 : K) ≠ 0 ∧ y = OnePoint.some 2⁻¹) := by
   induction y using OnePoint.rec with
@@ -127,7 +127,7 @@ theorem fix01 (y : OnePoint K) (h : s01 y = y) :
     have h20 : (2 : K) ≠ 0 := fun h0 => by rw [h0, zero_mul] at h2; exact zero_ne_one h2
     exact ⟨h20, OnePoint.coe_eq_coe.2 (eq_inv_of_mul_eq_one_right h2)⟩
 
-/-- `Statement:` when `2 ≠ 0`, an instance holding `1/2` contains the harmonic points. -/
+/-- `Statement:` when `2 ≠ 0`, an instance containing `1/2` contains the harmonic points. -/
 theorem half_closure {S : Finset (OnePoint K)} (h2 : (2 : K) ≠ 0) (h : Instance S)
     (hy : OnePoint.some 2⁻¹ ∈ S) : trio ⊆ S := by
   have k : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ h2
@@ -362,16 +362,42 @@ theorem control : ¬ Instance ({∞, OnePoint.some 2, OnePoint.some (-1)} : Fins
   · norm_num at h
   · norm_num at h
 
-/-- `Statement:` CONTROL: the fractions meet the hypotheses of `exactly_two`. -/
-example (S : Finset (OnePoint ℚ)) : Instance S ↔ S = corners ∨ S = trio :=
-  exactly_two (by norm_num) (by norm_num) S
+/-- `Statement:` the three points of `control` are each fixed by one swap: `s01` fixes `∞`, `s0i` fixes `-1`, `s1i` fixes `2`. -/
+example : s01 (∞ : OnePoint ℚ) = ∞ ∧ s0i (OnePoint.some (-1 : ℚ)) = OnePoint.some (-1) ∧
+    s1i (OnePoint.some (2 : ℚ)) = OnePoint.some 2 := by
+  refine ⟨rfl, ?_, ?_⟩ <;> norm_num [s0i, s1i]
+
+/-! Positive examples, not controls. -/
+
+/-- `Statement:` the corners and the harmonic points are different sets in every field. -/
+example {K : Type*} [Field K] [DecidableEq K] : (corners : Finset (OnePoint K)) ≠ trio := fun h => by
+  have : (∞ : OnePoint K) ∈ (trio : Finset (OnePoint K)) := h ▸ (by simp [corners])
+  simp [trio] at this
 
 open Classical in
-/-- `Statement:` CONTROL: `exactly_one_char_three` applies to the field with nine elements. -/
+/-- `Statement:` the hypotheses of `exactly_two` hold over `ℝ`. -/
+example (S : Finset (OnePoint ℝ)) : Instance S ↔ S = corners ∨ S = trio :=
+  exactly_two (by norm_num) (by norm_num) S
+
+/-- `Statement:` the hypotheses of `exactly_two` hold over `ZMod p` for every prime `p ≥ 5`. -/
+example (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (S : Finset (OnePoint (ZMod p))) :
+    Instance S ↔ S = corners ∨ S = trio := by
+  refine exactly_two ?_ ?_ S
+  · intro h
+    have h' : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+    rw [ZMod.natCast_eq_zero_iff] at h'
+    exact absurd (Nat.le_of_dvd (by norm_num) h') (by omega)
+  · intro h
+    have h' : ((3 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+    rw [ZMod.natCast_eq_zero_iff] at h'
+    exact absurd (Nat.le_of_dvd (by norm_num) h') (by omega)
+
+open Classical in
+/-- `Statement:` `exactly_one_char_three` applies to the field with nine elements. -/
 example (S : Finset (OnePoint (GaloisField 3 2))) : Instance S ↔ S = corners :=
   exactly_one_char_three (by exact_mod_cast CharP.cast_eq_zero (GaloisField 3 2) 3) S
 
-/-- `Statement:` CONTROL: that field has nine elements. -/
+/-- `Statement:` that field has nine elements. -/
 example : Nat.card (GaloisField 3 2) = 9 := by rw [GaloisField.card 3 2 (by norm_num)]; norm_num
 
 end Small
@@ -385,7 +411,7 @@ abbrev QLine := OnePoint ℚ
 
 /-- `Statement:` a step applies one of the three swaps. -/
 def swapStep (a b : QLine) : Prop := b = s01 a ∨ b = s0i a ∨ b = s1i a
-/-- `Statement:` the die motion on `QLine`: landing changes nothing, a step applies one of the three swaps. -/
+/-- `Statement:` the die motion on `QLine`: landing is the identity, and a step applies one of the three swaps. -/
 def swapMotion : Motion QLine := Motion.ofTotal id (fun _ => rfl) swapStep
 /-- `Statement:` the relabeling `x ↦ (x - 2) / (2x - 1)`. -/
 def hSwap : QLine → QLine
@@ -596,16 +622,10 @@ def twinHom (g : QLine → QLine) (hc : ∀ y, hSwap (g y) = g (hSwap y)) : Moti
     show Part.some (hSwap x) = (Part.some x).map hSwap
     rw [Part.map_some]
 
-/-- `Statement:` `hSwap` is a map of `ofFun g` to itself iff it commutes with `g`. -/
+/-- `Statement:` `Motion.semiconj_iff_exists_hom` at `g`, `g`, `hSwap`: `hSwap` is a map of `ofFun g` to itself iff it commutes with `g`. -/
 theorem twin_iff (g : QLine → QLine) :
-    (∃ h : Motion.Hom (Motion.ofFun g) (Motion.ofFun g), h.toFun = hSwap) ↔ ∀ y, hSwap (g y) = g (hSwap y) := by
-  constructor
-  · rintro ⟨h, hh⟩ y
-    have := h.map_step (a := y) (b := g y) rfl
-    rw [hh] at this
-    exact this
-  · intro hc
-    exact ⟨twinHom g hc, rfl⟩
+    (∃ h : Motion.Hom (Motion.ofFun g) (Motion.ofFun g), h.toFun = hSwap) ↔ ∀ y, hSwap (g y) = g (hSwap y) :=
+  (Motion.semiconj_iff_exists_hom g g hSwap).symm
 
 /-- `Statement:` and then a strict isomorphism, since `hSwap` undoes itself. -/
 def twinIso (g : QLine → QLine) (hc : ∀ y, hSwap (g y) = g (hSwap y)) :
@@ -621,19 +641,21 @@ def turn : QLine → QLine := fun y => s0i (s01 y)
 theorem turn_twin (y : QLine) : hSwap (turn y) = turn (hSwap y) := by
   simp only [turn]; rw [hSwap_s0i, hSwap_s01]
 
-/-- `Statement:` a strict isomorphism of `ofFun g` carries a point `g` holds still to one it holds still. -/
+/-- `Statement:` a strict isomorphism of `ofFun g` carries a point `g` fixes to one it fixes; any `Motion.Hom` does, by `map_step` (the `example` below). -/
 theorem rest_to_rest {g : QLine → QLine} (f : Motion.StrictIso (Motion.ofFun g) (Motion.ofFun g))
     {a : QLine} (ha : g a = a) : g (f.hom.toFun a) = f.hom.toFun a := by
   have := f.hom.map_step (a := a) (b := a) ha.symm
   exact this.symm
 
-/-- `Statement:` and a point with two different predecessors to a point with two. -/
+/-- `Statement:` the same for any map of motions `f : Motion.Hom (Motion.ofFun g) (Motion.ofFun g)`, on any type. -/
+example {α : Type*} {g : α → α} (f : Motion.Hom (Motion.ofFun g) (Motion.ofFun g)) {a : α}
+    (ha : g a = a) : g (f.toFun a) = f.toFun a :=
+  (f.map_step (a := a) (b := a) ha.symm).symm
+
+/-- `Statement:` and a point with two different predecessors to a point with two: `Motion.LaxHom.fanIn` for a one-to-one map. -/
 theorem fanIn_to {g : QLine → QLine} (f : Motion.StrictIso (Motion.ofFun g) (Motion.ofFun g))
-    {y : QLine} (h : (Motion.ofFun g).FanIn y) : (Motion.ofFun g).FanIn (f.hom.toFun y) := by
-  obtain ⟨a, b, hab, ha, hb⟩ := h
-  refine ⟨f.hom.toFun a, f.hom.toFun b, fun e => hab ?_, f.hom.map_step ha, f.hom.map_step hb⟩
-  have := congrArg f.inv.toFun e
-  rwa [f.left_inv, f.left_inv] at this
+    {y : QLine} (h : (Motion.ofFun g).FanIn y) : (Motion.ofFun g).FanIn (f.hom.toFun y) :=
+  Motion.LaxHom.fanIn f.hom.toLax (Function.LeftInverse.injective (g := f.inv.toFun) f.left_inv) h
 
 /-- `Statement:` the harmonic points. -/
 def Trio (y : QLine) : Prop := y = OnePoint.some (1 / 2) ∨ y = OnePoint.some 2 ∨ y = OnePoint.some (-1)
@@ -667,7 +689,7 @@ theorem no_twin_sq (f : Motion.StrictIso (Motion.ofFun sq) (Motion.ofFun sq)) :
     ¬ Trio (f.hom.toFun (OnePoint.some 0)) := fun h =>
   sq_moves _ h (rest_to_rest f (by simp [sq]))
 
-/-- `Statement:` the vote holds `1/2` still. -/
+/-- `Statement:` the vote fixes `1/2`. -/
 theorem vote_half : vote (OnePoint.some (1 / 2)) = OnePoint.some (1 / 2) := by
   simp only [vote, OnePoint.coe_eq_coe]; norm_num
 /-- `Statement:` under the vote, `0` and `3/2` both step to `0`. -/
@@ -787,7 +809,7 @@ theorem hSwap_halfStep_differ : hSwap (halfStep (OnePoint.some 0)) ≠ halfStep 
 theorem no_hSwap_twin_halfStep : ¬ ∃ h : Motion.Hom (Motion.ofFun halfStep) (Motion.ofFun halfStep), h.toFun = hSwap :=
   fun h => hSwap_halfStep_differ ((twin_iff halfStep).1 h _)
 
-/-- `Statement:` the swap of `1` and `∞` holds `0` and `2` still and commutes with `hSwap`. -/
+/-- `Statement:` the swap of `1` and `∞` fixes `0` and `2` and commutes with `hSwap`. -/
 theorem s1i_rests_and_twins : s1i (OnePoint.some (0 : ℚ)) = OnePoint.some 0 ∧
     s1i (OnePoint.some (2 : ℚ)) = OnePoint.some 2 ∧ ∀ y, hSwap (s1i y) = s1i (hSwap y) := by
   refine ⟨?_, ?_, hSwap_s1i⟩ <;> norm_num [s1i]
