@@ -89,6 +89,7 @@ import ZeroParadox.Multihomed.ContractingMultiplierConj
 import ZeroParadox.Multihomed.ThreeMotions
 import ZeroParadox.Multihomed.ScaleTrades
 import ZeroParadox.Multihomed.SlowOrbit
+import ZeroParadox.Multihomed.CornerTwin
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5960,5 +5961,15 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.ForgetConfirm.map_selfOnlyAt_iff -- Statement: after a map `F` on states, `c` steps to itself only iff some step stays in the fibre over `c` and every step out of it does; no `StepCompat`
 #check @ZeroParadox.ForgetConfirm.descends_iff_le_comap -- Statement: for a normal subgroup `H` of an additive group and an additive map `f`, `f` is a map on the classes iff it sends `H` into `H`
 #check @ZeroParadox.ForgetConfirm.zero_class_leaves_iff -- Statement: in the image relation the class of `H` steps to another class iff `f` does not send `H` into `H`; it steps to itself for every `f`. At the closed unit ball of `ℚ_[p]` and times `c`: iff `1 < ‖c‖` (an `example`)
+
+/-! ### § XLVIII. The corners `0`, `1`, `∞` and their twin `1/2`, `2`, `-1` -/
+-- Statement: CARRIER — the count depends on the field; results in `ZeroParadox/Multihomed/CornerTwin.lean`, credits and what is
+-- not proved in `ZeroParadox/Multihomed/CornerTwin.md`.
+#check @ZeroParadox.CornerTwin.exactly_two -- Statement: over a field with `2 ≠ 0` and `3 ≠ 0`, the sets of three points carried into themselves by the three corner swaps, each swap fixing one of them, are exactly the corners and `1/2`, `2`, `-1`
+#check @ZeroParadox.CornerTwin.exactly_one_char_two -- Statement: when `2 = 0`, the only such set is the corners; when `3 = 0` likewise (`exactly_one_char_three`)
+#check @ZeroParadox.CornerTwin.self_iff -- Statement: in the die motion over `ℚ` whose step applies one of the three swaps, a point steps to itself exactly at the corners and at `1/2`, `2`, `-1`
+#check @ZeroParadox.CornerTwin.hSwapIso -- Statement: `x ↦ (x - 2) / (2x - 1)` is a strict isomorphism of that motion with itself, sending `∞`, `0`, `1` to `1/2`, `2`, `-1` (`hSwap_corners`)
+#check @ZeroParadox.CornerTwin.twin_iff -- Statement: `Motion.semiconj_iff_exists_hom` at that relabeling: for the motion of one map `g`, it is a map of the motion to itself iff it commutes with `g`
+#check @ZeroParadox.CornerTwin.no_twin_vote -- Statement: for the majority vote `x ↦ 3x² - 2x³`, no strict isomorphism sends `0` to `1/2`, `2` or `-1`; likewise doubling and squaring (`no_twin_dbl`, `no_twin_sq`), and for those two no map of motions does, one-to-one or not (the `example` after `no_twin_sq`)
 
 end DieCannotBeIndex

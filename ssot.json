@@ -2771,6 +2771,22 @@
           "run_id": "rc-da18102f-DCBP3-2026-11-25"
         },
         {
+          "blind_reading": "the norm of its value is not a function of the norm of the argument. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_no_norm_rule",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], ¬∃ s, ∀ (x : ℚ_[p]), ‖(ZeroParadox.SlowOrbit.slowHomeo p) x‖ = s ‖x‖",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "016e3e96-0500-5728-ac18-3df4b1c052d0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 562,
+          "line_sha256": "47fc2bc5a01c37eb78b47e06d600a623691d8bfb6ab91b980eb7dfd50e0afa19",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "1c09840b-0cfd-490f-a42a-c5140c7e0e1e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Cluster reading: Elementary facts: 0 is least in N; 0 is the least value of the norm on Q_2, attained exactly at 0.",
           "decl": "ZeroParadox.nat_zero_isLeast",
           "elaborated_type": "IsLeast Set.univ 0",
@@ -11251,6 +11267,22 @@
           "run_id": "rc-be7d3578-PadicBallWave-2026-11-21"
         },
         {
+          "blind_reading": "it lowers the level by at most 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.swapLevels_fst",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (x : ℤ × ℤ_[p]ˣ), x.1 - 1 ≤ (ZeroParadox.SlowOrbit.swapLevels p x).1",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "056b6cf1-e84f-547f-9b14-8bd6ba0daf70",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 435,
+          "line_sha256": "5740072adee79bd3a26e3ffabc5da6f64994583ce4a5f1c1ca0d69c4b6e147f4",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "6b968ce0-65f3-4694-9e5a-d72433c27af8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Real doubling is not discrete in the order lifted from the extended absolute value (the step 1 to 2 is not a cover).",
           "decl": "ZeroParadox.real_not_GDiscrete",
           "elaborated_type": "¬ZeroParadox.GDiscrete ZeroParadox.dblReal ZeroParadox.lmRealN",
@@ -16723,6 +16755,22 @@
           "run_id": "rc-505b637f-WD-DCBP3-2026-11-26"
         },
         {
+          "blind_reading": "the n-th iterate of 1 under multiplication by -p has level n and unit (-1)^n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.neg_p_orbit",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (n : ℕ), (fun x => -↑p * x)^[n] 1 = ZeroParadox.UnitMultiplierConj.polar (↑n, (-1) ^ n)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "0835f520-5d7b-5fd6-bdcf-60f7c364865b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 566,
+          "line_sha256": "2a25fbd1b881afcfb5a8d28bb4a3aeb29c6a33bb479b35af339ae6a44963fb35",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "1a946555-0964-4ab1-920b-493476e5a815",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "n+1 on Z is injective and every point has a reverse step (infinite yet total).",
           "decl": "example@L1667",
           "elaborated_type": "(Function.Injective fun n => n + 1) ∧\n  ∀ (y : ℤ), ∃ a, (ZeroParadox.Motion.ofFun fun n => n + 1).reverse.step y a",
@@ -18113,6 +18161,22 @@
           "registry_id": "b32bd3c6-19cd-49bc-bf4d-b7eaee28e195",
           "registry_id_reason": null,
           "run_id": "bd-B26-2026-11-16"
+        },
+        {
+          "blind_reading": "its formula. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.Φ_apply",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (x : ℤ × ℤ_[p]ˣ), (ZeroParadox.SlowOrbit.Φ p) x = ((ZeroParadox.SlowOrbit.swapLevels p x).1, ZeroParadox.SlowOrbit.t p * x.2)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "08df5193-3e19-52cb-a9dc-d9d3ebbde047",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 429,
+          "line_sha256": "3cc25f466644c04bc3176cd12dabf3021601ef5b53d65235c5bfaadfd4b803de",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "a6af1add-c769-4649-8a92-7bc9e549c418",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Anonymous example; cluster reading: Projective line over Q_2 (OnePoint Q_2) and over any proper normed field: the extended inversion swapping 0 and infinity is a continuous involution/homeomorphism; scalings by 2^n fix 0 and infinity and form a Z-action conjugated to n -> -n by inversion; the extended norm is inverted by inversion; the preorder generated by unit multiplication and doubling on nonzero Q_2 is the valuation order; rounding the valuation up/down to even integers gives a closure operator conjugate to the round-down map under inversion.",
@@ -20289,6 +20353,22 @@
           "registry_id": "55f8e4db-4c5e-4103-ab8a-9fbbdf15f3fa",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
+          "blind_reading": "the orbit of 1 converges to 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_tendsto",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], Filter.Tendsto (fun n => (⇑(ZeroParadox.SlowOrbit.slowHomeo p))^[n] 1) Filter.atTop (nhds 0)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "0a1a0a8a-9d77-5b64-be9d-c51a3ad5426d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 553,
+          "line_sha256": "1811161ba1da6f5d4d45faa40a433addb17fde51bcfa654a9a4cbd45e54093d9",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "160046e5-3050-4914-a73f-9e5d6198b033",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "A bit tape is outside the image of prepend-false iff its first bit is true.",
@@ -23297,6 +23377,22 @@
           "registry_id": "49aa7048-8b6d-403d-80c7-68f225415b4a",
           "registry_id_reason": null,
           "run_id": "bd-B28-2026-11-16"
+        },
+        {
+          "blind_reading": "a nonnegative real sequence bounded from index N on by r^k u(N), 0 < r < 1, is bounded everywhere by C r^n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.geometric_of_eventually",
+          "elaborated_type": "∀ {u : ℕ → ℝ}, (∀ (n : ℕ), 0 ≤ u n) → ∀ {r : ℝ}, 0 < r → r < 1 → ∀ {N : ℕ}, (∀ (k : ℕ), u (N + k) ≤ r ^ k * u N) → ∃ C, ∀ (n : ℕ), u n ≤ C * r ^ n",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "0b6f4d07-0404-58bd-a3cb-5c0d3adb3983",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 86,
+          "line_sha256": "8f84a2321c532f39d41e0afeafb688015c5323debe39e0767a538c932731a966",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "01695cf1-b7d4-4510-908c-51050a8d0c4e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "A left inverse to the inclusion Option N -> N-infinity implies LPO.",
@@ -27297,6 +27393,22 @@
           "registry_id": "d98039f7-7a5a-4b34-85f2-07a1c0fa45bb",
           "registry_id_reason": null,
           "run_id": "rc-9a9c98fc-OrbitDie-2026-11-19"
+        },
+        {
+          "blind_reading": "p divides tI^2 - 1, every natural p. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.p_dvd",
+          "elaborated_type": "∀ (p : ℕ), ↑p ∣ ZeroParadox.SlowOrbit.tI p ^ 2 - 1",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "0d526bbb-9295-5af2-9692-4c9eee5eb19b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 308,
+          "line_sha256": "1a07cc5d42499b974afb23a451b1af7b509cf669d29fe111997c5365b08b60b7",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "da11a513-eb74-4487-834c-40b72711c649",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "A nonzero 2-adic doubling orbit is not monotone in (presumably) the norm preorder.",
@@ -48595,6 +48707,22 @@
           "run_id": "rc-0823929e-DCBP5-2026-11-19"
         },
         {
+          "blind_reading": "if near 0 the map never decreases the norm, then any orbit converging to 0 is exactly 0 at some finite time. No hypothesis on f at 0 beyond that, no derivative, no ultrametric hypothesis. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.reaches_zero_of_norm_le",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K}, (∀ᶠ (x : K) in nhds 0, ‖x‖ ≤ ‖f x‖) → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∃ N, f^[N] z = 0",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "17d91f69-a39b-5476-bba4-b68e717ebe94",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 44,
+          "line_sha256": "bfddcd3da67767df8afa8b54327f9ecbfaf1e6d71634ef7df14420d996599c88",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "dc2a069a-cbd5-4100-ae97-cb48a6cfa083",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "The norm of the image of stage 0 is below that of stage 1.",
           "decl": "example@L205",
           "elaborated_type": "‖ZeroParadox.cnfToZp2 (ZeroParadox.towerNONote 0)‖ < ‖ZeroParadox.cnfToZp2 (ZeroParadox.towerNONote 1)‖",
@@ -49377,6 +49505,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-d172aa5d-Epsilon0CannotBe-2026-11-22"
+        },
+        {
+          "blind_reading": "the n-th iterate of 1 has level equal to the integer part of log base p of n and unit t^n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_orbit",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (n : ℕ), (⇑(ZeroParadox.SlowOrbit.slowHomeo p))^[n] 1 = ZeroParadox.UnitMultiplierConj.polar (↑(Nat.log p n), ZeroParadox.SlowOrbit.t p ^ n)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "183fe75f-ad4c-541c-91aa-7dbe277c1461",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 483,
+          "line_sha256": "0422d438b3e96b8c7a0f208abd14b40c370fc4f012b4d5be2cfdd959fbc2e712",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "6068dd70-5459-4fcf-94f0-6d100ccd9aa8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Auto-generated no-confusion principle.",
@@ -52961,6 +53105,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-27b90a3d-r2-DCBP3-2026-11-22"
+        },
+        {
+          "blind_reading": "for each level the units satisfying the condition form a clopen set. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.isClopen_swap",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (k : ℤ), IsClopen {u | ZeroParadox.SlowOrbit.SwapAt p k u}",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "1a24fe39-792b-506d-93f7-895a96cd1127",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 400,
+          "line_sha256": "6549f8047329042287bb50c360ce471c5fe17d0656db14da609f604ef25e21de",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "60209f89-7f4b-4e1a-a5a3-68a399630953",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Round-up maps valuation v to 2*ceil(v/2).",
@@ -56579,6 +56739,22 @@
           "run_id": "reconstruct-2026-12-13-c2a"
         },
         {
+          "blind_reading": "lifting the exponent: the multiplicity of p in (tI^2)^m - 1 is that of tI^2 - 1 plus that of m, p = 2 included. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.emultiplicity_tI",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (m : ℕ), emultiplicity (↑p) ((ZeroParadox.SlowOrbit.tI p ^ 2) ^ m - 1) = emultiplicity (↑p) (ZeroParadox.SlowOrbit.tI p ^ 2 - 1) + emultiplicity p m",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "1c0adf15-b7b2-5b27-a8f2-4a102e3f165c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 318,
+          "line_sha256": "268fdba7088e69cd20ec98766f7cc0c635bc4b9751578246438cb2c7cecfbe2c",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "a2cd8223-ba7d-44bf-911c-caa31d1337ea",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "A binary sequence that is not eventually constant has base-2 value strictly between 0 and 1 and not dyadic.",
           "decl": "ZeroParadox.interior_of_not_eventuallyConst",
           "elaborated_type": "∀ {w : ℕ → Bool},\n  ¬ZeroParadox.EventuallyConstTape w →\n    0 < ZeroParadox.tapeReal w ∧ ZeroParadox.tapeReal w < 1 ∧ ¬ZeroParadox.IsDyadic (ZeroParadox.tapeReal w)",
@@ -56673,6 +56849,22 @@
           "registry_id": "8788dcb5-7d1b-4f65-b536-2e11061f10f7",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r6"
+        },
+        {
+          "blind_reading": "the p-adic unit it gives. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.t",
+          "elaborated_type": "(p : ℕ) → [hF : Fact (Nat.Prime p)] → ℤ_[p]ˣ",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "1c137520-60aa-556e-9251-1b73cca488cd",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 294,
+          "line_sha256": "612fc06dee6bfd8f2071c0fb8b9534d3577888e7edae3903239634aed00782dd",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "799a902b-dd1e-47cb-ab53-7369957c5ddc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "There is a motion on N with UP undefined everywhere, which therefore is not total.",
@@ -64129,6 +64321,22 @@
           "registry_id": "93966634-38e8-4e04-8405-c950d34253b0",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-25-b5-new-r2"
+        },
+        {
+          "blind_reading": "derivative at 0 of norm less than 1 and orbit converging to 0 give a geometric bound (any nontrivially normed field). The rate r is only said to exist; its relation to |d| is not stated. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.geometric_of_norm_lt_one",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K} {d : K}, HasDerivAt f d 0 → ‖d‖ < 1 → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∃ r < 1, 0 < r ∧ ∃ C, ∀ (n : ℕ), ‖f^[n] z‖ ≤ C * r ^ n",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "1fa08d10-7153-5fd5-83d4-806b70b2fd65",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 113,
+          "line_sha256": "fbcd293e627aab3a7bffe98c8f8aa5a55942d4ce51f29a7e39c68aa81bc97598",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "5651debf-6c47-46ef-8934-18d48b977e26",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "A motion on N with nowhere-defined UP and OVER successor leaves at 0 with UP undefined there.",
@@ -74177,6 +74385,22 @@
           "registry_id": "8c2c0ab1-c890-4ff7-a73e-2c16c3d963dd",
           "registry_id_reason": null,
           "run_id": "rc-8edea4ab-DIEP5-2026-11-19"
+        },
+        {
+          "blind_reading": "it fixes 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_zero",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], (ZeroParadox.SlowOrbit.slowHomeo p) 0 = 0",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "24a5f206-8de1-5e5d-881d-d40497dca5b4",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 451,
+          "line_sha256": "55706828bb258c708363b0f98e52c25948d1e48c3ef812da1761901f55e3f551",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "b666c8e6-804e-4933-bd3d-3ceac4c90660",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "No map of motions between the two qubit measurements is the identity on points.",
@@ -103395,6 +103619,22 @@
           "run_id": "rc-be7d3578-PoleWithinEnsemble-2026-11-21"
         },
         {
+          "blind_reading": "the condition at level k for the unit t^n is the divisibility of (tI^2)^(n+1) - (tI^2)^(p^(k+1)) by p^(k+2+e). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.swap_pow",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (k n : ℕ), ZeroParadox.SlowOrbit.SwapAt p (↑k) (ZeroParadox.SlowOrbit.t p ^ n) ↔ ↑p ^ (k + 2 + ZeroParadox.SlowOrbit.e p) ∣ (ZeroParadox.SlowOrbit.tI p ^ 2) ^ (n + 1) - (ZeroParadox.SlowOrbit.tI p ^ 2) ^ p ^ (k + 1)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "33c97539-7ac4-531a-bf89-d47f90f8fa7b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 474,
+          "line_sha256": "e881bf6e16e2f5202858b1ffe257276b374b84fb5b3c5264f9ffd26b4ee18b8e",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "b618475b-6b12-4e96-b11b-e1a3126fba48",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Axiom: multiplication is commutative.",
           "decl": "ZeroParadox.Wheel.wmul_comm",
           "elaborated_type": "∀ {W : Type u_1} [self : ZeroParadox.Wheel W] (x y : W),\nZeroParadox.Wheel.wmul x y = ZeroParadox.Wheel.wmul y x",
@@ -124915,6 +125155,22 @@
           "run_id": "rc-27b90a3d-r2-Disjunctive-2026-11-22"
         },
         {
+          "blind_reading": "tI^n is congruent to (-1)^n mod p^2, every natural p. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.tI_pow_sign",
+          "elaborated_type": "∀ (p n : ℕ), ↑p ^ 2 ∣ ZeroParadox.SlowOrbit.tI p ^ n - (-1) ^ n",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "3e310b0d-8e95-53cf-a2bb-5ff701eca35f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 549,
+          "line_sha256": "336a2adb7933dada6eba293605ae37fe7c43e899dca3c0c45c9e9f9f90064e49",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "04023c7c-13b9-4a80-a0d4-c94f037fe2ec",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "On finite points the lifted nucleus motion is the ordinal tower motion mapped through the coercion.",
           "decl": "example@L218",
           "elaborated_type": "∀ (s : WithTop Ordinal.{u_1} → WithTop Ordinal.{u_1} → Prop) (a : Ordinal.{u_1}),\n  (ZeroParadox.Motion.ofNucleus ZeroParadox.snapNucleusTop s).up ↑a =\n    Part.map WithTop.some (ZeroParadox.ordinalTowerMotion.up a)",
@@ -135761,6 +136017,22 @@
           "registry_id": "b7211bd9-e0f6-4600-83ac-e1422f68df70",
           "registry_id_reason": null,
           "run_id": "bd-B24-2026-11-16"
+        },
+        {
+          "blind_reading": "on (level, unit) pairs, raise the level by 1 if the condition holds at it, lower by 1 if it holds one level below, else leave it; unit unchanged. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.swapLevels",
+          "elaborated_type": "(p : ℕ) → [hF : Fact (Nat.Prime p)] → ℤ × ℤ_[p]ˣ → ℤ × ℤ_[p]ˣ",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "434bf10b-1a16-5cd0-9590-0810396c4b4e",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 385,
+          "line_sha256": "89c676c4c667885a37c35e8592dd2b509a3390cf3232377972678a00ca338043",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "47998c31-6a6d-495d-9603-6b06c53caccc",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Definition: the set of sequences that are random for Bernoulli(p) (per MLRandom) and contain a true.",
@@ -177139,6 +177411,22 @@
           "run_id": "rc-140aea6e-DCBP1-2026-11-19"
         },
         {
+          "blind_reading": "at each x its value is tI x, p tI x or p^-1 tI x, so it changes the norm by a factor 1, 1/p or p (the case may vary with x). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_eq",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (x : ℚ_[p]), (ZeroParadox.SlowOrbit.slowHomeo p) x = ↑(ZeroParadox.SlowOrbit.tI p) * x ∨ (ZeroParadox.SlowOrbit.slowHomeo p) x = ↑p * (↑(ZeroParadox.SlowOrbit.tI p) * x) ∨ (ZeroParadox.SlowOrbit.slowHomeo p) x = (↑p)⁻¹ * (↑(ZeroParadox.SlowOrbit.tI p) * x)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "57a18285-3151-546b-a068-49117a3026a9",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 457,
+          "line_sha256": "4786d1c4de724e17c7cdae8bbda69c690e940235c1961d349d06ad45bfd66551",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "587da02a-231b-4ea6-8a17-de4e68f76afe",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Dually, the second trap set of the reverse is the first trap set of the original.",
           "decl": "example@L2933",
           "elaborated_type": "∀ {α : Type u_1} (M : ZeroParadox.Motion α),\n  {y | ∀ (b : α), M.reverse.step y b → b = y} = {y | ∀ (a : α), M.step a y → a = y}",
@@ -184369,6 +184657,22 @@
           "registry_id": "7f48d5d7-350a-441a-8107-34a8ba45a060",
           "registry_id_reason": null,
           "run_id": "bd-M4-2026-11-16"
+        },
+        {
+          "blind_reading": "a condition on level k and unit u: k is nonnegative and (t u)^2 is within p^-(k+2+e) of (tI^2)^(p^(k+1)). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.SwapAt",
+          "elaborated_type": "(p : ℕ) → [hF : Fact (Nat.Prime p)] → ℤ → ℤ_[p]ˣ → Prop",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "5afb7b5f-5ee9-5743-ac68-d24415032ecc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 356,
+          "line_sha256": "52dbed49e9f31a4ac9f70dce8c764ae2bb4ca6c6e1e65c8b87b1f87e4cb36191",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "fd15f135-a77f-4200-93c7-83d1c3706003",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "cornerId is injective, and zero is entered only from itself and steps only to itself.",
@@ -200003,6 +200307,22 @@
           "run_id": "rc-6749c34a-DIEP2-2026-11-20"
         },
         {
+          "blind_reading": "the condition cannot hold at k and k+1 for one unit. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.swap_disj",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (k : ℤ) (u : ℤ_[p]ˣ), ZeroParadox.SlowOrbit.SwapAt p k u → ¬ZeroParadox.SlowOrbit.SwapAt p (k + 1) u",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "625af77f-fc98-5d13-a6cb-e985a4ba22fc",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 361,
+          "line_sha256": "7267644c52a20f4bbf2fa9d71e3da482efa0d6aee1f19def4f9f2acbcf6eb507",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "79153e78-b389-49a1-8977-7b6c51680953",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Mathlib: KL divergence of finite measures is 0 iff equal.",
           "decl": "example@L150",
           "elaborated_type": "∀ {α : Type u_1} [inst : MeasurableSpace α] (μ ν : MeasureTheory.Measure α)\n  [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure ν], InformationTheory.klDiv μ ν = 0 ↔ μ = ν",
@@ -206273,6 +206593,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0823929e-DCBP5-2026-11-19"
+        },
+        {
+          "blind_reading": "the level exchange is continuous. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.swapLevels_continuous",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], Continuous (ZeroParadox.SlowOrbit.swapLevels p)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "655b533d-2922-5adf-947a-7ef47bd6842a",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 413,
+          "line_sha256": "47751505fd376d771b5030318bfd0b1a8b548bb1f2efefc37453d36785786015",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "0760a151-7255-4913-bb98-c7c5bb1c47ca",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Coordinates are independent under trials p.",
@@ -218257,6 +218593,22 @@
           "registry_id": null,
           "registry_id_reason": "auto-generated sibling or not registered; no registry entry by qualified name at assembly",
           "run_id": "rc-cfdfd529-Surprisal-2026-11-21"
+        },
+        {
+          "blind_reading": "the same with derivative norm at least 1, over an ultrametric field. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.reaches_zero_of_one_le",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [IsUltrametricDist K] {f : K → K} {d : K}, HasDerivAt f d 0 → 1 ≤ ‖d‖ → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∃ N, f^[N] z = 0",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "6b413a43-2295-580b-bbc3-26fc860612b8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 71,
+          "line_sha256": "9c55ca67515f36d986074e1c6f7903c110bfe5d9e5721bc0dac819518771557d",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "17ac4109-4e9f-40df-b280-6b7dfb6ee641",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Mathlib's natural-number valuation on Z_2 sends both 0 and 1 to 0.",
@@ -234067,6 +234419,22 @@
           "run_id": "rc-27b90a3d-r2-DIEP6-2026-11-22"
         },
         {
+          "blind_reading": "the integer -(1+p^2). [propext]",
+          "decl": "ZeroParadox.SlowOrbit.tI",
+          "elaborated_type": "ℕ → ℤ",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "7379ac48-40d6-5fe2-9df5-1eaa18801d33",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 282,
+          "line_sha256": "60174133c84aabb61de1f0d44ac9d3b8283b6cfddd6de5f9764498658963eaee",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "17148542-a4f6-4f63-80b9-2815cf62d771",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "for success probability p with 0 < p at most 1, almost every trial sequence gives a slot run that starts at false and is not false at some later time. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.slot_occurrence_ae",
           "elaborated_type": "∀ (p : NNReal) (hp : p ≤ 1), 0 < p → ∀ᵐ (w : ℕ → Bool) ∂ZeroParadox.trials p hp, ZeroParadox.slotMotion.IsRun (ZeroParadox.slotRun w) ∧ ZeroParadox.slotRun w 0 = false ∧ ∃ n, ZeroParadox.slotRun w n ≠ false",
@@ -243395,6 +243763,22 @@
           "run_id": "bd-B03b-2026-11-16"
         },
         {
+          "blind_reading": "the multiplicity of p in tI^2 - 1 (by sq_sub this should be 2 for odd p and 3 for p = 2; no delivered statement says so). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.e",
+          "elaborated_type": "ℕ → ℕ",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "784b148b-5927-5d5e-8c59-f23c5d6f85b1",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 300,
+          "line_sha256": "76d758796fa54446d2c72d897909b496d9c500bea937eba5f63875994dd447c2",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "7eb365c1-5a3c-409b-a997-ba5a6c943c93",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Same on Option ℕ.",
           "decl": "example@L1417",
           "elaborated_type": "(∀ (s : Option ℕ → Option ℕ → Prop), (ZeroParadox.Motion.ofTotal id ⋯ s).SelectedTotal) →\n  ZeroParadox.WeakExcludedMiddle",
@@ -245105,6 +245489,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "gate-reconstruct-2026-12-20-atlas-slice1-r4-dcbp5"
+        },
+        {
+          "blind_reading": "on the reals x/(1+x) has derivative 1 at 0 and the n-th iterate of 1 is 1/(n+1). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.real_orbit",
+          "elaborated_type": "HasDerivAt (fun x => x / (1 + x)) 1 0 ∧ ∀ (n : ℕ), (fun x => x / (1 + x))^[n] 1 = 1 / (↑n + 1)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "79026ecd-39bd-53b0-b6cb-0a23af45d25f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 175,
+          "line_sha256": "b5650fa128c0cde5f024a6a43eeee5207c2dff5e30fab5199d83b6bb74c09c7e",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "8101f7a4-7b07-40f6-98f7-909b8ee2e199",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Periodic codes have unbounded Goedel numbers (witness: constant codes).",
@@ -270723,6 +271123,22 @@
           "run_id": "gate-reconstruct-2026-12-23-choicebatch-r1"
         },
         {
+          "blind_reading": "the map is not differentiable at 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_not_differentiableAt",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], ¬DifferentiableAt ℚ_[p] (⇑(ZeroParadox.SlowOrbit.slowHomeo p)) 0",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "85c2a9d5-2b8d-56be-bfab-c87eaf75ee6f",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 558,
+          "line_sha256": "02e0a228739e926fa7296872853605473d113b75ef9b8778d95cbc3693de83e8",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "d0042515-3fb8-4668-96af-f5d7e23713eb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "The probability of eventual success, as a function of p, is discontinuous at 0.",
           "decl": "ZeroParadox.fireMass_not_continuousAt_zero",
           "elaborated_type": "¬ContinuousAt ZeroParadox.fireMass 0",
@@ -286995,6 +287411,22 @@
           "run_id": "bd-M3-2026-11-16"
         },
         {
+          "blind_reading": "on the p-adic numbers, if |f x| is a function of |x| alone, no orbit converging to 0 has norms at least c/(n+1) for all n. No continuity or differentiability assumed. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.not_slow_of_norm_rule",
+          "elaborated_type": "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {f : ℚ_[p] → ℚ_[p]} {s : ℝ → ℝ}, (∀ (x : ℚ_[p]), ‖f x‖ = s ‖x‖) → ∀ (z : ℚ_[p]), Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∀ {c : ℝ}, 0 < c → ¬∀ (n : ℕ), c / (↑n + 1) ≤ ‖f^[n] z‖",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "8e038417-b28e-5107-a52c-ce1fcbf9458b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 192,
+          "line_sha256": "b4677a39904174909a84e44eb2801beef67b3bbecb2669ca1a526e91979e0c58",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "91bac119-4db1-4f44-b09c-0f9c276e9cb7",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "In the ℕ∞ semilattice model the bottom is the unique point of valuation ⊤ and still has no cover.",
           "decl": "example@L899",
           "elaborated_type": "(ZeroParadox.ValuationStructure.val ZeroParadox.ZPSemilattice.bot = ⊤ ∧\n    ∀ (x : ℕ∞), ZeroParadox.ValuationStructure.val x = ⊤ → x = ZeroParadox.ZPSemilattice.bot) ∧\n  ¬ZeroParadox.BotHasFirstStep ℕ∞",
@@ -293185,6 +293617,22 @@
           "registry_id": "20dcefea-f55b-4934-b82d-8aa921ffc705",
           "registry_id_reason": null,
           "run_id": "bd-B13-2026-11-16"
+        },
+        {
+          "blind_reading": "the self-homeomorphism of levels times units: level exchange, then multiply the unit by t. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.Φ",
+          "elaborated_type": "(p : ℕ) → [hF : Fact (Nat.Prime p)] → ℤ × ℤ_[p]ˣ ≃ₜ ℤ × ℤ_[p]ˣ",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "9103c9b5-60ef-5f33-91a2-f69c170fd558",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 422,
+          "line_sha256": "b7a5febb11426ce2e335b2b31d7bb66ead26d4ab81b5c56ddd8f428311ab455e",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "770a0db2-fca5-492d-9c13-cdc6352fc447",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Constructor / field of the four-fact record.",
@@ -307331,6 +307779,22 @@
           "run_id": "rc-a900a11d-P-TWRP3-2026-11-25"
         },
         {
+          "blind_reading": "the unit's underlying p-adic integer is that integer. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.t_val",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], ↑(ZeroParadox.SlowOrbit.t p) = ↑(ZeroParadox.SlowOrbit.tI p)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "98172e41-eebf-5b08-b336-9dd6bbe71d89",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 297,
+          "line_sha256": "d271948dd37361b6979490693f5520942108c4baacb7201c58cea5220d35631d",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "1a23c098-afdb-4d04-8d2c-db55447a28f4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "det r (the conatural count of leading falses of a Bool stream r) is >= n iff the first n entries of r are false.",
           "decl": "ZeroParadox.NInf.ofNat_le_det_iff",
           "elaborated_type": "∀ (r : ℕ → Bool) (n : ℕ), ZeroParadox.NInf.ofNat n ≤ ZeroParadox.NInf.det r ↔ ∀ k < n, r k = false",
@@ -313025,6 +313489,22 @@
           "registry_id": "edd63796-3aa2-4535-b513-98139131e2b1",
           "registry_id_reason": null,
           "run_id": "rc-26e2ba68-DXII-Dial-2026-11-27"
+        },
+        {
+          "blind_reading": "in level-unit coordinates it is Φ. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_polar",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (x : ℤ × ℤ_[p]ˣ), (ZeroParadox.SlowOrbit.slowHomeo p) (ZeroParadox.UnitMultiplierConj.polar x) = ZeroParadox.UnitMultiplierConj.polar ((ZeroParadox.SlowOrbit.Φ p) x)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "9b0e94c4-ebc9-5bdf-9315-d2e45746cdda",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 454,
+          "line_sha256": "bf3d49f562bf4c9943ec0a1080488429029a514b3c3728ac060538b20012b561",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "963603af-3709-4ba5-9378-451ad3a4997e",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Successor on Z has no source, no sink, and no self-only point.",
@@ -350435,6 +350915,22 @@
           "run_id": "bd-B29-2026-11-16"
         },
         {
+          "blind_reading": "over a nontrivially normed field, if f fixes 0 and has derivative d at 0 then for every positive epsilon, f(x) is within epsilon times |x| of d x for x near 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.near_fixed",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K} {d : K}, f 0 = 0 → HasDerivAt f d 0 → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (x : K) in nhds 0, ‖f x - d * x‖ ≤ ε * ‖x‖",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "acade327-bfe2-594a-8986-0732dc773ff3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 38,
+          "line_sha256": "7b4677d6a451b8fae3109bb7b66d939b2469832468ec532731ee21c16cef9b38",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "a8481741-eb78-4206-8af7-4c4bc24994e2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Closures of the empty stage set are not unique on an inhabited carrier.",
           "decl": "example@L921",
           "elaborated_type": "∀ {α : Type} [inst : Inhabited α] (M : ZeroParadox.Motion α),\n  M.StageClosure ∅ Part.none ∧ M.StageClosure ∅ (Part.some default) ∧ Part.none ≠ Part.some default",
@@ -364067,6 +364563,22 @@
           "run_id": "gate-reconstruct-2026-12-26-b8-mult-r2"
         },
         {
+          "blind_reading": "tI^2 - 1 = p^2 (p^2 + 2), every natural p. [propext, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.sq_sub",
+          "elaborated_type": "∀ (p : ℕ), ZeroParadox.SlowOrbit.tI p ^ 2 - 1 = ↑p ^ 2 * (↑p ^ 2 + 2)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "b31c8232-9e04-5aa9-97c3-aacf36f7c2c8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 304,
+          "line_sha256": "2e799843845021d9d8b7f2596ce7b41b8c64b8ecddf219d7c81f6331052930e8",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "5973bffd-f5ce-4ef3-be65-e597f98e4d4a",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "The uniform Boolean-step trichotomy on Option Nat is equivalent to LPO.",
           "decl": "example@L4929",
           "elaborated_type": "ZeroParadox.BoolStepTrichotomy (Option ℕ) ↔ ZeroParadox.LPO",
@@ -371329,6 +371841,22 @@
           "registry_id": "c568af1a-3c43-463a-87ca-2f0cbf4372b3",
           "registry_id_reason": null,
           "run_id": "rc-27b90a3d-r2-Kleene-2026-11-22"
+        },
+        {
+          "blind_reading": "the same conclusion when the derivative's norm is not 1, any nontrivially normed field. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.geometric_of_norm_ne_one",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K} {d : K}, HasDerivAt f d 0 → ‖d‖ ≠ 1 → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∃ r < 1, 0 < r ∧ ∃ C, ∀ (n : ℕ), ‖f^[n] z‖ ≤ C * r ^ n",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "b69fc400-3f31-5e52-ac06-8506a2ee8f94",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 136,
+          "line_sha256": "baca2ddfd098f3534035742d35b1afd481a37eef4f17f1670020055b29b4f08e",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "21e7572b-dee6-4793-b4fe-4b24e8917a0b",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Under zpwInv, bot is self-only, fin 0 and inf are exchanged, and each of them leaves.",
@@ -381745,6 +382273,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "that map is its own inverse. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.swapLevels_invol",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], Function.Involutive (ZeroParadox.SlowOrbit.swapLevels p)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "bc4e27ee-24d3-5d23-ab73-0b05a6e92e00",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 389,
+          "line_sha256": "c5e2ca914758411b77c096bcda4eb747373ca28f4f8ea338f3c6cb461ac87b75",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "0ebad699-9754-4802-ad9c-3e6ed1754245",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Under a reversing involution, sigma bijects the points entered only from themselves onto the points stepping only to themselves.",
@@ -397326,6 +397870,22 @@
           "run_id": "rc-8edea4ab-DIEP6-2026-11-19"
         },
         {
+          "blind_reading": "its p-adic norm is 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.norm_tI",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], ‖↑(ZeroParadox.SlowOrbit.tI p)‖ = 1",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "bdb77114-1505-5673-ad06-69c10d40b2c2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 285,
+          "line_sha256": "0a32bf97c6ac24734da5398c6dbc0fc72d914ce68fad6ed9261ce306343d2602",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "546445f3-b478-438b-8f15-0e1211c766cb",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "EvalClass has no witness relative to all endomaps (it has two distinct classes, so a swap-like map is fixed-point-free).",
           "decl": "ZeroParadox.no_witnessRel_evalClass_top",
           "elaborated_type": "¬ZeroParadox.HasWitnessRel ZeroParadox.EvalClass fun x => True",
@@ -399244,6 +399804,22 @@
           "registry_id": "0457f33b-1767-4933-ada2-94311c41d7c9",
           "registry_id_reason": null,
           "run_id": "rc-6749c34a-DIEP6-2026-11-20"
+        },
+        {
+          "blind_reading": "the self-homeomorphism of the p-adic numbers it induces, extended by 0 at 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo",
+          "elaborated_type": "(p : ℕ) → [hF : Fact (Nat.Prime p)] → ℚ_[p] ≃ₜ ℚ_[p]",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "bed4088d-787b-50b5-9948-319b825d64e7",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 440,
+          "line_sha256": "3290524a3c546f58c524492ed519e20c517eb7d785a6007d94c08a32efa17739",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "d5fa7141-2595-4de0-8134-089953a86c73",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "In the predecessor relation x+1 -> x on N-extended, any point on a cycle is infinity.",
@@ -408446,6 +409022,22 @@
           "run_id": "rc-26e2ba68-DXII-DCBP5-2026-11-27"
         },
         {
+          "blind_reading": "p prime does not divide tI^2. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.not_dvd",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)], ¬↑p ∣ ZeroParadox.SlowOrbit.tI p ^ 2",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "c367a712-30f9-5c44-846b-63caa7c806a3",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 312,
+          "line_sha256": "8358a68f15ef656833ebc7a7af73c3245a9bc6a5aca3aa458f03744e646eb682",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "a8108780-cff2-44d8-8c96-cfb9364a8966",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "The nonnegative reals have a non-bottom point and no covered bottom.",
           "decl": "example@L695",
           "elaborated_type": "(∃ a, a ≠ ⊥) ∧ ¬ZeroParadox.BotCovered NNReal",
@@ -412124,6 +412716,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-b49b3bb1-DCBP4-2026-11-20"
+        },
+        {
+          "blind_reading": "its norm is between 1/(n+1) and p/(n+1). [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.slowHomeo_rate",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (n : ℕ), 1 / (↑n + 1) ≤ ‖(⇑(ZeroParadox.SlowOrbit.slowHomeo p))^[n] 1‖ ∧ ‖(⇑(ZeroParadox.SlowOrbit.slowHomeo p))^[n] 1‖ ≤ ↑p / (↑n + 1)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "c4ec0d29-0534-5b61-b7e3-94cffaf8ac2c",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 530,
+          "line_sha256": "7ad246c582543e774be7e8791f965a758f13ca8ddd261fa0667f23c6656c3136",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "16c579b1-c136-42b7-8de0-dfacf883b627",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "For c != 0, 1 in Q_2, scaling fixes exactly 0 and infinity on the sphere.",
@@ -419484,6 +420092,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-a900a11d-DCBP2-2026-11-25"
+        },
+        {
+          "blind_reading": "for b at most a, p^(N+e) divides (tI^2)^a - (tI^2)^b iff p^N divides a - b. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.dvd_sub_iff",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (N : ℕ) {a b : ℕ}, b ≤ a → (↑p ^ (N + ZeroParadox.SlowOrbit.e p) ∣ (ZeroParadox.SlowOrbit.tI p ^ 2) ^ a - (ZeroParadox.SlowOrbit.tI p ^ 2) ^ b ↔ p ^ N ∣ a - b)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "c847643b-9b0d-56e7-a9db-235ce7049258",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 345,
+          "line_sha256": "4eedcca07d2d455b26baa8ccd91345620edfcc6aa7e1c069600c9aa1c71fc260",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "e5d9007e-74e5-489f-9a39-b9eeb90b09ff",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Every inhabited type carries an involutive fork (identity, both points equal).",
@@ -433980,6 +434604,22 @@
           "registry_id": "aa8d26bf-ccdd-4cf7-9359-508f4d3cc906",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
+          "blind_reading": "its inverse: divide the unit by t, then the level exchange. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.Φ_symm_apply",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (x : ℤ × ℤ_[p]ˣ), (ZeroParadox.SlowOrbit.Φ p).symm x = ZeroParadox.SlowOrbit.swapLevels p (x.1, (ZeroParadox.SlowOrbit.t p)⁻¹ * x.2)",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "cf6d4098-a920-5882-92f8-03a68e914f9b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 432,
+          "line_sha256": "d830f7acd9ecb4f1d7598288072840f8d917a6d1d751dee84abb21532150e364",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "1433def9-9fd8-4738-b311-e68e5aaac0f1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "The previous non-existence at R.",
@@ -476142,6 +476782,22 @@
           "run_id": "reconstruct-2026-12-13-c2a"
         },
         {
+          "blind_reading": "if the derivative at 0 has norm greater than 1, an orbit converging to 0 hits 0 in finitely many steps (any nontrivially normed field). It does not assume f 0 = 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.reaches_zero_of_one_lt",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K} {d : K}, HasDerivAt f d 0 → 1 < ‖d‖ → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∃ N, f^[N] z = 0",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "e35341eb-6042-5e64-9069-ec51ad2b84d0",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 61,
+          "line_sha256": "a0157316e11ab99a524a775d1fb7e90cb23be1287e805514c754531b25d129b3",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "9d6a323e-192d-4fac-870b-1a99e5ab1ed8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "The named sequence is definitionally the ω-power tower 0, 1, ω, ω^ω, …",
           "decl": "example@L1021",
           "elaborated_type": "∀ (n : ℕ), ZeroParadox.fundamentalSeq n = (fun a => Ordinal.omega0 ^ a)^[n] 0",
@@ -479244,6 +479900,22 @@
           "registry_id": "e9725ba7-e311-44b8-9c59-988314f9f910",
           "registry_id_reason": null,
           "run_id": "bd-D1-2026-11-16"
+        },
+        {
+          "blind_reading": "over an ultrametric field, a map differentiable at 0 has no orbit converging to 0 with norms at least c/(n+1) for all n. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.not_slow_of_differentiableAt",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [IsUltrametricDist K] {f : K → K}, DifferentiableAt K f 0 → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∀ {c : ℝ}, 0 < c → ¬∀ (n : ℕ), c / (↑n + 1) ≤ ‖f^[n] z‖",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "e503d9a9-7a62-5c74-b162-cc1b3d6c0279",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 168,
+          "line_sha256": "32d918ada68db37b7c1aa5b776e7c62f6c9a9a146297bd889864a6be9cf4b429",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "e693a522-143c-49f6-ba1a-c443f8f5f613",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Statement control of not_supports_finset_nat; faithful (rfl). Note: ChoiceSymmetry.md 'Every declaration is at most [propext, Quot.sound] except not_supports_finset_nat' is short by this declaration (observation; .md outside this step's scope).",
@@ -495166,6 +495838,22 @@
           "run_id": "bd-M2-2026-11-16"
         },
         {
+          "blind_reading": "p^(N+e) divides (tI^2)^m - 1 iff p^N divides m. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.dvd_iff",
+          "elaborated_type": "∀ (p : ℕ) [hF : Fact (Nat.Prime p)] (N m : ℕ), ↑p ^ (N + ZeroParadox.SlowOrbit.e p) ∣ (ZeroParadox.SlowOrbit.tI p ^ 2) ^ m - 1 ↔ p ^ N ∣ m",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "ecc2dfaa-9b02-5109-9ce5-8392fd8b95f2",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 332,
+          "line_sha256": "d80157dfe73fc4f008ed4b1c0304df742ece3c20f655383cd947942d25f4bda5",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "9264e704-4efd-4fd8-a7c8-59278e6c1bd9",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
+        },
+        {
           "blind_reading": "Conjunction of two class fields: bot of L is the unique selfMem element and the carried code is periodic.",
           "decl": "ZeroParadox.da1_paths_unified",
           "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L]\n  [inst_1 : ZeroParadox.KleeneStructure L],\n  ZeroParadox.IsQuineAtom ZeroParadox.ZPSemilattice.bot ∧\n    ZeroParadox.IsComputationalQuine (ZeroParadox.KleeneStructure.botCode L)",
@@ -500492,6 +501180,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-6749c34a-DCBP3-2026-11-20"
+        },
+        {
+          "blind_reading": "a sequence bounded by C r^n with 0 < r < 1 is not bounded below by c/(n+1) for all n, for any c > 0. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.not_slow_of_geometric",
+          "elaborated_type": "∀ {u : ℕ → ℝ} {r C c : ℝ}, 0 < r → r < 1 → (∀ (n : ℕ), u n ≤ C * r ^ n) → 0 < c → ¬∀ (n : ℕ), c / (↑n + 1) ≤ u n",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "ef57fc83-2be2-554c-bc2c-b042ee6b8e4d",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 153,
+          "line_sha256": "ba405e65a792cbc0cf35f302a25be0565ea852b12dc6fd2a24bd2265cac17432",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "d8275067-8bef-45ba-813c-e71cc2b6a9a8",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "Under any relation <=, if edges go up and every point >= y equals y, then every edge out of y is a self-loop.",
@@ -507884,6 +508588,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP3-2026-11-19"
+        },
+        {
+          "blind_reading": "over an ultrametric field the same conclusion for every derivative d, norm 1 included. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.geometric_of_hasDerivAt",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] [IsUltrametricDist K] {f : K → K} {d : K}, HasDerivAt f d 0 → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∃ r < 1, 0 < r ∧ ∃ C, ∀ (n : ℕ), ‖f^[n] z‖ ≤ C * r ^ n",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "f3079682-8241-58f4-8ad5-f2463b513de8",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 145,
+          "line_sha256": "ed1cbbe362aebf12a8fba11c23fce27234c0294d3b7a8f2c8739875250a0a3c7",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "bd3e3024-8485-4518-828a-1d0c97b6a9c1",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "The diagonal halting set K is undecidable.",
@@ -519324,6 +520044,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-0070f2e0-DCBP2-2026-11-21"
+        },
+        {
+          "blind_reading": "if f fixes 0 and the orbit of z hits 0, the orbit's norms are at most C r^n for some r strictly between 0 and 1. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.SlowOrbit.geometric_of_reaches",
+          "elaborated_type": "∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K}, f 0 = 0 → ∀ {z : K}, (∃ N, f^[N] z = 0) → ∃ r < 1, 0 < r ∧ ∃ C, ∀ (n : ℕ), ‖f^[n] z‖ ≤ C * r ^ n",
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "f89aa732-ffec-5c81-9eed-33b9d101e469",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 104,
+          "line_sha256": "ea239300a39d1eedd7a07ed939f9361a5aa9282eb45a96ef7fca0fa7e3a6fd5f",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "registry_id": "b5de0ec9-e63d-408f-a021-8eb968c7985d",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2"
         },
         {
           "blind_reading": "0 is not isolated in the one-point compactification of a nontrivially normed field.",
@@ -542621,6 +543357,105 @@
           "registry_id_reason": "prose location (docstring or section text), not a declaration",
           "run_id": "gate-reconstruct-2026-12-29-b12-counter-r1",
           "signature": "zpExample_L1244 (anonymous example, line 1244) : anonymous example or several declarations; types under their own decl lines "
+        },
+        {
+          "decl": "ZeroParadox.SlowOrbit.reaches_zero_of_norm_le",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "e8bf7e3568e54a3ef483d26dcc5faf7bd84edac80d4d19ef8a8e7cdbfc574f92",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-30. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "b5536e12437301a1a953776afff89885f7e98ca88a3e3973f01cfd31f7480a4a",
+              "reason": "ordinary; the sentence is true and the type or hypotheses differ from it as the reader says. NontriviallyNormedField is stronger than the \"any normed field\" of the docstring. Loop cap for ordinary findings reached; listed for the next change to this file.",
+              "utc": "2026-12-30T12:46:40+00:00"
+            }
+          ],
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "gate-reconstruct-2026-12-30-b15-slow-r2#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "prose wider than type. The type has [NontriviallyNormedField K]. The sentence is true, but not what is proved. The same proof compiles over any NormedAddCommGroup (P2, theorem A), hence over NormedField (example A'), exit 0. ORDINARY.",
+          "line": 43,
+          "line_sha256": "e8bf7e3568e54a3ef483d26dcc5faf7bd84edac80d4d19ef8a8e7cdbfc574f92",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "prose": "in any normed field: if `‖x‖ ≤ ‖f x‖` near `0`, an orbit of `f` that tends to `0` reaches `0`.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2",
+          "signature": "ZeroParadox.SlowOrbit.reaches_zero_of_norm_le : ∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K}, (∀ᶠ (x : K) in nhds 0, ‖x‖ ≤ ‖f x‖) → ∀ {z : K}, Filter.Tendsto (fun n => f^[n] z) Filter.atTop (nhds 0) → ∃ N, f^[N] z = 0 [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.SlowOrbit.geometric_of_eventually",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "9a87a7d1b11949b8fdc070409aaaf53a8633bc89f1e9e73c530588d31500c6de",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-30. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "ccefe92978e3cafef79598f5b3f56e9d9b7ccd16bfe3a9e33bb3ae5c2bf05d5f",
+              "reason": "ordinary; the sentence is true and the type or hypotheses differ from it as the reader says. The constant in the hypothesis is `u N`, not an arbitrary `C`. Loop cap for ordinary findings reached; listed for the next change to this file.",
+              "utc": "2026-12-30T12:46:40+00:00"
+            }
+          ],
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "gate-reconstruct-2026-12-30-b15-slow-r2#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "prose wider than type. The hypothesis is u (N + k) <= r ^ k * u N, the constant being u N, with 0 <= u n for every n and r < 1. The statement for any constant is true and compiles without the sign hypothesis and without r < 1 (P2, theorem C'), exit 0. ORDINARY.",
+          "line": 85,
+          "line_sha256": "9a87a7d1b11949b8fdc070409aaaf53a8633bc89f1e9e73c530588d31500c6de",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "prose": "a bound `C * r ^ k` from step `N` on gives one from the start.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2",
+          "signature": "ZeroParadox.SlowOrbit.geometric_of_eventually : ∀ {u : ℕ → ℝ}, (∀ (n : ℕ), 0 ≤ u n) → ∀ {r : ℝ}, 0 < r → r < 1 → ∀ {N : ℕ}, (∀ (k : ℕ), u (N + k) ≤ r ^ k * u N) → ∃ C, ∀ (n : ℕ), u n ≤ C * r ^ n [propext, Classical.choice, Quot.sound]"
+        },
+        {
+          "decl": "ZeroParadox.SlowOrbit.geometric_of_reaches",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "54e64449d583208c0b093086b1a248b3624e3a6e1ce9695caa326d753877c03c",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2026-12-30. Not a Tim ruling.",
+              "disposition": "carried",
+              "line_sha256": "7a7796b5ad14551a13b5ba8c1659d7514981dad5f1dbcc5d0b890466d0761e00",
+              "reason": "ordinary; the sentence is true and the type or hypotheses differ from it as the reader says. The 1/2 is in the proof, not in the statement. Loop cap for ordinary findings reached; listed for the next change to this file.",
+              "utc": "2026-12-30T12:46:40+00:00"
+            }
+          ],
+          "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+          "id": "gate-reconstruct-2026-12-30-b15-slow-r2#3",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "detail only in the proof term. The type gives some r with 0 < r < 1; 1/2 occurs only inside the proof. The bound holds for every r > 0, over any normed field (P2, theorem I'), exit 0. ORDINARY.",
+          "line": 103,
+          "line_sha256": "54e64449d583208c0b093086b1a248b3624e3a6e1ce9695caa326d753877c03c",
+          "path": "ZeroParadox/Multihomed/SlowOrbit.lean",
+          "prose": "an orbit that reaches the fixed point `0` is below `C * (1 / 2) ^ n`.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2",
+          "signature": "ZeroParadox.SlowOrbit.geometric_of_reaches : ∀ {K : Type u_1} [inst : NontriviallyNormedField K] {f : K → K}, f 0 = 0 → ∀ {z : K}, (∃ N, f^[N] z = 0) → ∃ r < 1, 0 < r ∧ ∃ C, ∀ (n : ℕ), ‖f^[n] z‖ ≤ C * r ^ n [propext, Classical.choice, Quot.sound]"
         },
         {
           "decl": "example@L255",
@@ -588319,6 +589154,34 @@
           "run_id": "gate-reconstruct-2026-12-29-b14-trades-r2",
           "skipped": [],
           "started_utc": "2026-12-30T03:24:17+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "da4fa791eda7540ff5da69bbb7cd4d387a5caa4b",
+          "diff1_count": 3,
+          "examined": [
+            {
+              "git_blob_id": "8c68a3edb3ebd74e2adebbf43afc3fbde0e79bd8",
+              "path": "ZeroParadox/Multihomed/SlowOrbit.lean"
+            },
+            {
+              "git_blob_id": "9e57c8e86816052fd87cdc3cc07a7e3a4280adf0",
+              "path": "ZeroParadox/DieCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2026-12-30T12:46:40+00:00",
+          "line_sha256": "f2ba5c3ca8dcfe764244d3d89db60af51629fe4912ad2c4661749c744a53cbb8",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "65960095936094f4aac34d57473a232ae405e524",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/65960095936094f4aac34d57473a232ae405e524.md"
+          },
+          "run_id": "gate-reconstruct-2026-12-30-b15-slow-r2",
+          "skipped": [],
+          "started_utc": "2026-12-30T12:39:29+00:00"
         }
       ],
       "schema_version": "1"
@@ -588999,8 +589862,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8502,
-        "files": 335
+        "declarations": 8574,
+        "files": 336
       },
       "entries": [
         {
@@ -592144,6 +593007,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "02c3e4f3-2ae4-4857-88f3-0a70efb6a3bd",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.leaves",
+            "short": "leaves"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.leaves",
+            "short": "leaves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "02c45ded-2fcf-45dc-8821-fd4ab68a2e1b",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -592244,6 +593144,43 @@
             ]
           },
           "reason": "QubitCHSH: CHSH bound 2 for commuting ±1 values, Tsirelson tuple in real 4x4 matrices attained at the Bell vector, tensor vs Cartesian dimension (Tim 2026-12-05 standing permission; shared mathematics only)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "02e49b45-d8a0-4426-88b4-f91204d285dd",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.exactly_two",
+            "short": "exactly_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.exactly_two",
+            "short": "exactly_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -596214,6 +597151,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "0617ecda-36fa-4a98-b1d0-e46246552400",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.zmod2_one",
+            "short": "zmod2_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.zmod2_one",
+            "short": "zmod2_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "061e9fc4-4e11-4365-8f8f-e0e43d3f4a1d",
           "new": {
             "file": "ZeroParadox/Information/PoleWithinEnsemble.lean",
@@ -597098,6 +598072,43 @@
             ]
           },
           "reason": "Scalings off norm 1: Borel strict isomorphism for any two multipliers (private helpers generalised from doubling), where the ends go, SelfCopyRef in every universe, depth-chain companions without hS",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "06b45234-2e0c-41e3-8076-e188520a8781",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.self_iff",
+            "short": "self_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.self_iff",
+            "short": "self_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -599573,6 +600584,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "088dd981-f465-4f68-93cb-9ae3a9de922a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s1i_rests_and_twins",
+            "short": "s1i_rests_and_twins"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s1i_rests_and_twins",
+            "short": "s1i_rests_and_twins",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "089b33bc-a7f5-441e-b5a5-7e07cbc873c1",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -601382,6 +602430,43 @@
             ]
           },
           "reason": "common meadow Q_a + wheel_three_distinct in WheelFrac.lean (2026-11-14)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "09d275bb-34f6-4313-93f7-4b522368f3c9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.card_corners",
+            "short": "card_corners"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.card_corners",
+            "short": "card_corners",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -610754,6 +611839,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "112a75ec-ab3a-464b-afe1-8aa29f7f60ba",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.twinIso",
+            "short": "twinIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.twinIso",
+            "short": "twinIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "112f9b68-4b23-4e5f-875d-3f80097e5acc",
           "new": {
             "file": "ZeroParadox/Computability/SelfCopyPrice.lean",
@@ -611784,6 +612906,43 @@
             "role": []
           },
           "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1234e673-7e36-4ca4-aaf9-7c9992c7a1f2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwapHom",
+            "short": "kSwapHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwapHom",
+            "short": "kSwapHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -615949,6 +617108,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "1510cd18-819f-443e-ad72-d8dafd04d59a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_twin_sq",
+            "short": "no_twin_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_twin_sq",
+            "short": "no_twin_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -629337,6 +630533,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "20b97472-0404-4893-905b-e8530e5a304e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.control",
+            "short": "control"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.control",
+            "short": "control",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "20b9db32-63ad-4094-b175-ba9b1dfac48a",
           "new": {
@@ -634790,6 +636023,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "256fa13e-5903-4181-9249-a9e859dabfb3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_no_fanIn_half",
+            "short": "vote_no_fanIn_half"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_no_fanIn_half",
+            "short": "vote_no_fanIn_half",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "257f43a1-4e94-4adc-a387-d12555a30fec",
           "new": {
             "file": "ZeroParadox/Algebra/TwoZeros.lean",
@@ -638967,6 +640237,43 @@
             ]
           },
           "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2859dff4-a172-49c2-b9ef-0a1d5c73f2e5",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.halfStep",
+            "short": "halfStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.halfStep",
+            "short": "halfStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -643595,6 +644902,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2caf8d07-b84d-494a-b971-cc919d0d8f9e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_hSwap_twin_halfStep",
+            "short": "no_hSwap_twin_halfStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_hSwap_twin_halfStep",
+            "short": "no_hSwap_twin_halfStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -649664,6 +651008,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "315b847f-cdff-4684-8d92-67c18f202204",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.Trio",
+            "short": "Trio"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.Trio",
+            "short": "Trio",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3162bd46-a476-4042-91c5-b8791966d96d",
           "new": {
             "file": "ZeroParadox/Multihomed/ThreeMotions.lean",
@@ -649978,6 +651359,43 @@
             ]
           },
           "reason": "ForkSchema.lean § IV: choice-free fork schema over explicit universal properties (2026-11-28)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3199c18a-a2a2-4cae-ba53-f45bfb850eaa",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap",
+            "short": "hSwap"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap",
+            "short": "hSwap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -651825,6 +653243,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "331552d0-f9fd-42bf-8eb5-5f3db6333110",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s0i",
+            "short": "s0i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s0i",
+            "short": "s0i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "3320b670-445f-4058-9691-a63c05942a1d",
           "new": {
@@ -652441,6 +653896,43 @@
             ]
           },
           "reason": "Batch 11: adding from both ends of the two-zeros wheel; three maps on the wheel of fractions; an absorbing point and a new identity",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3398c7ec-2ed6-4bf8-8d74-2db08f2c8f80",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.four_le",
+            "short": "four_le"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.four_le",
+            "short": "four_le",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -656151,6 +657643,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "37092326-1aaf-4690-b740-4d6de18444ef",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.corner_closure",
+            "short": "corner_closure"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.corner_closure",
+            "short": "corner_closure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "37107b19-96e3-4ad8-9891-3067443800ca",
           "new": {
@@ -657387,6 +658916,43 @@
             ]
           },
           "reason": "Batch 7: forgetting follow-ups, reached only from itself, unit multipliers up to conjugacy, germ form, climbing valuation",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "380c3379-61af-40f7-b85a-47073ec6f59d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.swapMotion",
+            "short": "swapMotion"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.swapMotion",
+            "short": "swapMotion",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -659377,6 +660943,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "397e7ea2-401f-4d71-847c-0dd18572515f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_hSwap",
+            "short": "hSwap_hSwap"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_hSwap",
+            "short": "hSwap_hSwap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -677846,6 +679449,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4926f6f4-0790-46c7-a037-3be6dfb9dd20",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s1i",
+            "short": "s1i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s1i",
+            "short": "s1i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "49278988-1686-46bb-8f7c-1c5492ffa79a",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -682472,6 +684112,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4d0380c0-f7d3-4c4a-b27f-10cd934f9aaa",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_half",
+            "short": "vote_half"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_half",
+            "short": "vote_half",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4d0d58ab-1349-422f-8751-b5013f92cc97",
           "new": {
             "file": "ZeroParadox/Valuation/PadicBallWave.lean",
@@ -684435,6 +686112,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4e8f77de-468c-4e9b-abfc-e89548879f78",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap_halfStep",
+            "short": "kSwap_halfStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap_halfStep",
+            "short": "kSwap_halfStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4e9701e6-fed1-4c51-a5c9-6da145a2d6f8",
           "new": {
             "file": "ZeroParadox/Order/LeastFixedPoint.lean",
@@ -686064,6 +687778,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "4fb2ef27-50ca-460a-8506-6a9b86479c59",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.half_closure",
+            "short": "half_closure"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.half_closure",
+            "short": "half_closure",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4fb56246-f7dc-4983-936b-1021b7c3298a",
           "new": {
             "file": "ZeroParadox/State/QubitInterference.lean",
@@ -686636,6 +688387,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5038ee0a-3473-49fd-bfe3-58a2abfc6028",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_moves",
+            "short": "vote_moves"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_moves",
+            "short": "vote_moves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -694179,6 +695967,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "56b7c740-2c30-4992-8220-5e59466ce7e3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.Instance",
+            "short": "Instance"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.Instance",
+            "short": "Instance",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "56bdfbbf-d9c4-4a6b-a558-6fc41532a6c2",
           "new": {
             "file": "ZeroParadox/Category/RoundingDie.lean",
@@ -698908,6 +700733,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5a1a5d57-6038-44e4-988c-1eb1778a4739",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.trio_instance",
+            "short": "trio_instance"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.trio_instance",
+            "short": "trio_instance",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5a1b185b-86cd-48c8-8123-c0273bec5acd",
           "new": {
             "file": "ZeroParadox/Category/ExcludedMiddleBridge.lean",
@@ -700851,6 +702713,43 @@
             ]
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5be78403-267e-4b94-8c18-94444efe0a49",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_s0i",
+            "short": "hSwap_s0i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_s0i",
+            "short": "hSwap_s0i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -703457,6 +705356,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5dfb2367-0f81-4a31-a938-6b623d7df2f4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_pre_half",
+            "short": "vote_pre_half"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_pre_half",
+            "short": "vote_pre_half",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -706558,6 +708494,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "60974781-35dd-45ff-92ad-aa72121991b2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.dbl",
+            "short": "dbl"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.dbl",
+            "short": "dbl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "609a9f37-29eb-47ae-a54b-2503423ca373",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -707990,6 +709963,43 @@
             ]
           },
           "reason": "PadicBallWave: ball integrals of every additive character of Z_p (general subgroup form), the paChar level, and continuous characters factor through paChar (2026-11-21).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "61a316aa-c542-4569-9eed-dfc64457c0d1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_corners",
+            "short": "hSwap_corners"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_corners",
+            "short": "hSwap_corners",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -714634,6 +716644,43 @@
             ]
           },
           "reason": "Die extension: OVER selection (data/total), OVER trichotomy at a point, fan-in and reversal (Die.lean § VIII-X)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6735e783-a789-4b42-a330-6947b0ac164f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.fact3",
+            "short": "fact3"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.fact3",
+            "short": "fact3",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -722337,6 +724384,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6e12e168-98f0-4e83-b964-692c12c8ad23",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_step",
+            "short": "hSwap_step"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_step",
+            "short": "hSwap_step",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6e235766-b77f-4432-998f-aa0ab1ef29ba",
           "new": {
             "file": "ZeroParadox/Computability/OffsetReader.lean",
@@ -724900,6 +726984,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "707e1abb-6778-41e6-98e0-106236d91dc3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.card_trio",
+            "short": "card_trio"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.card_trio",
+            "short": "card_trio",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "707e3720-cc04-4428-8b5e-fb9d0c83bfce",
           "new": {
             "file": "ZeroParadox/Valuation/DepthIsWait.lean",
@@ -726867,6 +728988,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "72a39e48-74bf-42d4-9f34-690379d70fae",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.turn_twin",
+            "short": "turn_twin"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.turn_twin",
+            "short": "turn_twin",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "72ab5d72-3cfd-4372-ac3f-b3773ca5eb75",
           "new": {
             "file": "ZeroParadox/Order/HistoryTip.lean",
@@ -727831,6 +729989,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "73937c85-59d7-49b3-a09a-9acf9c33de97",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest_to_rest",
+            "short": "rest_to_rest"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest_to_rest",
+            "short": "rest_to_rest",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -735205,6 +737400,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "79379a76-9fa4-480b-b5b6-7819982aed42",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_fanIn_zero",
+            "short": "vote_fanIn_zero"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote_fanIn_zero",
+            "short": "vote_fanIn_zero",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "796228f2-fe4d-4851-bf28-5ef1e9a5d3a1",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -736128,6 +738360,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7a1c11c9-f295-4e6d-b126-fafa64efaf4e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.exactly_one_char_two",
+            "short": "exactly_one_char_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.exactly_one_char_two",
+            "short": "exactly_one_char_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7a318b0e-3cd5-4fa0-a702-f6b5e3d711e7",
           "new": {
             "file": "ZeroParadox/Multihomed/OrbitDie.lean",
@@ -736265,6 +738534,43 @@
             ]
           },
           "reason": "New file ZeroParadox/Information/WalshCoin.lean: Walsh products on the tape under trials p hp; inner product (1-2p)^|S symmDiff T|, orthogonal iff p = 1/2, orthonormal on Z_[2] via padicTape; xor character law; p-biased orthonormal family for 0<p<1; linear independence; Gram determinant nonzero iff 0<p<1; twoAtoms control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "7a464f34-3a8b-471e-b478-84875c6cb60b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_twin_vote",
+            "short": "no_twin_vote"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_twin_vote",
+            "short": "no_twin_vote",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -745567,6 +747873,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "81f17954-fc13-464e-b156-18b48fec919b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.Special",
+            "short": "Special"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.Special",
+            "short": "Special",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "81f66d51-6047-44c0-9363-4c4c191de376",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -748605,6 +750948,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "84894618-2733-4d99-b59c-874ef7cb2863",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest1i",
+            "short": "rest1i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest1i",
+            "short": "rest1i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "848ad834-ddbd-44bf-86b4-61bc66433b0f",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -749669,6 +752049,43 @@
             ]
           },
           "reason": "Land the p = 0 jump and the explicit choice-free limit in PoleWithinEnsemble, and TreeNotForced: the hypotheses at ⊥ alone do not force a binary tree above it (Comb); depth at every element with IsStronglyAtomic does, one way (2026-11-11).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "85734830-0d90-409c-b42e-1c16d396eec2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.trio",
+            "short": "trio"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.trio",
+            "short": "trio",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -750797,6 +753214,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "864f48b5-38fa-4db0-a71a-30895159bd75",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.sq_moves",
+            "short": "sq_moves"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.sq_moves",
+            "short": "sq_moves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8660820c-fe2b-4ac9-aad2-5beb2245a757",
           "new": {
             "file": "ZeroParadox/Valuation/InfinitudeFloor.lean",
@@ -750967,6 +753421,43 @@
             ]
           },
           "reason": "Collapse family as die motions: one lemma in two forms plus the loop obstruction, six legacy results as instances, with controls (ZeroParadox/Multihomed/CollapseDie.lean; Tim: \"One collapse file\", 2026-11-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "867de39a-79e3-41fb-b887-99ec71b2d145",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwapHom",
+            "short": "hSwapHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwapHom",
+            "short": "hSwapHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -758028,6 +760519,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8c90546a-62ec-4f71-bfd8-6e1d49c43589",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.turn",
+            "short": "turn"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.turn",
+            "short": "turn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8c98f961-8f0e-4d74-aab2-ffc1ba6ef800",
           "new": {
             "file": "ZeroParadox/Valuation/PoleCorners.lean",
@@ -761316,6 +763844,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "8ffabfcd-576f-489e-a430-ca207dca7bf8",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.swapStep",
+            "short": "swapStep"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.swapStep",
+            "short": "swapStep",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "900c5bd0-9181-44ff-bc78-fe6ef0710c7d",
           "new": {
@@ -762713,6 +765278,43 @@
             ]
           },
           "reason": "One flip exchanging two dyadic solenoids in the 3-sphere (TwoSolenoids.lean, 2026-12-24)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "90eaee2a-6d2b-469b-b786-3465ea6b4795",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap_corners",
+            "short": "kSwap_corners"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap_corners",
+            "short": "kSwap_corners",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -769604,6 +772206,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "962a90e1-088e-49d6-be63-a488d294bfc3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.zmod3_one",
+            "short": "zmod3_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.zmod3_one",
+            "short": "zmod3_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "962c7952-31ec-4bd1-9017-b1b58ec63e15",
           "new": {
             "file": "ZeroParadox/State/QubitMerminSquare.lean",
@@ -770517,6 +773156,43 @@
             ]
           },
           "reason": "KleeneChoiceFree: statement controls measuring that a Partrec₂ hypothesis carries choice and a unary Partrec hypothesis does not",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "96c13334-e2bc-4d85-9b36-3b71f1d09996",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_s1i",
+            "short": "hSwap_s1i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_s1i",
+            "short": "hSwap_s1i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -771731,6 +774407,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "97adda79-5377-4a70-94a7-b81876825c63",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.corners_instance",
+            "short": "corners_instance"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.corners_instance",
+            "short": "corners_instance",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "97bafe4d-f80a-47cc-8f7d-ede1d8556a7a",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -772269,6 +774982,43 @@
             ]
           },
           "reason": "Land OmegaRole.lean (Omega in the die's Quine-atom role under full and head beta, controls, one-way no-hnf link) and ResolutionFirstStep.lean (dyadic readouts of NNReal into N; first step in the readout's carrier; step-off mass on the dial under natZPSemilattice). Tim 2026-12-07: \"keep working on these probes and land what you can\".",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "981528d0-74d5-412c-9663-3c068177025e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwapIso",
+            "short": "kSwapIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwapIso",
+            "short": "kSwapIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -781656,6 +784406,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "9f4c1004-b17a-46ea-a453-7dd8e0f57e07",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.fix01",
+            "short": "fix01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.fix01",
+            "short": "fix01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9f577710-217f-4469-8a00-8f80669b2211",
           "new": {
             "file": "ZeroParadox/Ordinal/PricedInterface.lean",
@@ -786945,6 +789732,43 @@
             ]
           },
           "reason": "The bend: overlap condition of the TH3Die (A)-(D) obstruction, and z -> c z on OnePoint C as a limit motion against the topological classification of Mobius (linear) maps; for periodic maps (c a root of unity) the die isomorphism sees only cycle structure, irrational rotations not covered; at |c| = 1 only c ~ conj c is proved, the separating half is Rybalkina-Sergeichuk literature (ZeroParadox/Multihomed/BendDie.lean)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "a3e0e37e-13f6-4330-b38c-50b6578fd0ca",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_halfStep_differ",
+            "short": "hSwap_halfStep_differ"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_halfStep_differ",
+            "short": "hSwap_halfStep_differ",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -807607,6 +810431,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "b4d2ce5b-399f-4612-8e54-35976ef6d89f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.QLine",
+            "short": "QLine"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.QLine",
+            "short": "QLine",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "b4da931a-3150-42a7-bdcf-8303fd397ee0",
           "new": {
             "file": "ZeroParadox/Valuation/DoublingAndTree.lean",
@@ -816191,6 +819052,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bb9eb428-25ca-4e73-8bcf-0b3f6005f07f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest01",
+            "short": "rest01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest01",
+            "short": "rest01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bba7b354-328a-43bd-85bd-bca6fd899503",
           "new": {
             "file": "ZeroParadox/Valuation/HenonTwo.lean",
@@ -818476,6 +821374,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bd85eabc-dc6d-4751-8e74-1f6f613a684a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest0i",
+            "short": "rest0i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.rest0i",
+            "short": "rest0i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bd9143b9-dcb5-42ae-a77b-1aef1427b5e6",
           "new": {
             "file": "ZeroParadox/Valuation/BallTree.lean",
@@ -819702,6 +822637,43 @@
             ]
           },
           "reason": "Dial § XV + Givens (Tim 2026-11-28, key/keyway/tolerance): bands of Int.log 2 (fibres of Mathlib's Galois coinsertion Int.zpowLogGi); 2-adic norms on the left ends (rounding = valuation); § XIII gaps = bands minus left end; no first step off bottom of WithBot Int.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "beae3e91-f411-48db-b402-168a9c2aebdd",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_s01",
+            "short": "hSwap_s01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwap_s01",
+            "short": "hSwap_s01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -822474,6 +825446,43 @@
             ]
           },
           "reason": "Rulings 34-42 landing (2026-11-22): two-face asymptote (q2_zero_min_eq_max, cx_floor_eq_iSup_of_tendsto), the tower map (asymptote_preserved, eps0_no_preimage), negation on the sphere (sVal_rInv) and order-reversing involutions, die PinnedLimit/SelfOnlyAt cells, and the name side (disjunctive_of_MLRandom, class_selfOnlyAt_iff, pullback_not_computable)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c0bb91f6-d497-4d0a-a79a-1bf2ab4fac35",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.classify",
+            "short": "classify"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.classify",
+            "short": "classify",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -827524,6 +830533,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c4cef4ac-8e15-472b-b778-ce586856c7d2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwapIso",
+            "short": "hSwapIso"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.hSwapIso",
+            "short": "hSwapIso",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -842093,6 +845139,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d067a714-cc88-4291-b1ca-0050e876e0dc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.corners",
+            "short": "corners"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.corners",
+            "short": "corners",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d06bbb7a-7832-4659-b83a-5d6d447b9832",
           "new": {
             "file": "ZeroParadox/Order/HistoryCode.lean",
@@ -844226,6 +847309,43 @@
             ]
           },
           "reason": "Ruling 280 (a): bottom-totality probe landed (BottomTotality.lean). One ensemble fairTape: law fixed by maximum entropy, almost every member incompressible, the all-false tape a non-random limit of random firing tapes; control: a set holding both faces is null (2026-11-15).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d213d62a-c4ed-46eb-9530-adb29139b683",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.twinHom",
+            "short": "twinHom"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.twinHom",
+            "short": "twinHom",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -846529,6 +849649,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d3b0a0bc-632a-4d72-9e41-14a4febd00cc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.exactly_one_char_three",
+            "short": "exactly_one_char_three"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.exactly_one_char_three",
+            "short": "exactly_one_char_three",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "go"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d3bbc29e-09bf-40bc-8909-4835ea0cb768",
           "new": {
             "file": "ZeroParadox/Valuation/PadicCharacter.lean",
@@ -847881,6 +851038,43 @@
             ]
           },
           "reason": "lane F arc 2 round 2: role transport at c1; doubling occupancy iff",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d4e653e9-7ec1-40a0-8ae7-a3cdc7fff04c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.fanIn_to",
+            "short": "fanIn_to"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.fanIn_to",
+            "short": "fanIn_to",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -850030,6 +853224,43 @@
             ]
           },
           "reason": "both poles: dividing line (overlap collapse), antitone involution at an extreme, epsilon0 faces disjoint, Belnap FOUR for the four corners",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d67f800e-3007-4dc2-a0da-52b1a1a41a81",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote",
+            "short": "vote"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.vote",
+            "short": "vote",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -854116,6 +857347,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "d9c534d2-8c1a-4623-aba1-0b9166ed2539",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap_kSwap",
+            "short": "kSwap_kSwap"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap_kSwap",
+            "short": "kSwap_kSwap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "d9c7d5c1-e4af-4aba-b008-18f3dde8c601",
           "new": {
@@ -857573,6 +860841,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "dc49b1ed-94eb-4b12-8748-2a875c604599",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.sq",
+            "short": "sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.sq",
+            "short": "sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "dc4c3ec8-ec31-4aca-9c62-d4489240eb7a",
           "new": {
             "file": "ZeroParadox/Category/IgnoranceSeam.lean",
@@ -859641,6 +862946,43 @@
             ]
           },
           "reason": "Die § XVII-a + QubitLogic + WalshTensor § H (2026-12-05): closed-set lattice of a motion is a frame, Boolean under symmetric moves, not complemented under a one-way step; real-qubit subspace lattice modular not distributive, coordinate sublattice distributive; word and Walsh bases mutually unbiased, Donoho–Stark uncertainty.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ddde8f9a-02ef-4f76-bb9f-933d94f896d2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.twin_iff",
+            "short": "twin_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.twin_iff",
+            "short": "twin_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -864467,6 +867809,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e1738239-1592-4022-81f8-4d2ea2714d58",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_twin_dbl",
+            "short": "no_twin_dbl"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.no_twin_dbl",
+            "short": "no_twin_dbl",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e17dce16-5e7b-4888-a176-f365eb07e27b",
           "new": {
             "file": "ZeroParadox/Order/DieBranches.lean",
@@ -867163,6 +870542,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e3cf858c-76ce-4d21-a9eb-329ce6a5b2dc",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.dbl_moves",
+            "short": "dbl_moves"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.dbl_moves",
+            "short": "dbl_moves",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -876107,6 +879523,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ea1530db-f666-43a5-b7be-e79eb6efdf7a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s01",
+            "short": "s01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.s01",
+            "short": "s01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ea19e298-1411-4bcc-91a8-1f0d74d2bbd0",
           "new": {
             "file": "ZeroParadox/Computability/KleeneChoiceFree.lean",
@@ -881190,6 +884643,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "edefaa16-3b2d-402d-849c-2225e3301e17",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.decEqOnePoint",
+            "short": "decEqOnePoint"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.decEqOnePoint",
+            "short": "decEqOnePoint",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -903200,6 +906690,43 @@
             "role": []
           },
           "reason": "LawvereTaboo: the general fixed-point-free-endomap principle implies weak excluded middle (choice-free), making Lawvere.lean's classical essential rather than accidental",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ffe480f5-bc59-4c86-af1a-d97cf27ba621",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "namespace": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap",
+            "short": "kSwap"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerTwin.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerTwin",
+            "qualified": "ZeroParadox.CornerTwin.kSwap",
+            "short": "kSwap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 16: the corners of the line and their twin",
           "verify": {
             "axioms": null,
             "sorry_free": null
