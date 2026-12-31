@@ -359,6 +359,8 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Multihomed/CollapseDie.md` - CollapseDie — the collapse family as die motions
 - `ZeroParadox/Multihomed/ContractingMultiplierConj.lean` - Contracting and expanding multipliers on `ℚ_[p]` up to topological conjugacy
   - ride-along docs: `ZeroParadox/Multihomed/ContractingMultiplierConj.md` - ContractingMultiplierConj: contracting and expanding multipliers on `ℚ_[p]` up to topological conjugacy
+- `ZeroParadox/Multihomed/CornerTwin.lean` - The corners of the line and their twin
+  - ride-along docs: `ZeroParadox/Multihomed/CornerTwin.md` - CornerTwin: the corners of the line and their twin
 - `ZeroParadox/Multihomed/CrossRootCompleteness.lean` - Cross-root completeness: the #1↔#3 and #5↔#3 edges
 - `ZeroParadox/Multihomed/EigenvectorExists.lean` - Cross-domain entry: the transfer operator has a unit eigenvector (existence ⟹ existence)
 - `ZeroParadox/Multihomed/FloorFactsCooccur.lean` - Co-occurrence of four ambient bottom-facts (thin: new fact is generic)
