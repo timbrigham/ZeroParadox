@@ -346,6 +346,7 @@ theorem zmod3_one (S : Finset (OnePoint (ZMod 3))) : Instance S ↔ S = corners 
       exact not_corner ((corner_closure h hyS yc) ▸ h2S)
   · rintro rfl; exact corners_instance
 
+/-- `Statement:` over `ℚ`, the instances are exactly `corners` and `trio`. -/
 example (S : Finset (OnePoint ℚ)) : Instance S ↔ S = corners ∨ S = trio :=
   exactly_two (by norm_num) (by norm_num) S
 
@@ -369,7 +370,9 @@ example : s01 (∞ : OnePoint ℚ) = ∞ ∧ s0i (OnePoint.some (-1 : ℚ)) = On
 
 /-! Positive examples, not controls. -/
 
-/-- `Statement:` the corners and the harmonic points are different sets in every field. -/
+/-- `Statement:` the Lean sets `corners` and `trio` differ in every field: `∞` is in `corners` and not in `trio`. `trio` is
+written with `2⁻¹`, `2` and `-1`; `card_trio` gives it three elements when `2 ≠ 0` and `3 ≠ 0`, and this `example` claims no
+size for it otherwise. -/
 example {K : Type*} [Field K] [DecidableEq K] : (corners : Finset (OnePoint K)) ≠ trio := fun h => by
   have : (∞ : OnePoint K) ∈ (trio : Finset (OnePoint K)) := h ▸ (by simp [corners])
   simp [trio] at this
@@ -611,6 +614,17 @@ theorem hSwap_corners : hSwap ∞ = OnePoint.some (1 / 2) ∧ hSwap (OnePoint.so
 example : hSwap (OnePoint.some 0) ≠ OnePoint.some 0 := by
   rw [(hSwap_corners).2.1, Ne, OnePoint.coe_eq_coe]; norm_num
 
+/-- `Statement:` over `ℚ`, the image of `corners` under `hSwap` is `trio`, and the image of `trio` is `corners`. -/
+example : (corners : Finset QLine).image hSwap = trio ∧ (trio : Finset QLine).image hSwap = corners := by
+  constructor
+  · simp only [corners, trio, Finset.image_insert, Finset.image_singleton]
+    rw [hSwap_corners.1, hSwap_corners.2.1, hSwap_corners.2.2, one_div]
+  · simp only [corners, trio, Finset.image_insert, Finset.image_singleton]
+    have a : hSwap (OnePoint.some (2⁻¹ : ℚ)) = ∞ := by norm_num [hSwap]
+    have b : hSwap (OnePoint.some (2 : ℚ)) = OnePoint.some 0 := by norm_num [hSwap]
+    have c : hSwap (OnePoint.some (-1 : ℚ)) = OnePoint.some 1 := by norm_num [hSwap]
+    rw [a, b, c]
+
 
 /-- `Statement:` when `hSwap` commutes with `g`, it is a map of `ofFun g` to itself. -/
 def twinHom (g : QLine → QLine) (hc : ∀ y, hSwap (g y) = g (hSwap y)) : Motion.Hom (Motion.ofFun g) (Motion.ofFun g) where
@@ -680,14 +694,22 @@ theorem dbl_moves (y : QLine) (hy : Trio y) : dbl y ≠ y := by
 theorem sq_moves (y : QLine) (hy : Trio y) : sq y ≠ y := by
   rcases hy with rfl | rfl | rfl <;> simp only [sq, Ne, OnePoint.coe_eq_coe] <;> norm_num
 
-/-- `Statement:` no strict isomorphism of the doubling motion sends `0` to a harmonic point. -/
+/-- `Statement:` no strict isomorphism of the doubling motion sends `0` to a harmonic point. The proof uses one invariant, that a fixed point goes to a fixed point (`rest_to_rest`): doubling fixes `0` and moves each harmonic point. That invariant holds for any map of motions, so the inverse is not used (the `example` after `no_twin_sq`). -/
 theorem no_twin_dbl (f : Motion.StrictIso (Motion.ofFun dbl) (Motion.ofFun dbl)) :
     ¬ Trio (f.hom.toFun (OnePoint.some 0)) := fun h =>
   dbl_moves _ h (rest_to_rest f (by simp [dbl]))
-/-- `Statement:` no strict isomorphism of the squaring motion sends `0` to a harmonic point. -/
+/-- `Statement:` no strict isomorphism of the squaring motion sends `0` to a harmonic point, by the same invariant as `no_twin_dbl`. -/
 theorem no_twin_sq (f : Motion.StrictIso (Motion.ofFun sq) (Motion.ofFun sq)) :
     ¬ Trio (f.hom.toFun (OnePoint.some 0)) := fun h =>
   sq_moves _ h (rest_to_rest f (by simp [sq]))
+
+/-- `Statement:` the conclusions of `no_twin_dbl` and `no_twin_sq` hold for any map of motions, one-to-one or not. -/
+example : (∀ f : Motion.Hom (Motion.ofFun dbl) (Motion.ofFun dbl), ¬ Trio (f.toFun (OnePoint.some 0))) ∧
+    (∀ f : Motion.Hom (Motion.ofFun sq) (Motion.ofFun sq), ¬ Trio (f.toFun (OnePoint.some 0))) :=
+  ⟨fun f h => dbl_moves _ h (f.map_step (a := OnePoint.some 0) (b := OnePoint.some 0)
+      (show dbl (OnePoint.some (0 : ℚ)) = OnePoint.some 0 by simp [dbl]).symm).symm,
+   fun f h => sq_moves _ h (f.map_step (a := OnePoint.some 0) (b := OnePoint.some 0)
+      (show sq (OnePoint.some (0 : ℚ)) = OnePoint.some 0 by simp [sq]).symm).symm⟩
 
 /-- `Statement:` the vote fixes `1/2`. -/
 theorem vote_half : vote (OnePoint.some (1 / 2)) = OnePoint.some (1 / 2) := by
@@ -718,13 +740,20 @@ theorem vote_no_fanIn_half : ¬ (Motion.ofFun vote).FanIn (OnePoint.some (1 / 2)
 /-- `Statement:` the vote moves `2` and `-1`. -/
 theorem vote_moves (y : QLine) (hy : y = OnePoint.some 2 ∨ y = OnePoint.some (-1)) : vote y ≠ y := by
   rcases hy with rfl | rfl <;> simp only [vote, Ne, OnePoint.coe_eq_coe] <;> norm_num
-/-- `Statement:` no strict isomorphism of the vote motion sends `0` to a harmonic point. -/
+/-- `Statement:` no strict isomorphism of the vote motion sends `0` to a harmonic point. For `2` and `-1` the proof uses fixed points (`rest_to_rest`); the vote fixes `1/2`, so for `1/2` it uses a second invariant, a point with two different predecessors going to such a point (`fanIn_to`), which needs the map one-to-one. A map of motions that is not one-to-one can send `0` to `1/2` (the `example` after this theorem). -/
 theorem no_twin_vote (f : Motion.StrictIso (Motion.ofFun vote) (Motion.ofFun vote)) :
     ¬ Trio (f.hom.toFun (OnePoint.some 0)) := by
   rintro (h | h | h)
   · exact vote_no_fanIn_half (h ▸ fanIn_to f vote_fanIn_zero)
   · exact vote_moves _ (Or.inl h) (rest_to_rest f (by simp [vote]))
   · exact vote_moves _ (Or.inr h) (rest_to_rest f (by simp [vote]))
+
+/-- `Statement:` CONTROL for `no_twin_vote`: the constant map at `1/2` is a map of the vote motion, and it sends `0` to a
+harmonic point. -/
+example : ∃ f : Motion.Hom (Motion.ofFun vote) (Motion.ofFun vote), Trio (f.toFun (OnePoint.some 0)) :=
+  ⟨⟨fun _ => OnePoint.some (1 / 2), fun {_ _} _ => by
+      show (OnePoint.some (1 / 2) : QLine) = vote (OnePoint.some (1 / 2))
+      exact vote_half.symm, fun _ => rfl⟩, Or.inl rfl⟩
 
 
 /-- `Statement:` a second relabeling, `x ↦ (x + 1) / (2x - 1)`. -/
@@ -813,6 +842,13 @@ theorem no_hSwap_twin_halfStep : ¬ ∃ h : Motion.Hom (Motion.ofFun halfStep) (
 theorem s1i_rests_and_twins : s1i (OnePoint.some (0 : ℚ)) = OnePoint.some 0 ∧
     s1i (OnePoint.some (2 : ℚ)) = OnePoint.some 2 ∧ ∀ y, hSwap (s1i y) = s1i (hSwap y) := by
   refine ⟨?_, ?_, hSwap_s1i⟩ <;> norm_num [s1i]
+
+/-- `Statement:` a strict isomorphism of the motion of `s1i` sends `0` to a harmonic point: `twinIso s1i hSwap_s1i` sends it
+to `2`. -/
+example : Trio ((twinIso s1i hSwap_s1i).hom.toFun (OnePoint.some (0 : ℚ))) := by
+  show Trio (hSwap (OnePoint.some 0))
+  rw [hSwap_corners.2.1]
+  exact Or.inr (Or.inl rfl)
 
 end Die
 

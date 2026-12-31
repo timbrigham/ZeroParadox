@@ -5963,7 +5963,7 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.ForgetConfirm.zero_class_leaves_iff -- Statement: in the image relation the class of `H` steps to another class iff `f` does not send `H` into `H`; it steps to itself for every `f`. At the closed unit ball of `ℚ_[p]` and times `c`: iff `1 < ‖c‖` (an `example`)
 
 /-! ### § XLVIII. The corners `0`, `1`, `∞` and their twin `1/2`, `2`, `-1` -/
--- Reading: CARRIER — the count depends on the field; results in `ZeroParadox/Multihomed/CornerTwin.lean`, credits and what is
+-- Statement: CARRIER — the count depends on the field; results in `ZeroParadox/Multihomed/CornerTwin.lean`, credits and what is
 -- not proved in `ZeroParadox/Multihomed/CornerTwin.md`.
 #check @ZeroParadox.CornerTwin.exactly_two -- Statement: over a field with `2 ≠ 0` and `3 ≠ 0`, the sets of three points carried into themselves by the three corner swaps, each swap fixing one of them, are exactly the corners and `1/2`, `2`, `-1`
 #check @ZeroParadox.CornerTwin.exactly_one_char_two -- Statement: when `2 = 0`, the only such set is the corners; when `3 = 0` likewise (`exactly_one_char_three`)
