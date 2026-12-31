@@ -18,7 +18,9 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
 
 - § I. Every point `s01` fixes is `∞`, or `1/2` with `2 ≠ 0` (`fix01`), so an instance contains `∞` or `1/2` (`classify`). An instance
   containing a corner is the corners (`corner_closure`); when `2 ≠ 0`, one containing `1/2` contains `2` and `-1` (`half_closure`). When
-  `3 = 0`, `1/2`, `2` and `-1` are one point, and no instance contains it (`exactly_one_char_three`).
+  `3 = 0`, `1/2`, `2` and `-1` are one point, and no instance contains it (`exactly_one_char_three`). The three fixed-point fields of
+  `Instance` follow from the three-point and closure fields (`instance_iff_closed`, through `Equiv.Perm.exists_fixed_point_of_prime` in the
+  pinned Mathlib), and on a two-point set closure alone gives no fixed point (the CONTROL `example` in § II).
 - § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the instances are exactly `corners` and `trio` over `ℚ`, over
   `ℝ`, and over `ZMod p` for every prime `p ≥ 5`; the Lean sets `corners` and `trio` differ in every field, since `∞` is in one and not the
   other (`trio` is written with `2⁻¹`, `2`, `-1`, three points when `2 ≠ 0` and `3 ≠ 0` by `card_trio`); and
