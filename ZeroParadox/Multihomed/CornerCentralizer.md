@@ -32,8 +32,8 @@ The two answers fit together: the ambient centralizer is the identity and `halfT
 `Statement:` INVARIANT. Running `halfTurn` backwards is running it forwards: over `ℚ` it is `hSwap`, and `hSwap_hSwap` in
 `CornerTwin.lean` proves it undoes itself.
 
-`Statement:` CARRIER. Whether the ambient centralizer has a second element depends on the field: two elements when `3 ≠ 0`
-(`centralizer_iff`, and `halfTurn_infty` for its being different from the identity when also `2 ≠ 0`), one when `3 = 0`
+`Statement:` CARRIER. Whether the ambient centralizer has a second element depends on the field: two elements when `2 ≠ 0`
+and `3 ≠ 0` (`centralizer_iff`, and `halfTurn_infty` for `halfTurn` being different from the identity), one when `3 = 0`
 (`centralizer_iff_char_three`).
 
 ## Controls
