@@ -1,4 +1,4 @@
--- the centralizer of the three corner swaps `s01`, `s0i`, `s1i` of `CornerTwin`, in two readings: inside the group of maps of the projective line they generate, only the identity commutes with all three; among all Möbius maps over a field with `3 ≠ 0`, exactly the identity and the half-turn `x ↦ (x - 2) / (2x - 1)` do, and over `ℚ` the half-turn is `hSwap`; the half-turn lies outside the group when also `2 ≠ 0`; controls; credits in `CornerCentralizer.md`.
+-- the centralizer of the three corner swaps `s01`, `s0i`, `s1i` of `CornerTwin`, in two readings: inside the group of maps of the projective line they generate, only the identity commutes with all three; among all Möbius maps over a field with `3 ≠ 0`, exactly the identity and the half-turn `x ↦ (x - 2) / (2x - 1)` do, and over `ℚ` the half-turn is `hSwap`; the half-turn is the identity iff `2 = 0`, and lies outside the group when `2 ≠ 0`; controls; credits in `CornerCentralizer.md`.
 import ZeroParadox.Multihomed.CornerTwin
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
@@ -78,38 +78,6 @@ theorem mob1i_smul (y : OnePoint K) : (mob1i : GL (Fin 2) K) • y = s1i y := by
     · simp [s1i, hx]
     · have hx' : x - 1 ≠ 0 := sub_ne_zero.2 hx
       simp [s1i, hx, hx']
-
-omit [DecidableEq K] in
-/-- `Statement:` `s01` undoes itself, over any field. -/
-theorem s01_s01 (y : OnePoint K) : s01 (s01 y) = y := by
-  classical
-  have e : (mob01 : GL (Fin 2) K) * mob01 = 1 := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [mob01, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
-  have h := congrArg (fun g : GL (Fin 2) K => g • y) e
-  simp only [mul_smul, one_smul] at h
-  rwa [mob01_smul, mob01_smul] at h
-/-- `Statement:` `s0i` undoes itself, over any field. -/
-theorem s0i_s0i (y : OnePoint K) : s0i (s0i y) = y := by
-  classical
-  have e : (mob0i : GL (Fin 2) K) * mob0i = 1 := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [mob0i, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
-  have h := congrArg (fun g : GL (Fin 2) K => g • y) e
-  simp only [mul_smul, one_smul] at h
-  rwa [mob0i_smul, mob0i_smul] at h
-/-- `Statement:` `s1i` undoes itself, over any field. -/
-theorem s1i_s1i (y : OnePoint K) : s1i (s1i y) = y := by
-  classical
-  have e : (mob1i : GL (Fin 2) K) * mob1i = 1 := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [mob1i, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
-  have h := congrArg (fun g : GL (Fin 2) K => g • y) e
-  simp only [mul_smul, one_smul] at h
-  rwa [mob1i_smul, mob1i_smul] at h
 
 /-! ## § II. Two matrices act alike iff one is a multiple of the other -/
 
@@ -358,6 +326,49 @@ theorem halfTurn_infty (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
   rw [smul_infty_eq_ite]
   simp [halfTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, h2]
 
+/-- `Statement:` when `3 ≠ 0`, `halfTurn` acts as the identity iff `2 = 0`. -/
+theorem halfTurn_trivial_iff (h3 : (3 : K) ≠ 0) :
+    (∀ y : OnePoint K, halfTurn h3 • y = y) ↔ (2 : K) = 0 := by
+  constructor
+  · intro h
+    by_contra h2
+    have e := (halfTurn_infty h2 h3).symm.trans (h ∞)
+    exact OnePoint.coe_ne_infty _ e
+  · intro h2 y
+    have hm : (-1 : K) = 1 := by linear_combination -h2
+    have e : ∀ i j, (halfTurn h3 : GL (Fin 2) K) i j = 1 * (1 : GL (Fin 2) K) i j := by
+      intro i j
+      fin_cases i <;> fin_cases j <;> simp [halfTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, h2, hm]
+    rw [smul_eq_of_entries e y, one_smul]
+
+/-- `Statement:` when `3 ≠ 0`, `halfTurn` undoes itself: its matrix squared is `-3` times the identity
+matrix. -/
+theorem halfTurn_halfTurn (h3 : (3 : K) ≠ 0) (y : OnePoint K) : halfTurn h3 • (halfTurn h3 • y) = y := by
+  have e : ∀ i j, (halfTurn h3 * halfTurn h3 : GL (Fin 2) K) i j = (-3) * (1 : GL (Fin 2) K) i j := by
+    intro i j
+    fin_cases i <;> fin_cases j <;>
+      simp [halfTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_mul, Matrix.mul_apply,
+        Fin.sum_univ_two] <;> ring
+  rw [← mul_smul, smul_eq_of_entries e y, one_smul]
+
+/-- `Statement:` a Möbius map commuting with `s01`, `s0i` and `s1i` and not acting as the identity
+exists iff `2 ≠ 0` and `3 ≠ 0`. -/
+theorem centralizer_nontrivial_iff :
+    (∃ g : GL (Fin 2) K, ((∀ y : OnePoint K, g • s01 y = s01 (g • y)) ∧
+      (∀ y : OnePoint K, g • s0i y = s0i (g • y)) ∧ (∀ y : OnePoint K, g • s1i y = s1i (g • y))) ∧
+      ¬ ∀ y : OnePoint K, g • y = y) ↔ (2 : K) ≠ 0 ∧ (3 : K) ≠ 0 := by
+  constructor
+  · rintro ⟨g, hc, hn⟩
+    by_cases h3 : (3 : K) = 0
+    · exact absurd ((centralizer_iff_char_three h3 g).1 hc) hn
+    · refine ⟨fun h2 => ?_, h3⟩
+      rcases (centralizer_iff h3 g).1 hc with hid | hh
+      · exact hn hid
+      · exact hn fun y => by rw [hh]; exact (halfTurn_trivial_iff h3).2 h2 y
+  · rintro ⟨h2, h3⟩
+    exact ⟨halfTurn h3, (centralizer_iff h3 _).2 (Or.inr fun _ => rfl),
+      fun h => h2 ((halfTurn_trivial_iff h3).1 h)⟩
+
 /-! ## § IV. INSIDE: the group the swaps generate -/
 
 /-- `Statement:` `s01` as a permutation of `OnePoint K`, through `mob01`. -/
@@ -408,9 +419,9 @@ theorem anharmonic_corners {g : Equiv.Perm (OnePoint K)} (hg : g ∈ anharmonic 
   induction hg' using Subgroup.closure_induction with
   | mem x hx =>
     rcases hx with rfl | rfl | rfl
-    · intro y; simpa [perm01, mob01_smul] using gen s01 s01_s01 f01 y
-    · intro y; simpa [perm0i, mob0i_smul] using gen s0i s0i_s0i f0i y
-    · intro y; simpa [perm1i, mob1i_smul] using gen s1i s1i_s1i f1i y
+    · intro y; simpa [perm01, mob01_smul] using gen s01 s01_involutive f01 y
+    · intro y; simpa [perm0i, mob0i_smul] using gen s0i s0i_involutive f0i y
+    · intro y; simpa [perm1i, mob1i_smul] using gen s1i s1i_involutive f1i y
   | one => intro y; rfl
   | mul x z _ _ ihx ihz => intro y; exact (ihz y).trans (ihx (z y))
   | inv x _ ih =>
@@ -480,8 +491,8 @@ theorem halfTurn_not_mem (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
 
 end Field
 
-/-- `Statement:` the standard form of INSIDE in Mathlib: the centre of the dihedral group of order 6 is
-trivial (`DihedralGroup.center_eq_bot_of_odd_ne_one`). -/
+/-- `Statement:` the centre of `DihedralGroup 3` is trivial. `Reading:` the Mathlib fact nearest to
+`center_anharmonic`; no isomorphism between `anharmonic K` and `DihedralGroup 3` is built here. -/
 example : Subgroup.center (DihedralGroup 3) = ⊥ :=
   DihedralGroup.center_eq_bot_of_odd_ne_one ⟨1, rfl⟩ (by decide)
 
@@ -550,7 +561,7 @@ theorem patch_commutes : (∀ y, patch (s01 y) = s01 (patch y)) ∧ (∀ y, patc
     · simp only [patch, hy, fwd y hy, ↓reduceIte, comm]
     · have hsy : ¬ Special (s y) := fun h => hy (by simpa [inv] using fwd _ h)
       simp only [patch, hy, hsy, ↓reduceIte]
-  refine ⟨gen s01 s01_s01 ?_ hSwap_s01, gen s0i s0i_s0i ?_ hSwap_s0i, gen s1i s1i_s1i ?_ hSwap_s1i⟩ <;>
+  refine ⟨gen s01 s01_involutive ?_ hSwap_s01, gen s0i s0i_involutive ?_ hSwap_s0i, gen s1i s1i_involutive ?_ hSwap_s1i⟩ <;>
   · intro y hy
     rcases hy with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [Special, s01, s0i, s1i]
 
@@ -588,6 +599,14 @@ theorem mob01_control : (∀ y : QLine, (mob01 : GL (Fin 2) ℚ) • s01 y = s01
   rw [mob01_smul, mob01_smul] at h0
   simp [s01, s0i] at h0
 
+/-- `Statement:` CONTROL: over `ℚ`, the matrix of `mob01` has neither form of `centralizer_entries`. -/
+example : ¬ ((mob01 : GL (Fin 2) ℚ) 1 0 = 0 ∧ (mob01 : GL (Fin 2) ℚ) 0 1 = 0 ∧
+      (mob01 : GL (Fin 2) ℚ) 1 1 = (mob01 : GL (Fin 2) ℚ) 0 0) ∧
+    ¬ ((mob01 : GL (Fin 2) ℚ) 1 0 = 2 * (mob01 : GL (Fin 2) ℚ) 0 0 ∧
+      (mob01 : GL (Fin 2) ℚ) 0 1 = -2 * (mob01 : GL (Fin 2) ℚ) 0 0 ∧
+      (mob01 : GL (Fin 2) ℚ) 1 1 = -(mob01 : GL (Fin 2) ℚ) 0 0) := by
+  constructor <;> rintro ⟨-, h, -⟩ <;> norm_num [mob01, Matrix.GeneralLinearGroup.mkOfDetNeZero] at h
+
 end Rat
 
 end ZeroParadox.CornerCentralizer
@@ -600,9 +619,6 @@ open ZeroParadox.CornerCentralizer
 #print axioms mob01_smul
 #print axioms mob0i_smul
 #print axioms mob1i_smul
-#print axioms s01_s01
-#print axioms s0i_s0i
-#print axioms s1i_s1i
 #print axioms smul_eq_of_entries
 #print axioms entries_of_smul_eq_self
 #print axioms entries_of_smul_eq
@@ -614,6 +630,9 @@ open ZeroParadox.CornerCentralizer
 #print axioms centralizer_iff
 #print axioms centralizer_iff_char_three
 #print axioms halfTurn_infty
+#print axioms halfTurn_trivial_iff
+#print axioms halfTurn_halfTurn
+#print axioms centralizer_nontrivial_iff
 #print axioms perm01
 #print axioms perm0i
 #print axioms perm1i
