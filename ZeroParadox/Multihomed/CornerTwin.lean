@@ -306,6 +306,62 @@ theorem exactly_one_char_three (h3 : (3 : K) = 0) (S : Finset (OnePoint K)) :
         rw [h.three] at this; norm_num at this
   · rintro rfl; exact corners_instance
 
+omit [Field K] [DecidableEq K] in
+/-- `Statement:` an involution carrying a finite set of odd size into itself fixes a point of it, on any type; from `Equiv.Perm.exists_fixed_point_of_prime` at `p = 2`, `n = 1`, applied to the restriction to the set. -/
+theorem exists_fixed_of_odd_card {α : Type*} {S : Finset α} {s : α → α}
+    (hodd : Odd S.card) (hc : ∀ y ∈ S, s y ∈ S) (hs : Function.Involutive s) :
+    ∃ y ∈ S, s y = y := by
+  let σ : Equiv.Perm {x // x ∈ S} :=
+    (Function.Involutive.toPerm s hs).subtypePerm fun x =>
+      ⟨fun h => by simpa [hs x] using hc _ h, hc x⟩
+  have h2 : σ ^ 2 ^ 1 = 1 := by
+    rw [pow_one, pow_two]
+    exact Equiv.ext fun x => Subtype.ext (hs x.1)
+  obtain ⟨⟨y, hy⟩, e⟩ := Equiv.Perm.exists_fixed_point_of_prime (p := 2) (n := 1)
+    (by rw [Fintype.card_coe]; exact fun h => (Nat.not_even_iff_odd.mpr hodd) (even_iff_two_dvd.mpr h)) h2
+  exact ⟨y, hy, congrArg Subtype.val e⟩
+
+omit [DecidableEq K] in
+/-- `Statement:` the swap of `0` and `1` is an involution. -/
+theorem s01_involutive : Function.Involutive (s01 : OnePoint K → OnePoint K) := by
+  intro y
+  induction y using OnePoint.rec with
+  | infty => rfl
+  | coe x => simp [s01]
+
+/-- `Statement:` the swap of `0` and `∞` is an involution. -/
+theorem s0i_involutive : Function.Involutive (s0i : OnePoint K → OnePoint K) := by
+  intro y
+  induction y using OnePoint.rec with
+  | infty => simp [s0i]
+  | coe x =>
+    by_cases hx : x = 0
+    · subst hx; simp [s0i]
+    · simp [s0i, hx]
+
+/-- `Statement:` the swap of `1` and `∞` is an involution. -/
+theorem s1i_involutive : Function.Involutive (s1i : OnePoint K → OnePoint K) := by
+  intro y
+  induction y using OnePoint.rec with
+  | infty => simp [s1i]
+  | coe x =>
+    by_cases hx : x = 1
+    · subst hx; simp [s1i]
+    · have h1 : x - 1 ≠ 0 := sub_ne_zero.mpr hx
+      have h2 : x / (x - 1) ≠ 1 := by
+        rw [Ne, div_eq_one_iff_eq h1]; intro e; exact one_ne_zero (by linear_combination e)
+      simp only [s1i, hx, h2, ite_false, OnePoint.coe_eq_coe]
+      field_simp
+      ring
+
+/-- `Statement:` a set is an instance exactly when it has three points and each of the three swaps carries it into itself, in every field. -/
+theorem instance_iff_closed (S : Finset (OnePoint K)) :
+    Instance S ↔ S.card = 3 ∧ (∀ y ∈ S, s01 y ∈ S) ∧ (∀ y ∈ S, s0i y ∈ S) ∧ (∀ y ∈ S, s1i y ∈ S) := by
+  refine ⟨fun h => ⟨h.three, h.c01, h.c0i, h.c1i⟩, fun ⟨h3, h1, h2, h4⟩ => ?_⟩
+  have hodd : Odd S.card := by rw [h3]; decide
+  exact ⟨h3, h1, h2, h4, exists_fixed_of_odd_card hodd h1 s01_involutive,
+    exists_fixed_of_odd_card hodd h2 s0i_involutive, exists_fixed_of_odd_card hodd h4 s1i_involutive⟩
+
 end Field
 
 /-! ## § II. The smallest fields, and controls -/
@@ -367,6 +423,19 @@ theorem control : ¬ Instance ({∞, OnePoint.some 2, OnePoint.some (-1)} : Fins
 example : s01 (∞ : OnePoint ℚ) = ∞ ∧ s0i (OnePoint.some (-1 : ℚ)) = OnePoint.some (-1) ∧
     s1i (OnePoint.some (2 : ℚ)) = OnePoint.some 2 := by
   refine ⟨rfl, ?_, ?_⟩ <;> norm_num [s0i, s1i]
+
+/-- `Statement:` CONTROL for `instance_iff_closed`: closure alone does not give a fixed point on a set of even size. Over `ℚ`, the
+two-point set `{0, 1}` is carried into itself by `s01`, and `s01` fixes neither point. -/
+example : (∀ y ∈ ({OnePoint.some 0, OnePoint.some 1} : Finset (OnePoint ℚ)), s01 y ∈
+      ({OnePoint.some 0, OnePoint.some 1} : Finset (OnePoint ℚ))) ∧
+    ¬ ∃ y ∈ ({OnePoint.some 0, OnePoint.some 1} : Finset (OnePoint ℚ)), s01 y = y := by
+  constructor
+  · intro y hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl <;> simp [s01]
+  · rintro ⟨y, hy, e⟩
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl <;> simp [s01] at e
 
 /-! Positive examples, not controls. -/
 
@@ -872,6 +941,11 @@ open ZeroParadox.CornerTwin
 #print axioms exactly_one_char_two
 #print axioms four_le
 #print axioms exactly_one_char_three
+#print axioms exists_fixed_of_odd_card
+#print axioms s01_involutive
+#print axioms s0i_involutive
+#print axioms s1i_involutive
+#print axioms instance_iff_closed
 #print axioms fact3
 #print axioms zmod2_one
 #print axioms zmod3_one

@@ -5967,6 +5967,7 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 -- not proved in `ZeroParadox/Multihomed/CornerTwin.md`.
 #check @ZeroParadox.CornerTwin.exactly_two -- Statement: over a field with `2 ≠ 0` and `3 ≠ 0`, the sets of three points carried into themselves by the three corner swaps, each swap fixing one of them, are exactly the corners and `1/2`, `2`, `-1`
 #check @ZeroParadox.CornerTwin.exactly_one_char_two -- Statement: when `2 = 0`, the only such set is the corners; when `3 = 0` likewise (`exactly_one_char_three`)
+#check @ZeroParadox.CornerTwin.instance_iff_closed -- Statement: in every field, a set is such a set exactly when it has three points and the three swaps carry it into itself; each swap fixing a point then follows
 #check @ZeroParadox.CornerTwin.self_iff -- Statement: in the die motion over `ℚ` whose step applies one of the three swaps, a point steps to itself exactly at the corners and at `1/2`, `2`, `-1`
 #check @ZeroParadox.CornerTwin.hSwapIso -- Statement: `x ↦ (x - 2) / (2x - 1)` is a strict isomorphism of that motion with itself, sending `∞`, `0`, `1` to `1/2`, `2`, `-1` (`hSwap_corners`)
 #check @ZeroParadox.CornerTwin.twin_iff -- Statement: `Motion.semiconj_iff_exists_hom` at that relabeling: for the motion of one map `g`, it is a map of the motion to itself iff it commutes with `g`
