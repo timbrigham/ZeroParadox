@@ -19,8 +19,8 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
 - § I. Every point `s01` fixes is `∞`, or `1/2` with `2 ≠ 0` (`fix01`), so an instance contains `∞` or `1/2` (`classify`). An instance
   containing a corner is the corners (`corner_closure`); when `2 ≠ 0`, one containing `1/2` contains `2` and `-1` (`half_closure`). When
   `3 = 0`, `1/2`, `2` and `-1` are one point, and no instance contains it (`exactly_one_char_three`).
-- § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the hypotheses of `exactly_two` hold over `ℚ`, over `ℝ`, and
-  over `ZMod p` for every prime `p ≥ 5`; the Lean sets `corners` and `trio` differ in every field, since `∞` is in one and not the
+- § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the instances are exactly `corners` and `trio` over `ℚ`, over
+  `ℝ`, and over `ZMod p` for every prime `p ≥ 5`; the Lean sets `corners` and `trio` differ in every field, since `∞` is in one and not the
   other (`trio` is written with `2⁻¹`, `2`, `-1`, three points when `2 ≠ 0` and `3 ≠ 0` by `card_trio`); and
   `exactly_one_char_three` applies to `GaloisField 3 2`, which has nine elements.
 - § III. A die motion (`Motion`, `ZeroParadox/Die.lean`) is a set of states with a step relation, saying which states a state can move to,
@@ -35,16 +35,16 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
   `no_twin_sq`, `no_twin_vote`). For doubling and squaring the first test is enough: `0` is fixed and each of the three points moves. That
   test holds for any map of the motion, one-to-one or not, so the conclusion does too (the `example` after `no_twin_sq`). The vote fixes
   `1/2`, so there the second test is used, and it needs the map one-to-one: `0` and `3/2` both step to `0` (`vote_fanIn_zero`), and `1/2`
-  is the only point of `QLine` that steps to `1/2` (`vote_pre_half`). Without one-to-one the conclusion fails: the constant map at `1/2` is
-  a map of the vote motion sending `0` to `1/2` (the `example` after `no_twin_vote`).
+  is the only point of `QLine` that steps to `1/2` (`vote_pre_half`). A map of the vote motion that is not one-to-one can send `0` to a
+  harmonic point: the constant map at `1/2` does (the CONTROL `example` after `no_twin_vote`).
 
 `Statement:` CARRIER. The count depends on the field: two instances over `ℚ` (the § II `example` that the instances over `ℚ` are exactly
-`corners` and `trio`, with the one that these differ), one over `ZMod 3` (`zmod3_one`).
+`corners` and `trio`, and the § II `example` that these two sets differ in every field), one over `ZMod 3` (`zmod3_one`).
 
 `Statement:` INVARIANT. `hSwap` is its own inverse, so running it backwards is running it forwards (`hSwap_hSwap`).
 
 `Statement:` INVERSION. `hSwap` exchanges the two instances over `ℚ`: the image of `corners` under it is `trio`, and the image of `trio` is
-`corners` (the `example` after `hSwap_corners`).
+`corners` (the `example` on `Finset.image` after `hSwap_corners`).
 
 ## Controls
 
@@ -71,11 +71,13 @@ Searched 2026-12-31. A null result says nothing about what exists.
 
 The classification is an instance of the classical orbit structure of the anharmonic group, not the other way round. In Lean,
 RamanujanPetersson's `LegendreJ.lean` (below) has the orbit `{-1, 2, 1/2}` over any field with `2 ≠ 0`; that file, read whole, has no
-classification of the three-point sets the group carries into themselves, and no result for `2 = 0` or `3 = 0`. Not located as of
-2026-12-31: a Lean proof of that classification, with the cases `2 = 0` and `3 = 0`. Searched as follows, by the round-0 and round-1
-prior-art reviews of this file on 2026-12-31: our corpus; the local papers library; pinned public repositories; theoremsearch, four
-phrasings, one of them formal; GitHub code search for Lean, Coq, Isabelle and Agda; LeanExplore, on a local copy with data of 2026-07-14,
-two phrasings; the open web; and, in round 1, RamanujanPetersson and TauCeti read at the commits below.
+classification of the three-point sets the group carries into themselves, and so in particular none in the cases `2 = 0` or `3 = 0`.
+Not located as of 2026-12-31: a Lean proof of that classification, with the cases `2 = 0` and `3 = 0`. Searched as follows, by the
+round-0, round-1 and round-2 prior-art reviews of this file on 2026-12-31: our corpus; the local papers library; pinned public
+repositories; theoremsearch, four phrasings, three of them for the classification (one of those formal) and one for the commuting-map
+line below; GitHub code search for Lean, Coq, Isabelle and Agda; LeanExplore, on a local copy with data of 2026-07-14, two phrasings; the
+open web; in round 1, RamanujanPetersson and TauCeti read at the commits below; and in round 2, LeanExplore on the same local copy, three
+phrasings, repoSearch over the pinned public repositories, three phrasings, and GitHub code search for Lean, three phrasings.
 
 - A. W. Bluher, "Explicit Artin maps into PGL2", Expositiones Mathematicae 40(1) (2022), arXiv:1906.08944, § 8, the paragraph before Lemma
   8.1. For the group generated by `x ↦ 1 - 1/x` and `x ↦ 1/x`, which § 8 calls the dihedral group of order 6, acting on the projective line
@@ -103,9 +105,11 @@ two phrasings; the open web; and, in round 1, RamanujanPetersson and TauCeti rea
   [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology) at commit `32410dd4`,
   `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean`. Only search fragments of this file were read.
 
-That a map commuting with `g` carries points `g` fixes to points it fixes (`rest_to_rest`) and, when one-to-one, points with two
-predecessors to such points (`fanIn_to`) is standard for conjugate maps in dynamics; it is not claimed here, and no source for it is cited.
+A map that semiconjugates `g` to itself carries points `g` fixes to points it fixes: in the pinned Mathlib this is
+`Function.IsFixedPt.map`, and here, for maps of the motion of `g`, it is `rest_to_rest` and the `example` after it. When the map is
+one-to-one it also carries a point with two different predecessors to such a point: proved here for strict isomorphisms as `fanIn_to`,
+from `Motion.LaxHom.fanIn`.
 Not located as of 2026-12-31: a source naming a map that commutes with all three maps; the die-motion packaging of § III, that is
-`swapMotion`, `hSwapIso`, the `no_twin_*` obstructions, and `kSwap` with `halfStep`. Searched as follows: our
+`swapMotion` with `self_iff` and `leaves`, `hSwapIso`, `twin_iff`, the `no_twin_*` obstructions, and `kSwap` with `halfStep`. Searched as follows: our
 corpus; the pinned Mathlib; theoremsearch, informal and formal phrasings; GitHub code search; pinned public repositories; Metamath's
 `set.mm` and `iset.mm`; Reservoir; LeanExplore, on a local copy; local papers; the open web; and the references of arXiv:2603.03413.

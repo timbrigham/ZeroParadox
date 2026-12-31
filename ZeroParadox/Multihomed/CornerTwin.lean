@@ -378,11 +378,11 @@ example {K : Type*} [Field K] [DecidableEq K] : (corners : Finset (OnePoint K)) 
   simp [trio] at this
 
 open Classical in
-/-- `Statement:` the hypotheses of `exactly_two` hold over `ℝ`. -/
+/-- `Statement:` over `ℝ`, the instances are exactly `corners` and `trio`. -/
 example (S : Finset (OnePoint ℝ)) : Instance S ↔ S = corners ∨ S = trio :=
   exactly_two (by norm_num) (by norm_num) S
 
-/-- `Statement:` the hypotheses of `exactly_two` hold over `ZMod p` for every prime `p ≥ 5`. -/
+/-- `Statement:` over `ZMod p`, for every prime `p ≥ 5`, the instances are exactly `corners` and `trio`. -/
 example (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (S : Finset (OnePoint (ZMod p))) :
     Instance S ↔ S = corners ∨ S = trio := by
   refine exactly_two ?_ ?_ S
@@ -611,6 +611,7 @@ theorem hSwap_corners : hSwap ∞ = OnePoint.some (1 / 2) ∧ hSwap (OnePoint.so
     hSwap (OnePoint.some 1) = OnePoint.some (-1) := by
   refine ⟨rfl, ?_, ?_⟩ <;> norm_num [hSwap]
 
+/-- `Statement:` `hSwap` does not fix `0`. -/
 example : hSwap (OnePoint.some 0) ≠ OnePoint.some 0 := by
   rw [(hSwap_corners).2.1, Ne, OnePoint.coe_eq_coe]; norm_num
 
@@ -843,12 +844,9 @@ theorem s1i_rests_and_twins : s1i (OnePoint.some (0 : ℚ)) = OnePoint.some 0 �
     s1i (OnePoint.some (2 : ℚ)) = OnePoint.some 2 ∧ ∀ y, hSwap (s1i y) = s1i (hSwap y) := by
   refine ⟨?_, ?_, hSwap_s1i⟩ <;> norm_num [s1i]
 
-/-- `Statement:` a strict isomorphism of the motion of `s1i` sends `0` to a harmonic point: `twinIso s1i hSwap_s1i` sends it
-to `2`. -/
-example : Trio ((twinIso s1i hSwap_s1i).hom.toFun (OnePoint.some (0 : ℚ))) := by
-  show Trio (hSwap (OnePoint.some 0))
-  rw [hSwap_corners.2.1]
-  exact Or.inr (Or.inl rfl)
+/-- `Statement:` the strict isomorphism `twinIso s1i hSwap_s1i` of the motion of `s1i` sends `0` to `2`. -/
+example : (twinIso s1i hSwap_s1i).hom.toFun (OnePoint.some (0 : ℚ)) = OnePoint.some 2 :=
+  hSwap_corners.2.1
 
 end Die
 
@@ -877,7 +875,7 @@ open ZeroParadox.CornerTwin
 #print axioms fact3
 #print axioms zmod2_one
 #print axioms zmod3_one
-#print axioms control
+#print axioms ZeroParadox.CornerTwin.control
 #print axioms QLine
 #print axioms swapStep
 #print axioms swapMotion
@@ -905,7 +903,7 @@ open ZeroParadox.CornerTwin
 #print axioms fanIn_to
 #print axioms Trio
 #print axioms dbl
-#print axioms sq
+#print axioms ZeroParadox.CornerTwin.sq
 #print axioms vote
 #print axioms dbl_moves
 #print axioms sq_moves

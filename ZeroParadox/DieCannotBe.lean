@@ -5970,6 +5970,6 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.CornerTwin.self_iff -- Statement: in the die motion over `ℚ` whose step applies one of the three swaps, a point steps to itself exactly at the corners and at `1/2`, `2`, `-1`
 #check @ZeroParadox.CornerTwin.hSwapIso -- Statement: `x ↦ (x - 2) / (2x - 1)` is a strict isomorphism of that motion with itself, sending `∞`, `0`, `1` to `1/2`, `2`, `-1` (`hSwap_corners`)
 #check @ZeroParadox.CornerTwin.twin_iff -- Statement: `Motion.semiconj_iff_exists_hom` at that relabeling: for the motion of one map `g`, it is a map of the motion to itself iff it commutes with `g`
-#check @ZeroParadox.CornerTwin.no_twin_vote -- Statement: for the majority vote `x ↦ 3x² - 2x³`, no strict isomorphism sends `0` to `1/2`, `2` or `-1`; likewise doubling and squaring (`no_twin_dbl`, `no_twin_sq`)
+#check @ZeroParadox.CornerTwin.no_twin_vote -- Statement: for the majority vote `x ↦ 3x² - 2x³`, no strict isomorphism sends `0` to `1/2`, `2` or `-1`; likewise doubling and squaring (`no_twin_dbl`, `no_twin_sq`), and for those two no map of motions does, one-to-one or not (the `example` after `no_twin_sq`)
 
 end DieCannotBeIndex
