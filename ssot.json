@@ -596084,8 +596084,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8579,
-        "files": 336
+        "declarations": 8616,
+        "files": 337
       },
       "entries": [
         {
@@ -628312,6 +628312,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "19678eed-ecd3-47c6-aa60-e7c2ab51d1db",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_not_mem",
+            "short": "halfTurn_not_mem"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_not_mem",
+            "short": "halfTurn_not_mem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "196bbad0-ac52-4352-a77b-73094d8cd911",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -628816,6 +628853,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "19e26450-697d-4160-84e3-76c91dfbbd43",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.perm0i",
+            "short": "perm0i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.perm0i",
+            "short": "perm0i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -643230,6 +643304,43 @@
             ]
           },
           "reason": "Land DenseValueSet (2026-11-30 probe): C_2's value set is densely ordered, so total disconnectedness does not give a first step; Q_2 is the discrete control.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "260dfe07-384f-4385-9372-573dc422bd96",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.decSpecial",
+            "short": "decSpecial"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.decSpecial",
+            "short": "decSpecial",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -671144,6 +671255,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3d0975d3-00dc-4b05-b9d1-2ecc220bd4e9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_infty",
+            "short": "halfTurn_infty"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_infty",
+            "short": "halfTurn_infty",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3d0c96e4-e26d-4ca9-8538-6ebe06c1c9ce",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -673032,6 +673180,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3ed7ed1e-650c-4a19-877c-cf06091cbc00",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.anharmonic_corners",
+            "short": "anharmonic_corners"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.anharmonic_corners",
+            "short": "anharmonic_corners",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3ed853d0-21d2-45c0-ad34-052e19084d97",
           "new": {
             "file": "ZeroParadox/Information/Dial.lean",
@@ -673058,6 +673243,43 @@
             ]
           },
           "reason": "Dial § XII landed at 26e2ba68: register the remaining 82 new declarations (lumpability + reversibility under coarse-graining).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3ede00a2-1802-43d8-b799-fb3c576bc19b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.perm01",
+            "short": "perm01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.perm01",
+            "short": "perm01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -679925,6 +680147,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "448fdec0-adfc-4641-875f-67bd7ab0d5d4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob01_control",
+            "short": "mob01_control"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob01_control",
+            "short": "mob01_control",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "4499cffb-0a6d-4b41-8d46-3fb89bf1ce68",
           "new": {
             "file": "ZeroParadox/Information/ForgetConfirm.lean",
@@ -682771,6 +683030,43 @@
             ]
           },
           "reason": "Land ExecutionPoles: the execution chart's two poles under a step function (stay iff halted or looping in place; depart iff stepping onward), at MachinePhase with the step function free, and the dial-zero waiting computation never halting (2026-11-30).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "46ecb89b-cab0-4616-a42b-6efaeafc1115",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.entries_of_smul_eq_self",
+            "short": "entries_of_smul_eq_self"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.entries_of_smul_eq_self",
+            "short": "entries_of_smul_eq_self",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -694545,6 +694841,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "5020026a-fe19-4cf6-a593-f23b0f529c2e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.entries_of_smul_eq",
+            "short": "entries_of_smul_eq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.entries_of_smul_eq",
+            "short": "entries_of_smul_eq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "502d6ad9-21c5-48b0-bb90-c33fea27005a",
           "new": {
@@ -698294,6 +698627,43 @@
             "role": []
           },
           "reason": "die-adjoined-symmetry-1205: D-1205-3 standing permission (Tim, 2026-12-05); one adjoined point free or pinned (ZeroParadox/Order/DieAdjoinedSymmetry.lean), indexed in DieCannotBe § I",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "5307aed5-2d9b-4130-a6ba-1fc34070adc0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.hSwap_not_mem",
+            "short": "hSwap_not_mem"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.hSwap_not_mem",
+            "short": "hSwap_not_mem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -715675,6 +716045,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "613855f0-caf3-455a-b8d4-887289394f38",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.anharmonic_mob",
+            "short": "anharmonic_mob"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.anharmonic_mob",
+            "short": "anharmonic_mob",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "613ae691-1916-45a6-b8c9-06bfd2ef9cf1",
           "new": {
             "file": "ZeroParadox/Category/ChoiceCalibration.lean",
@@ -716680,6 +717087,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "61e5673c-44bd-401e-8ae7-6e275a8f07a4",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.anharmonic",
+            "short": "anharmonic"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.anharmonic",
+            "short": "anharmonic",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "61e7adfa-8764-496b-8f3f-0fd4f9fd420f",
           "new": {
             "file": "ZeroParadox/Givens.lean",
@@ -717407,6 +717851,43 @@
             ]
           },
           "reason": "Ruling 281 (batch Q6 C, 2026-11-15): the other chart, a fading coin. fadingTrials (product of Bernoulli(q n)); with summable q the eventually-false tapes have measure one (first Borel-Cantelli); paired with the constant-coin null result as a family indexed by the coin, never a union (StartBit.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "62a43bcf-2857-47a0-b3ed-01b1694761ee",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.patch_not_mob",
+            "short": "patch_not_mob"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.patch_not_mob",
+            "short": "patch_not_mob",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -726381,6 +726862,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "6a653355-7c79-4492-98eb-f145176a355c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.inside",
+            "short": "inside"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.inside",
+            "short": "inside",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "6a772e29-3f07-4992-b396-e47830625da6",
           "new": {
@@ -730974,6 +731492,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "6e631480-5425-4721-98e4-d1e52a16bd1e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_iff",
+            "short": "centralizer_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_iff",
+            "short": "centralizer_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "6e6ea458-b558-4693-87dc-b12f62bb9d9d",
           "new": {
             "file": "ZeroParadox/Multihomed/TH3Die.lean",
@@ -732266,6 +732821,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "6fa33b68-06fe-4a28-b0d9-49d0e1839297",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.s1i_s1i",
+            "short": "s1i_s1i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.s1i_s1i",
+            "short": "s1i_s1i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -744352,6 +744944,43 @@
             ]
           },
           "reason": "Die v2 final batch: drawing vs set (self-steps, accessibility, forced rank), ends of a view, orders on motions, placements as views, relaxed least-fixed-point schema, UP legs as nuclei",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "79db54c6-18fc-48fa-af94-9a03f2dd0a0c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_entries",
+            "short": "centralizer_entries"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_entries",
+            "short": "centralizer_entries",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -758692,6 +759321,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "85c80edf-9d4e-4540-89ea-827ef2d35942",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob0i",
+            "short": "mob0i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob0i",
+            "short": "mob0i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "85cc8da9-83b0-4cda-bb87-b07b339186b9",
           "new": {
             "file": "ZeroParadox/Multihomed/OrbitDie.lean",
@@ -764447,6 +765113,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8a78a845-7cd0-4be2-a87b-b89a9503e10f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.s0i_s0i",
+            "short": "s0i_s0i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.s0i_s0i",
+            "short": "s0i_s0i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8a8b7777-e404-4632-b533-471ca2a7e81a",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -768000,6 +768703,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "8e1eac4a-f234-4c7c-91db-746cca074b9f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob1i_smul",
+            "short": "mob1i_smul"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob1i_smul",
+            "short": "mob1i_smul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "8e218412-238d-4928-8f6f-4307d1c2ecee",
           "new": {
             "file": "ZeroParadox/Information/TwoRequirements.lean",
@@ -768097,6 +768837,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8e349126-0c27-4164-b5c0-9236650d4a9e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.smul_eq_of_entries",
+            "short": "smul_eq_of_entries"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.smul_eq_of_entries",
+            "short": "smul_eq_of_entries",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -780099,6 +780876,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "971b0f70-540d-4468-8483-900f193a538f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn",
+            "short": "halfTurn"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn",
+            "short": "halfTurn",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "9729704e-f807-4da1-b794-bbba6470f353",
           "new": {
             "file": "ZeroParadox/Algebra/TwoZeros.lean",
@@ -781643,6 +782457,43 @@
             "role": []
           },
           "reason": "Round-2 fixes: chain condition, order dual of case 15, Q2Principle as restricted independence of premise, case 3 at Prop, decided equality at Bool + PLift q (ChoicePerCarrier.lean, 2026-12-21)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9859a980-00b4-4373-a64b-bcba7eec84a3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_iff_char_three",
+            "short": "centralizer_iff_char_three"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_iff_char_three",
+            "short": "centralizer_iff_char_three",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -786085,6 +786936,43 @@
             "role": []
           },
           "reason": "SnapNucleusConstructive: machine-checked IMPOSSIBILITY - no idempotent endomap of ONote has epsilon-number closed points; obstruction is expressive reach (the carrier cannot name the closure), NOT choice",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9b6a4182-a002-42c3-a042-d7b31a4466ff",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.patch",
+            "short": "patch"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.patch",
+            "short": "patch",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -790800,6 +791688,43 @@
             "role": []
           },
           "reason": "PricedInterface: the constructive/classical boundary with its cost measured - carrier choice-free, crossing carries Classical.choice at every declaration. The carrier has the shape of Casteran's ON_plus with a one-point right summand and is not an instance of it (its order is not well-founded); the map has two of ON_correct's three fields (into, onto) and not the comparator field. Cited; the measurement is the delta.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9f5ae519-9c5b-4fe7-9173-a009bffe11f6",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_rat",
+            "short": "centralizer_rat"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.centralizer_rat",
+            "short": "centralizer_rat",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -810420,6 +811345,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "af9dfe78-ff5f-442a-aaed-d4ca2013065d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob01_smul",
+            "short": "mob01_smul"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob01_smul",
+            "short": "mob01_smul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "af9ecb45-25fd-4aa8-9103-23e8f55a713b",
           "new": {
             "file": "ZeroParadox/Information/SnapEpsilonZero.lean",
@@ -826970,6 +827932,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "bd05fa06-9169-4122-9275-7492d8b137cf",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_s0i",
+            "short": "halfTurn_s0i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_s0i",
+            "short": "halfTurn_s0i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "bd0731ac-b115-4ca3-83d8-742063477b40",
           "new": {
             "file": "ZeroParadox/Multihomed/BoundaryBridge.lean",
@@ -838542,6 +839541,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "c5f39549-ab8f-407c-95fd-a5998e8c1707",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_s1i",
+            "short": "halfTurn_s1i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_s1i",
+            "short": "halfTurn_s1i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "c6028a58-b739-486c-bd33-ad6416e85c6f",
           "new": {
             "file": "ZeroParadox/Information/WalshTensor.lean",
@@ -841882,6 +842918,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "c8b36a12-fe05-41a4-99b0-0a57b22b3197",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob0i_smul",
+            "short": "mob0i_smul"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob0i_smul",
+            "short": "mob0i_smul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -846488,6 +847561,43 @@
             ]
           },
           "reason": "Land CnfLogFibres (2026-11-30 probe): fibres of cnfLogDepth are the tower intervals; cnfRank = cnfLogDepth + 1; cnf_log_encode not injective, no left inverse; retraction onto the tower.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cc9b46ad-3dad-4d44-a329-82d23f353ee2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.perm1i",
+            "short": "perm1i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.perm1i",
+            "short": "perm1i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -851535,6 +852645,43 @@
             "role": []
           },
           "reason": "Continuity on Cantor space over hand-built choice-free topologies (ZeroParadox/Category/ChoiceCantorTopology.lean): continuity there is pointwise continuity; the continuity-iff-list-support statement is equivalent to uniform continuity for Boolean tests (UCBool), which gives the decidable fan theorem FTD; FTD is equivalent to uniform continuity for decidably barred tests; classically all hold, via agreement with Mathlib's topologies (2026-12-19)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d0642f4f-3498-4318-b6cd-40ec19e5defe",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_s01",
+            "short": "halfTurn_s01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_s01",
+            "short": "halfTurn_s01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -857124,6 +858271,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "d492058f-9dd6-4dde-955f-dd8740479426",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.s01_s01",
+            "short": "s01_s01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.s01_s01",
+            "short": "s01_s01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "d49a57b9-d606-4fed-8411-8e20f83f894c",
           "new": {
@@ -859335,6 +860519,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d6365e76-3173-4b27-a489-08c2249fc29c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.patch_commutes",
+            "short": "patch_commutes"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.patch_commutes",
+            "short": "patch_commutes",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -882788,6 +884009,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e82049c5-1a67-40ec-947d-b2f504b6f0ea",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob01",
+            "short": "mob01"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob01",
+            "short": "mob01",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e826911e-4569-4ab2-b4ab-0706c8130a57",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -890243,6 +891501,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "ed7c9e83-3c15-4798-bff8-0acf16bd02c6",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.center_anharmonic",
+            "short": "center_anharmonic"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.center_anharmonic",
+            "short": "center_anharmonic",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -902141,6 +903436,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "f7345dd5-b1eb-478f-94a6-77f72335b673",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob1i",
+            "short": "mob1i"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.mob1i",
+            "short": "mob1i",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "f736072f-fff7-4d5b-9816-fc6a3ebefe40",
           "new": {
@@ -909439,6 +910771,43 @@
             ]
           },
           "reason": "Landing 2026-12-08 (HistoryTree.lean): the history tree hist β on List β, prefix order, one-letter extension as step; no Quine-role occupant; length onto Nat.succ and the constant map onto the one-point loop as functional bisimulations; step single-valued iff Subsingleton; longest common prefix as meet with a bowtie control; no upper bound for incomparable words; transitive closure irreflexive.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "fd0903bf-11c6-4f4b-af85-ba2a741a856d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "namespace": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_eq_hSwap",
+            "short": "halfTurn_eq_hSwap"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/CornerCentralizer.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.CornerCentralizer",
+            "qualified": "ZeroParadox.CornerCentralizer.halfTurn_eq_hSwap",
+            "short": "halfTurn_eq_hSwap",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "order"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 17: the centralizer of the corner swaps",
           "verify": {
             "axioms": null,
             "sorry_free": null
