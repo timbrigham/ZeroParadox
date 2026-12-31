@@ -7,7 +7,8 @@
   check NOTE.md    reads the note's `| claim | rung | status | evidence |` table and its
                    `| lead | claim | seen in | status | reason |` table. Exit 1 when a required rung is missing,
                    NOT RUN, or has no evidence for some claim, or when a lead is neither OPENED nor DISMISSED
-                   with a reason. Exit 3 when there is no rung table.
+                   with a reason, or when a FOUND or NULL `gigalean` row quotes no snapshot id.
+                   Exit 3 when there is no rung table.
   page             writes the public page, `tools/process/related-projects.md`. With --check, writes
                    nothing, runs the controls, and exits 1 when one fails or the page is out of date.
   selftest         controls.
@@ -46,10 +47,11 @@ ROW = re.compile(r'^\s*\|\s*`(' + _O + '/' + _R + r')`\s*\|', re.M)
 NOT_REPO_OWNERS = {'timbrigham', 'sponsors', 'copilot'}
 FILE_SUFFIX = re.compile(r'\.(?:lean|md|py|v|lagda|agda|thy|json|yml|pdf|txt|tex|yaml|c)$', re.I)
 
-RUNGS = ('corpus', 'mathlib', 'field', 'papers', 'code-search', 'known-repos', 'metamath',
-         'theoremsearch', 'theoremsearch-formal', 'reservoir', 'web', 'citations')
+RUNGS = ('corpus', 'mathlib', 'field', 'papers', 'code-search', 'gigalean', 'known-repos',
+         'metamath', 'theoremsearch', 'theoremsearch-formal', 'reservoir', 'web', 'citations')
 DONE = {'FOUND', 'NULL', 'N/A', 'WAIVED'}
 RUNG_HEAD = ['claim', 'rung', 'status', 'evidence']
+SNAPSHOT = re.compile(r'\bsnap-[0-9a-f]{8,}\b')
 LEAD_HEAD = ['lead', 'claim', 'seen in', 'status', 'reason']
 LEAD_DONE = {'OPENED', 'DISMISSED'}
 
@@ -208,6 +210,8 @@ def judge(text):
         elif rung == 'citations' and status in ('FOUND', 'NULL') and not (
                 re.search(r'\bcites\b', evidence, re.I) and re.search(r'\bcited by\b', evidence, re.I)):
             problems.append('%s: citations evidence must give both directions, "cites" and "cited by"' % claim)
+        elif rung == 'gigalean' and status in ('FOUND', 'NULL') and not SNAPSHOT.search(evidence):
+            problems.append('%s: gigalean evidence must quote its snapshot_id (snap-...)' % claim)
         elif status in ('WAIVED', 'N/A'):
             notes.append('%s: %s %s: %s' % (claim, rung, status, evidence))
         if status == 'FOUND' and claim not in found:
@@ -220,8 +224,9 @@ def judge(text):
 
 
 def selftest():
+    sample = {'citations': 'P cites 3; cited by 4', 'gigalean': '"q" 0, snap-0123456789abcdef'}
     full = '| claim | rung | status | evidence |\n|---|---|---|---|\n' + ''.join(
-        '| 1 | %s | NULL | %s |\n' % (r, 'P cites 3; cited by 4' if r == 'citations' else 'q') for r in RUNGS)
+        '| 1 | %s | NULL | %s |\n' % (r, sample.get(r, 'q')) for r in RUNGS)
     hit = full.replace('| web | NULL', '| web | FOUND')
     leads = '\n| lead | claim | seen in | status | reason |\n|---|---|---|---|---|\n'
     good = leads + '| Paper A | 1, 2 | web | OPENED | Theorem 3 |\n| Paper B | 1 | web | DISMISSED | finite orders only |\n'
@@ -261,6 +266,8 @@ def selftest():
             ('a second claim with one row', full + '| 2 | web | NULL | q |\n'),
             ('no table', 'prose only'),
             ('citations in one direction', full.replace('P cites 3; cited by 4', 'P cites 3')),
+            ('gigalean with no snapshot id', full.replace(', snap-0123456789abcdef', '')),
+            ('gigalean NOT RUN', full.replace('| gigalean | NULL', '| gigalean | NOT RUN')),
             ('FOUND with no leads table', hit),
             ('FOUND, leads name another claim', hit + leads + '| Paper A | 2 | web | OPENED | Theorem 3 |\n'),
             ('a lead not opened', hit + good + '| Paper C | 1 | web | NOT OPENED | later |\n'),

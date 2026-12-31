@@ -595,10 +595,10 @@ TRIGGER  you can state the claim in one sentence of standard mathematical Englis
 RULE     four steps BEFORE building. (1) grep our own corpus. (2) grep the pinned Mathlib
          for the CONCEPT and, for a Lean statement, RUN `exact?` (it searches statement
          SHAPE, reaching attribute-generated siblings with no source line). (3) CODE SEARCH,
-         UNCONDITIONALLY: GitHub code search per assistant (Lean, Agda, Coq/Rocq, Isabelle)
-         plus every repo we cite (`prior_art_repos.py queries`) and Metamath by download. (4) the
-         literature LADDER: papers → `theoremsearch` (three phrasings, one `formality:
-         "formal"`; ignore its score) → LeanExplore → open web → RETRIEVE. Every null is
+         UNCONDITIONALLY: GitHub code search per assistant (Lean, Agda, Coq/Rocq, Isabelle),
+         GigaLean by name fragment, every repo we cite (`prior_art_repos.py queries`), Metamath by
+         download. (4) the literature LADDER: papers → `theoremsearch` (three phrasings, one
+         `formality: "formal"`; ignore its score) → LeanExplore → open web → RETRIEVE. Every null is
          UNINFORMATIVE; only RETRIEVAL is VERIFICATION. Standard framing, once found, is
          ADOPTED, not worked around; check purity before swapping a proof. `/prior-art-review`
          is the deep gate, a fresh agent recording its verdict in the verdictLedger. If you
@@ -606,8 +606,7 @@ RULE     four steps BEFORE building. (1) grep our own corpus. (2) grep the pinne
          that adds a theorem restarts the clock. A rung NOT RUN blocks the build:
          `python tools/verify/prior_art_repos.py check <note>` exits 0 first.
 COST     an uncited closest prior art reads as unaware — the crank-triage failure; in one batch
-         every build agent missed a public Lean/Agda/Rocq formalization that code search then
-         found.
+         every build agent missed a public formalization that code search found.
 READ     tools/process/prior-art.md
 
 ## R-CONTEXT  What this repository is, and where a file belongs.
