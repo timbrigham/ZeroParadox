@@ -84,22 +84,24 @@ paragraph and widened past Lean, because that is where the misses below came fro
 3. **Lean-only indexes:** Reservoir and LeanExplore, as § 2a rung 3 specifies.
 3a. **GigaLean** (MIT CBA's index of public Lean 4 repositories, https://gigalean.org; MCP server
    `gigalean`, tools `mcp__gigalean__gigalean_*`), once per phrasing of step 1. It is an addition to step 2,
-   not a replacement: it holds almost only Lean, and it matches names and, loosely, conclusions, where code
-   search reads whole files. A term that occurs only in a hypothesis was missed (`Function.Surjective`, in
-   the header of `mbrcic/ai-safety-formalization-atlas`'s `lawvere_fixed_point`, returned 0 there). Everything below was measured 2026-12-31 on snapshot `snap-f1a49d7e6ade1546`
+   not a replacement: it holds almost only Lean, and it matches declaration names and headers, where code
+   search reads whole files. Everything below was measured 2026-12-31 on snapshot `snap-f1a49d7e6ade1546`
    (declaration index built 2026-12-30, 7,401 repositories).
    - **Privacy.** Queries leave this PC, and no privacy policy was located. Use the target field's standard
      terms; never put an unpublished claim, a goal of ours or an identifying detail in one.
    - **Search by NAME FRAGMENT first:** `type_search` with a quoted substring (`"lawvere"`), or up to 16 at
-     once with `type_search_batch`. Join fragments with a comma (`"lawvere", "fixed"`). A constant
-     (`Ordinal.nfp`) works in `type_search` too. Guess several declaration names, as in step 1.
+     once with `type_search_batch`. Join fragments with a comma (`"lawvere", "fixed"`), and keep
+     dots out of them: `"PGL2.centralizer"` returned 0 with `Theory.PGL2.centralizer_square_eq_one` indexed. A constant
+     (`Ordinal.nfp`) works in `type_search` too, WITHOUT quotes, and reaches hypotheses: `Function.Surjective`
+     returned `lawvere_fixed_point`, which has it only as a hypothesis, from
+     `mbrcic/ai-safety-formalization-atlas`, and in quotes it returned 0, since quotes match names only. Guess several declaration names, as in step 1.
    - **A phrase returns a false null.** "Lawvere fixed point theorem" returned 0 from `hybrid_search` and
      from the batch search, and "Lawvere fixed point" returned 0 from `search`, while `"lawvere"` and
      `"lawvere_fixed"` returned the theorem from several repositories. One word per `hybrid_search` or `search` query.
-   - **A conclusion pattern returns false nulls too.** `|- ¬ Surjective f` returned 0, even limited to
-     `rjwalters/lean-genius`, whose `CantorsTheoremOQ03OQ02.lawvere` is stored with exactly that
-     conclusion. A comma splits the query, so `|- ∃ b, ?f b = b` is read as two patterns. Matching is
-     loose: `|- _ * _ = _ * _` returned `a * (-b) = -(a * b)`. Use one for extra leads, never for a null.
+   - **A low `limit` returns false nulls too.** `|- ¬ Surjective f`, limited to `rjwalters/lean-genius`,
+     returned 0 at `limit` 10 and 4 at `limit` 20, `CantorsTheoremOQ03OQ02.lawvere` among them. Before
+     recording a 0, run the query again at `limit` 100. In a conclusion pattern, a comma splits the query, so `|- ∃ b, ?f b = b` is read as two patterns. Matching is
+     loose: `|- _ * _ = _ * _` returned `a * (-b) = -(a * b)`. Use a pattern for extra leads, never for a null.
    - **Pass the flags; never rely on a default.** `include_upstream=false` on `type_search`,
      `type_search_batch` and `hybrid_search`: otherwise the query may also go to Loogle, and `type_search`
      defaults to true. `sorry_free=false` and `exclude_private=false` wherever the tool takes them,

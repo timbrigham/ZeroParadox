@@ -341,8 +341,7 @@ theorem halfTurn_trivial_iff (h3 : (3 : K) ≠ 0) :
       fin_cases i <;> fin_cases j <;> simp [halfTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, h2, hm]
     rw [smul_eq_of_entries e y, one_smul]
 
-/-- `Statement:` when `3 ≠ 0`, `halfTurn` undoes itself: its matrix squared is `-3` times the identity
-matrix. -/
+/-- `Statement:` when `3 ≠ 0`, `halfTurn` undoes itself. -/
 theorem halfTurn_halfTurn (h3 : (3 : K) ≠ 0) (y : OnePoint K) : halfTurn h3 • (halfTurn h3 • y) = y := by
   have e : ∀ i j, (halfTurn h3 * halfTurn h3 : GL (Fin 2) K) i j = (-3) * (1 : GL (Fin 2) K) i j := by
     intro i j
@@ -491,7 +490,7 @@ theorem halfTurn_not_mem (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
 
 end Field
 
-/-- `Statement:` the centre of `DihedralGroup 3` is trivial. `Reading:` the Mathlib fact nearest to
+/-- `Statement:` the centre of `DihedralGroup 3` is trivial. `Reading:` a Mathlib fact to set beside
 `center_anharmonic`; no isomorphism between `anharmonic K` and `DihedralGroup 3` is built here. -/
 example : Subgroup.center (DihedralGroup 3) = ⊥ :=
   DihedralGroup.center_eq_bot_of_odd_ne_one ⟨1, rfl⟩ (by decide)
@@ -564,6 +563,16 @@ theorem patch_commutes : (∀ y, patch (s01 y) = s01 (patch y)) ∧ (∀ y, patc
   refine ⟨gen s01 s01_involutive ?_ hSwap_s01, gen s0i s0i_involutive ?_ hSwap_s0i, gen s1i s1i_involutive ?_ hSwap_s1i⟩ <;>
   · intro y hy
     rcases hy with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [Special, s01, s0i, s1i]
+
+/-- `Statement:` CONTROL: `patch` undoes itself, so it is a permutation of `QLine`. -/
+example : Function.Involutive patch := by
+  have fwd : ∀ y, Special y → Special (hSwap y) := by
+    intro y hy
+    rcases hy with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [Special, hSwap]
+  intro y
+  by_cases hy : Special y
+  · simp only [patch, hy, fwd y hy, ↓reduceIte, hSwap_hSwap]
+  · simp only [patch, hy, ↓reduceIte]
 
 /-- `Statement:` CONTROL: `patch` is not a Möbius map. -/
 theorem patch_not_mob : ¬ ∃ g : GL (Fin 2) ℚ, ∀ y, g • y = patch y := by
