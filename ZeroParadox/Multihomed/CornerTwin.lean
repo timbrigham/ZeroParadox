@@ -464,14 +464,14 @@ example : (∀ y ∈ ({OnePoint.some 0, OnePoint.some 1} : Finset (OnePoint ℚ)
     simp only [Finset.mem_insert, Finset.mem_singleton] at hy
     rcases hy with rfl | rfl <;> simp [s01] at e
 
-/-- `Statement:` CONTROL for `exists_fixed_of_odd_card`: undoing itself on the set is strictly weaker than being an involution. The
+/-- `Statement:` the hypothesis of `exists_fixed_of_odd_card`, undoing itself on the set, is strictly weaker than being an involution: the
 constant map `0` undoes itself on `{0}` and is not an involution of `ℕ`. -/
 example : (∀ y ∈ ({0} : Finset ℕ), (fun _ : ℕ => 0) ((fun _ : ℕ => 0) y) = y) ∧
     ¬ Function.Involutive (fun _ : ℕ => 0) :=
   ⟨by simp, fun h => by simpa using h 1⟩
 
-/-- `Statement:` CONTROL for `instance_iff_closed_two`: closure under `s01` alone is not enough. The set of `control` has three points, is
-carried into itself by `s01`, and is not an instance. -/
+/-- `Statement:` CONTROL for `instance_iff_closed_two`: closure under `s01` alone is not enough. Over `ℚ`, the set of `control` has three
+points, is carried into itself by `s01`, and is not an instance. -/
 example : ({∞, OnePoint.some 2, OnePoint.some (-1)} : Finset (OnePoint ℚ)).card = 3 ∧
     (∀ y ∈ ({∞, OnePoint.some 2, OnePoint.some (-1)} : Finset (OnePoint ℚ)),
       s01 y ∈ ({∞, OnePoint.some 2, OnePoint.some (-1)} : Finset (OnePoint ℚ))) ∧
