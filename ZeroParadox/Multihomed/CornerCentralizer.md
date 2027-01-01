@@ -246,7 +246,8 @@ The values of §§ VII to X are substitutions of these maps into known results.
 
 - Trace and order. Faber, arXiv:1112.1999v4, Lemma 3.3 (PDF p. 6), over an algebraically closed field of any characteristic: a nontrivial
   element of PGL2 has order 2 iff its trace is `0`, and order 3 iff its trace squared is its determinant. In Lean, for order 2, over any field
-  with `2 ≠ 0`: TauCeti at commit `0670fb52`, `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjGenLinGroup/KleinFour.lean`,
+  with `2 ≠ 0`: [TauCeti](https://github.com/TauCetiProject/TauCeti) at commit `0670fb52`,
+  `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjGenLinGroup/KleinFour.lean`,
   `Matrix.ProjGenLinGroup.orderOf_mk_eq_two_iff_trace_eq_zero`. Read at that commit; not built. In Lean, for both orders, over any field:
   [google-deepmind/formal-papers-2025](https://github.com/google-deepmind/formal-papers-2025) at commit `2b76adaa`,
   `arxiv/2509.06036/Papers/arxiv_2509_06036/CyclotomicGolden.lean`. In PGL2, the square of a class is the identity iff the class is the
@@ -256,7 +257,11 @@ The values of §§ VII to X are substitutions of these maps into known results.
   arXiv:1605.05346v1, Lemma 1 (PDF p. 4), over `ℂ`: `trace² / det` of a matrix whose class has order `n` is `2 + ζ + ζ⁻¹` for a primitive
   `n`-th root of unity `ζ`, so `0` for order 2 and `1` for order 3. H. Chu, S.-J. Hu, M. Kang and J. Zhang, "Groups with essential dimension
   one", arXiv:math/0611917v1, over any field whose characteristic does not divide `n`: the proof of Lemma 2.5 (PDF p. 6) finds the same value
-  when the characteristic polynomial is irreducible.
+  when the characteristic polynomial is irreducible. In Lean, over any field, for every `n ≥ 3` and `trace² / det` other than
+  `0` and `4`, a test for order `n` by the minimal polynomial of `2 cos(2π/n)`: M. Hua,
+  [Commutator-IO/GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) at commit `a61c83f5`,
+  `Grothendieck/Geometry/Folder85Order.lean`, `exactOrder_iff_of_field`. Read at that commit; not built. Here, for
+  `n ≥ 2` with `n ≠ 0` in the field: `ZeroParadox/Multihomed/MobiusOrder.lean`, `mapOrder_eq_iff`.
 - The fixed points. A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, § 8 (PDF p. 26), finds the points of the line over an
   algebraic closure that some member of this group other than the identity fixes, in every characteristic: besides the corners they are
   `1/2`, `2`, `-1` and `-ω`, `-ω²` with `ω² + ω + 1 = 0` when the characteristic is not 2 or 3, `-ω` and `-ω²` when it is 2, and `-1` when it
@@ -267,7 +272,8 @@ The values of §§ VII to X are substitutions of these maps into known results.
   0: the fixed points of an element of PGL2 of finite order `k > 2` are defined over the field iff the field contains a primitive `k`-th root
   of unity. E. Nart, "Counting hyperelliptic curves", arXiv:math/0703549v1, Remark 3.2 (PDF pp. 7-8), over a finite field with `q` elements,
   `q` odd: an element of PGL2 other than the identity has two fixed points over the field and order dividing `q - 1`, or one and order the
-  characteristic, or two that are conjugate over the quadratic extension and order dividing `q + 1`.
+  characteristic, or two that are conjugate over the quadratic extension and order dividing `q + 1`. Bluher, arXiv:1906.08944,
+  Proposition 11.1 (PDF p. 33), has the same three cases for every prime power `q`, even ones included.
 - Mathlib: the classes `Matrix.IsParabolic`, `Matrix.IsHyperbolic` and `Matrix.IsElliptic`
   (`Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`); the fixed points in `K` as the roots of a quadratic, over any field
   (`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff`), and none for an elliptic matrix over a linearly ordered field

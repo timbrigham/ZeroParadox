@@ -375,6 +375,8 @@ The index above is where the precise line between proved and conjectural is kept
   - ride-along docs: `ZeroParadox/Multihomed/LimitMotion.md` - LimitMotion — the limit retraction as a die motion
 - `ZeroParadox/Multihomed/MC1Bridge.lean` - ZP-H MC-1 Correspondence: the snap floor realized across the real domain categories
   - ride-along docs: `ZeroParadox/Multihomed/MC1Bridge.md` - MC-1 over the real domain categories: what is assembled, and what is not claimed
+- `ZeroParadox/Multihomed/MobiusOrder.lean` - The finite orders of Möbius maps
+  - ride-along docs: `ZeroParadox/Multihomed/MobiusOrder.md` - MobiusOrder: the finite orders of Möbius maps, field by field
 - `ZeroParadox/Multihomed/OrbitDie.lean` - The orbit family in the die: three "never lands" results as motions, with controls
   - ride-along docs: `ZeroParadox/Multihomed/OrbitDie.md` - OrbitDie — the orbit family as die motions
 - `ZeroParadox/Multihomed/PadicBridge.lean` - B2 (pipeline): the computational bottom maps to the 2-adic floor
