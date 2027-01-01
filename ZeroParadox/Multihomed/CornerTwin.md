@@ -5,8 +5,9 @@ added), three maps each exchange two of the corners `0`, `1`, `∞` and fix the 
 call the group they generate the anharmonic group, and Bluher calls it the dihedral group of order 6 (Sources). The question: which sets of
 three points the three maps carry into themselves, with each map fixing one of the three points (`Instance`). When `2 ≠ 0` and `3 ≠ 0` there
 are two such sets, the corners and the harmonic points `1/2`, `2`, `-1`, called here their twin (`exactly_two`); when `2 = 0` or `3 = 0`
-the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`). Two of the three maps are enough to test a set in every
-field (`instance_iff_closed_two`); one is enough iff `0` and `1` are the only elements of `K` (`closed_s01_iff`, `closed_s0i_iff`,
+the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`). The maps `x ↦ 1 - x` and `x ↦ 1 / x` are
+enough to test a set of three points in every field (`instance_iff_closed_two`); one of the three is enough iff `0` and `1` are the
+only elements of `K` (`closed_s01_iff`, `closed_s0i_iff`,
 `closed_s1i_iff`). Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLVIII.
 
 ## What is proved
@@ -26,7 +27,7 @@ field (`instance_iff_closed_two`); one is enough iff `0` and `1` are the only el
   itself is an instance (`instance_iff_closed_two`), and any map commuting with those two commutes with the third (`commutes_iff_two`).
   One swap is enough iff `0` and `1` are the only elements of `K`: for each of the three, "every set of three points that the swap
   carries into itself is an instance" holds iff every `x` in `K` is `0` or `1` (`closed_s01_iff`, `closed_s0i_iff`, `closed_s1i_iff`).
-  All three are cases of `closed_one_iff`, for an involution of the line that exchanges two corners and fixes a corner. If `K` has a third
+  All three are cases of `closed_one_iff`, for any involution of the line, Möbius or not, that exchanges two corners and fixes a corner. If `K` has a third
   element `x`, a failing set is the two exchanged corners with `x` when the swap fixes `x`, and the fixed corner with `x` and its image when
   it does not. So over `ℚ` no swap alone is enough; two CONTROL `example`s in § II give sets for `s01` and for `s0i`.
 - § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the instances are exactly `corners` and `trio` over `ℚ`, over
@@ -69,8 +70,10 @@ field (`instance_iff_closed_two`); one is enough iff `0` and `1` are the only el
   - without three points it fails: in `ZMod 2` the empty set is carried into itself and is not an instance;
   - in `ZMod 3` none of the three swaps alone is enough;
   - `2 = 0` is not the condition: in the field with four elements (`GaloisField 2 2`), `s01` alone is not enough;
-  - `closed_one_iff` without an involution fixing a corner: over `ZMod 3`, a map running through the four points of the line in one cycle
-    carries no set of three points into itself, so the first condition holds and the second fails.
+  - `closed_one_iff` without the fixed corner: over `ZMod 3`, the involution exchanging `∞` with `0` and `1` with `2` carries no set of
+    three points into itself, so the first condition holds and the second fails;
+  - `closed_one_iff` without the involution: over `ZMod 3`, the map fixing `∞` and sending `0` to `1`, `1` to `∞` and `2` to `0` carries no
+    set of three points into itself but the corners, with the same outcome.
 
 Which Möbius maps commute with all three maps is proved in `ZeroParadox/Multihomed/CornerCentralizer.lean`: the identity and `hSwap`
 over `ℚ` (`centralizer_rat`), and inside the group the swaps generate, the identity alone (`center_anharmonic`).
@@ -136,7 +139,7 @@ the open web; and RamanujanPetersson and TauCeti, read at the commits below.
   `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean`, over `ℂ`: the Möbius maps carrying `{0, 1, ∞}` to itself
   form a group isomorphic to the permutations of three letters (`zeroOneInftyEquivPermThree`). Read at that commit; not built.
 
-The one-swap test (`closed_one_iff` and its three cases) is elementary, and its ingredients are known:
+The one-swap test (`closed_one_iff` and its three cases) is elementary. Two related facts are known; the proof here uses neither:
 
 - PGL2 of any field is sharply 3-transitive on the projective line. In Lean: TauCeti at commit `0670fb52`,
   `TauCeti/Topology/Compactification/OnePoint/MultipleTransitivity.lean`, on `OnePoint K` (`instIsMultiplyPretransitivePGL`,

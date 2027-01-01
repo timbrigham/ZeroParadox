@@ -1052,8 +1052,8 @@ theorem mobTurn_fixes_iff_primitiveRoot (h3 : (3 : K) ≠ 0) :
     have h1 : z - 1 ≠ 0 := sub_ne_zero.2 (hz.ne_one (by norm_num))
     exact (mul_eq_zero.1 (by linear_combination hz.pow_eq_one : (z - 1) * ((-z) ^ 2 - (-z) + 1) = 0)).resolve_left h1
 
-/-- `Statement:` when `3 ≠ 0`, `2 = 0` included, and `z` is a primitive cube root of unity, the turn fixes exactly two points, `-z` and `1 + z`. -/
-theorem mobTurn_fixedBy_of_primitiveRoot (h3 : (3 : K) ≠ 0) {z : K} (hz : IsPrimitiveRoot z 3) :
+/-- `Statement:` for a primitive cube root of unity `z`, `2 = 0` included, the turn fixes exactly two points, `-z` and `1 + z`. -/
+theorem mobTurn_fixedBy_of_primitiveRoot {z : K} (hz : IsPrimitiveRoot z 3) :
     MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) = {((-z : K) : OnePoint K), ((1 + z : K) : OnePoint K)} ∧
       (MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K)).ncard = 2 := by
   have h1 : z - 1 ≠ 0 := sub_ne_zero.2 (hz.ne_one (by norm_num))
@@ -1075,7 +1075,9 @@ theorem mobTurn_fixedBy_of_primitiveRoot (h3 : (3 : K) ≠ 0) {z : K} (hz : IsPr
   rw [e, Set.ncard_pair]
   rw [Ne, OnePoint.coe_eq_coe]
   intro d
-  exact h3 (by linear_combination 4 * q + (1 + 2 * z) * d)
+  have h3 : (3 : K) = 0 := by linear_combination 4 * q + (1 + 2 * z) * d
+  have : (z - 1) ^ 3 = 0 := by linear_combination hz.pow_eq_one - (z ^ 2 - z) * h3
+  exact h1 (pow_eq_zero_iff (by norm_num) |>.1 this)
 
 /-- `Statement:` CONTROL for `mobTurn_fixes_iff` without `2 ≠ 0`: in `ZMod 2`, `-3` is a square and the turn fixes no point. -/
 example : IsSquare (-3 : ZMod 2) ∧ ¬ ∃ y : OnePoint (ZMod 2), (mobTurn : GL (Fin 2) (ZMod 2)) • y = y := by
@@ -1142,12 +1144,12 @@ end Turn
 section Ordered
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- `Statement:` over a linearly ordered field, every matrix acting as a swap is hyperbolic. -/
+/-- `Statement:` over a linearly ordered field, every matrix acting as a swap is hyperbolic in Mathlib's sense: its discriminant is positive. -/
 theorem swap_isHyperbolic {M : GL (Fin 2) K} (h : ActsAsSwap M) : M.IsHyperbolic := by
   obtain ⟨-, t, t0, d⟩ := swap_trace_discr h
   show 0 < M.val.discr
   rw [d]; positivity
-/-- `Statement:` over a linearly ordered field, every matrix acting as the turn or its inverse is elliptic. -/
+/-- `Statement:` over a linearly ordered field, every matrix acting as the turn or its inverse is elliptic in Mathlib's sense: its discriminant is negative. -/
 theorem turn_isElliptic {M : GL (Fin 2) K} (h : ActsAsTurn M) : M.IsElliptic := by
   obtain ⟨-, t, t0, d⟩ := turn_trace_discr h
   show M.val.discr < 0
@@ -1162,11 +1164,13 @@ theorem halfTurn_isElliptic {M : GL (Fin 2) K} (h : ∀ y : OnePoint K, M • y 
   have := t0 two_ne_zero
   have : 0 < t ^ 2 := by positivity
   rw [d]; linarith
-/-- `Statement:` CONTROL: the identity matrix acts as neither, and is neither hyperbolic nor elliptic. -/
-example : ¬ (1 : GL (Fin 2) K).IsHyperbolic ∧ ¬ (1 : GL (Fin 2) K).IsElliptic := by
+/-- `Statement:` CONTROL: the identity matrix acts neither as a swap nor as the turn or its inverse, and is neither hyperbolic nor elliptic. -/
+example : ¬ (ActsAsSwap (1 : GL (Fin 2) K) ∨ ActsAsTurn (1 : GL (Fin 2) K)) ∧
+    ¬ (1 : GL (Fin 2) K).IsHyperbolic ∧ ¬ (1 : GL (Fin 2) K).IsElliptic := by
   have : (1 : GL (Fin 2) K).val.discr = 0 := by
     rw [Matrix.discr_fin_two]; simp; norm_num
-  exact ⟨fun h => (ne_of_gt h) this, fun h => (ne_of_lt h) this⟩
+  exact ⟨fun h => (anharmonic_sort (one_mem _) fun y => (one_smul _ y).symm).2 h rfl,
+    fun h => (ne_of_gt h) this, fun h => (ne_of_lt h) this⟩
 
 end Ordered
 
@@ -1247,7 +1251,7 @@ theorem fact7 : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 attribute [local instance] fact7
 
 open Classical in
-/-- `Statement:` CONTROL: over `ℚ_[7]` the number of fixed points does not separate them: `-3` is a square there (`hensels_lemma`, from `2`), and the turn fixes two points, as a swap does. -/
+/-- `Statement:` CONTROL: over `ℚ_[7]` the number of fixed points does not separate them: `-3` is a square there (`hensels_lemma`, from `2`), and the turn fixes two points, as many as a swap fixes (`swap_ncard_fixedBy`). -/
 theorem q7_fixed_not_separates : IsSquare (-3 : ℚ_[7]) ∧
     (MulAction.fixedBy (OnePoint ℚ_[7]) (mobTurn : GL (Fin 2) ℚ_[7])).ncard = 2 := by
   have hs : IsSquare (-3 : ℚ_[7]) := by

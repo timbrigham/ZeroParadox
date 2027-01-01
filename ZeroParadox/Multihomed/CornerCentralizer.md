@@ -44,8 +44,8 @@ Möbius maps are Mathlib's action of `GL (Fin 2) K` on `OnePoint K`, `OnePoint.i
   iff it is the identity, one of the three swaps, the turn or its inverse (`mem_anharmonic_iff`); that these are pairwise different is not
   stated. Below, a matrix "acts as a swap" when it acts as one of the three (`ActsAsSwap`), and "acts as the turn" when it acts as the
   turn or as its inverse (`ActsAsTurn`).
-- § VII, over any field. Two matrices that act alike differ by one factor `t ≠ 0`: the trace changes by `t`, the determinant and the
-  discriminant by `t²` (`invariants_of_smul_eq`). So these three values belong to the matrix, while the
+- § VII, over any field. Two matrices that act alike differ by one factor `t ≠ 0`: the trace is multiplied by `t`, the determinant and
+  the discriminant by `t²` (`invariants_of_smul_eq`). So these three values belong to the matrix, while the
   ratio `trace² / det` is the same for both and belongs to the map.
   - A matrix acting as a swap has trace `0` and discriminant `4t²`, `t ≠ 0` (`swap_trace_discr`).
   - A matrix acting as the turn has `trace² = det` and discriminant `-3t²`, `t ≠ 0` (`turn_trace_discr`).
@@ -247,11 +247,17 @@ The values of §§ VII to X are substitutions of these maps into known results.
 - Trace and order. Faber, arXiv:1112.1999v4, Lemma 3.3 (PDF p. 6), over an algebraically closed field of any characteristic: a nontrivial
   element of PGL2 has order 2 iff its trace is `0`, and order 3 iff its trace squared is its determinant. In Lean, for order 2, over any field
   with `2 ≠ 0`: TauCeti at commit `0670fb52`, `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjGenLinGroup/KleinFour.lean`,
-  `Matrix.ProjGenLinGroup.orderOf_mk_eq_two_iff_trace_eq_zero`. Read at that commit; not built.
+  `Matrix.ProjGenLinGroup.orderOf_mk_eq_two_iff_trace_eq_zero`. Read at that commit; not built. In Lean, for both orders, over any field:
+  [google-deepmind/formal-papers-2025](https://github.com/google-deepmind/formal-papers-2025) at commit `2b76adaa`,
+  `arxiv/2509.06036/Papers/arxiv_2509_06036/CyclotomicGolden.lean`. In PGL2, the square of a class is the identity iff the class is the
+  identity or its trace is `0` (`mk_sq_eq_one_iff`), and the cube of a class other than the identity is the identity iff its trace squared is
+  its determinant (`mk_cube_eq_one_iff`); `trace² / det` is defined there on PGL2 (`traceSqDivDet`). Read in part at that commit; not built.
 - The fixed points. A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, § 8 (PDF p. 26), finds the points of the line over an
   algebraic closure that some member of this group other than the identity fixes, in every characteristic: besides the corners they are
   `1/2`, `2`, `-1` and `-ω`, `-ω²` with `ω² + ω + 1 = 0` when the characteristic is not 2 or 3, `-ω` and `-ω²` when it is 2, and `-1` when it
-  is 3.
+  is 3. In Lean, over the field itself: google-deepmind/formal-papers at commit `147a587f`,
+  `PaperLib/GroupTheory/SpecialLinearTwo/Burnside.lean`, `natCard_fixedBy_eq_two_of_isSquare_discr`: when `2 ≠ 0`, a matrix of determinant
+  `1` whose trace squared minus `4` is a nonzero square fixes exactly two points of `OnePoint K`. Its statement was read; not built.
 - Mathlib: the classes `Matrix.IsParabolic`, `Matrix.IsHyperbolic` and `Matrix.IsElliptic`
   (`Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`); the fixed points in `K` as the roots of a quadratic, over any field
   (`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff`), and none for an elliptic matrix over a linearly ordered field
@@ -259,17 +265,21 @@ The values of §§ VII to X are substitutions of these maps into known results.
 - In Lean, over `ℂ`, the six maps: `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean` of
   [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology) at commit `32410dd4`. The Möbius
   maps carrying `{0, 1, ∞}` to itself are six (`zeroOneInftyStabilizer_card`), with their formulas
-  (`zeroOneInftyStabilizer_six_functions`). No trace is computed in that file. Read at that commit; not built.
+  (`zeroOneInftyStabilizer_six_functions`). No trace is computed in that file. Read at that commit; not built. The same six
+  over any commutative ring, as substitutions: `mem_anharmonicGroup_iff` in TauCeti's `LegendreLine.lean`, described in the Sources of
+  `ZeroParadox/Multihomed/CornerTwin.md`.
 
 The names of the classes depend on the author. Mathlib's rule is the sign of the discriminant, and it makes the swaps hyperbolic over a
 linearly ordered field. Three others, each applied here to the values of § VII:
 
-- Over `ℂ`, the same repository, `LowDimensionalTopology/Geometry/Mobius/Classification/SquaredTraceCriteria.lean`,
+- Over `ℂ`, shuxuezhuyi/lean-low-dimensional-topology at commit `32410dd4`,
+  `LowDimensionalTopology/Geometry/Mobius/Classification/SquaredTraceCriteria.lean`,
   `mobius_four_types_squaredTrace`: a map other than the identity is elliptic iff `trace² / det` is real, at least `0` and less than `4`. With
   the values `0` and `1`, the swaps and the turn are all elliptic there. Read at that commit; not built.
 - Over `ℝ`, [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit `147a587f`,
   `PaperLib/Geometry/Hyperbolic/NECIsometry.lean`: a matrix with negative determinant and trace `0` is a mirror reflection
-  (`mk_sq_eq_one_iff_trace_eq_zero_of_det_neg`, `necIsometryType_eq_mirrorReflection_iff`), and "hyperbolic" is kept for positive determinant.
+  (`mk_sq_eq_one_iff_trace_eq_zero_of_det_neg`, `necIsometryType_eq_mirrorReflection_iff`), and the class it names
+  hyperbolic has positive determinant.
   The swaps are mirror reflections there. Read in part at that commit; not built.
 - R. Dujardin and C. Favre, "Degenerations of SL(2,C) representations and Lyapunov exponents", arXiv:1803.07324, Proposition 2.2 (PDF p. 12), over
   a complete non-Archimedean field with a nontrivial absolute value: a map other than the identity is hyperbolic iff `|tr| > 1` for a lift

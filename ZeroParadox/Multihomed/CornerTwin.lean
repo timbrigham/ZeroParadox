@@ -389,7 +389,7 @@ theorem instance_iff_closed_two (S : Finset (OnePoint K)) :
   exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.1⟩, fun h => ⟨h.1, h.2.1, h.2.2, fun y hy => by
     rw [s1i_eq]; exact h.2.2 _ (h.2.1 _ (h.2.2 _ hy))⟩⟩
 
-/-- `Statement:` for an involution `s` of the line exchanging two corners and fixing a corner, "every set of three points that `s` carries into itself is an `Instance`" holds iff `0` and `1` are the only elements of `K`. -/
+/-- `Statement:` for any involution `s` of the line, Möbius or not, exchanging two corners and fixing a corner, "every set of three points that `s` carries into itself is an `Instance`" holds iff `0` and `1` are the only elements of `K`. -/
 theorem closed_one_iff {s : OnePoint K → OnePoint K} (hs : Function.Involutive s) {a b c : OnePoint K}
     (ha : a ∈ corners) (hb : b ∈ corners) (hc : c ∈ corners) (hab : a ≠ b) (sa : s a = b) (sc : s c = c) :
     (∀ S : Finset (OnePoint K), S.card = 3 → (∀ y ∈ S, s y ∈ S) → Instance S) ↔ ∀ x : K, x = 0 ∨ x = 1 := by
@@ -571,31 +571,54 @@ example : (∃ S : Finset (OnePoint (ZMod 3)), S.card = 3 ∧ (∀ y ∈ S, s01 
   · simpa using mt closed_s0i_iff.1 n
   · simpa using mt closed_s1i_iff.1 n
 
-/-- `Statement:` CONTROL for `closed_one_iff` without an involution fixing a corner: over `ZMod 3` there is a map of the line for which the first condition holds and the second fails. The witness runs through the four points in a cycle, so it carries no set of three points into itself. -/
-example : ∃ s : OnePoint (ZMod 3) → OnePoint (ZMod 3),
+/-- `Statement:` CONTROL for `closed_one_iff` without the fixed corner: over `ZMod 3` an involution of the line exchanging `∞` and `0` satisfies the first condition, and the second fails. It exchanges `1` and `2` as well, so it fixes no point and carries no set of three points into itself. -/
+example : ∃ s : OnePoint (ZMod 3) → OnePoint (ZMod 3), Function.Involutive s ∧ s ∞ = OnePoint.some 0 ∧
     (∀ S : Finset (OnePoint (ZMod 3)), S.card = 3 → (∀ y ∈ S, s y ∈ S) → Instance S) ∧
       ¬ ∀ x : ZMod 3, x = 0 ∨ x = 1 := by
-  refine ⟨fun | ∞ => OnePoint.some 0 | OnePoint.some x => if x = 2 then ∞ else OnePoint.some (x + 1),
-    fun S h3 h => ?_, by decide⟩
-  exfalso
-  have i0 : (∞ : OnePoint (ZMod 3)) ∈ S → OnePoint.some (0 : ZMod 3) ∈ S := fun m => h _ m
-  have i1 : OnePoint.some (0 : ZMod 3) ∈ S → OnePoint.some (1 : ZMod 3) ∈ S := fun m => h _ m
-  have i2 : OnePoint.some (1 : ZMod 3) ∈ S → OnePoint.some (2 : ZMod 3) ∈ S := fun m => h _ m
-  have i3 : OnePoint.some (2 : ZMod 3) ∈ S → (∞ : OnePoint (ZMod 3)) ∈ S := fun m => h _ m
-  have hi : (∞ : OnePoint (ZMod 3)) ∈ S := by
-    obtain ⟨y, hy⟩ := Finset.card_pos.1 (by rw [h3]; norm_num : 0 < S.card)
+  let s : OnePoint (ZMod 3) → OnePoint (ZMod 3) :=
+    fun | ∞ => OnePoint.some 0 | OnePoint.some x => if x = 0 then ∞ else OnePoint.some (-x)
+  have inv : Function.Involutive s := by
+    intro y
     induction y using OnePoint.rec with
-    | infty => exact hy
+    | infty => simp [s]
+    | coe x => by_cases hx : x = 0 <;> simp [s, hx]
+  refine ⟨s, inv, rfl, fun S h3 h => ?_, by decide⟩
+  exfalso
+  obtain ⟨y, -, hy⟩ := exists_fixed_of_odd_card (by rw [h3]; decide) h fun y _ => inv y
+  induction y using OnePoint.rec with
+  | infty => exact OnePoint.coe_ne_infty _ hy
+  | coe x =>
+    by_cases hx : x = 0
+    · simp [s, hx] at hy
+    · simp only [s, hx, ite_false, OnePoint.coe_eq_coe] at hy
+      revert x; decide
+
+/-- `Statement:` CONTROL for `closed_one_iff` without the involution: over `ZMod 3` a map of the line sending `0` to `1` and fixing `∞` satisfies the first condition, and the second fails. It sends `1` to `∞` and `2` to `0`, so the only set of three points it carries into itself is the corners. -/
+example : ∃ s : OnePoint (ZMod 3) → OnePoint (ZMod 3), s (OnePoint.some 0) = OnePoint.some 1 ∧ s ∞ = ∞ ∧
+    (∀ S : Finset (OnePoint (ZMod 3)), S.card = 3 → (∀ y ∈ S, s y ∈ S) → Instance S) ∧
+      ¬ ∀ x : ZMod 3, x = 0 ∨ x = 1 := by
+  refine ⟨fun | ∞ => ∞ | OnePoint.some x => if x = 1 then ∞ else OnePoint.some (x + 1), rfl, rfl,
+    fun S h3 h => ?_, by decide⟩
+  have i2 : OnePoint.some (2 : ZMod 3) ∈ S → OnePoint.some (0 : ZMod 3) ∈ S := fun m => h _ m
+  have i0 : OnePoint.some (0 : ZMod 3) ∈ S → OnePoint.some (1 : ZMod 3) ∈ S := fun m => h _ m
+  have i1 : OnePoint.some (1 : ZMod 3) ∈ S → (∞ : OnePoint (ZMod 3)) ∈ S := fun m => h _ m
+  have n2 : OnePoint.some (2 : ZMod 3) ∉ S := fun m => by
+    have := four_le (i1 (i0 (i2 m))) (i2 m) (i0 (i2 m)) m (OnePoint.infty_ne_coe _) (OnePoint.infty_ne_coe _)
+      (OnePoint.infty_ne_coe _) (by rw [Ne, OnePoint.coe_eq_coe]; decide) (by rw [Ne, OnePoint.coe_eq_coe]; decide)
+      (by rw [Ne, OnePoint.coe_eq_coe]; decide)
+    omega
+  have sub : S ⊆ corners := by
+    intro y hy
+    induction y using OnePoint.rec with
+    | infty => simp [corners]
     | coe x =>
       have all3 : ∀ z : ZMod 3, z = 0 ∨ z = 1 ∨ z = 2 := by decide
       rcases all3 x with rfl | rfl | rfl
-      · exact i3 (i2 (i1 hy))
-      · exact i3 (i2 hy)
-      · exact i3 hy
-  have := four_le hi (i0 hi) (i1 (i0 hi)) (i2 (i1 (i0 hi))) (OnePoint.infty_ne_coe _) (OnePoint.infty_ne_coe _)
-    (OnePoint.infty_ne_coe _) (by rw [Ne, OnePoint.coe_eq_coe]; decide) (by rw [Ne, OnePoint.coe_eq_coe]; decide)
-    (by rw [Ne, OnePoint.coe_eq_coe]; decide)
-  omega
+      · simp [corners]
+      · simp [corners]
+      · exact absurd hy n2
+  rw [Finset.eq_of_subset_of_card_le sub (by rw [h3, card_corners])]
+  exact corners_instance
 
 open Classical in
 /-- `Statement:` CONTROL: `2 = 0` in place of "only `0` and `1`" is not enough: in the field with four elements, `s01` alone is not. -/
