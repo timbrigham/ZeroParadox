@@ -81,7 +81,8 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 - Our list over `ZMod p` and a theorem in an arXiv paper do not agree, as of 2027-01-01, and the difference is not resolved. The theorem is Theorem 7.9 of
   R. W. Benim, M. Hunnell and A. K. Sutherland, "Isomorphy classes of finite order automorphisms of SL(2, k)", arXiv:1504.00036v1 (PDF pp. 12-13). It
-  counts classes of automorphisms of order `n` of SL(2, k), which are conjugations by matrices in GL(2, k) (the proof of its Lemma 3.1, PDF p. 3). For
+  counts classes of automorphisms of order `n` of SL(2, k), which are conjugations by matrices in GL(2, k) (the proof of its Lemma 3.1, PDF p. 3). Such a
+  conjugation has the same order as the Möbius map of its matrix, since each is trivial exactly when the matrix is scalar. For
   `k = ZMod p` with `p` odd, and `n > 2`, it gives some only when `n` divides `p - 1`. Our list also has `p` and the divisors of `p + 1`
   (`mobiusOrders_zmod`): at `p = 3`, the orders `3` and `4`. Theorem 6.2 of Brown and Leary (Sources) gives the same
   list as ours. We have not read the journal's version (Communications in Algebra, 2017,

@@ -120,15 +120,14 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 ## To follow up
 
-- `gauss_eight_control` and a lemma in an arXiv paper do not agree, as of 2027-01-01, and the difference is not resolved. The lemma is Lemma 6.1 of X. Faber,
-  M. Manes and B. Viray, "Computing conjugating sets and automorphism groups of rational functions", arXiv:1202.5557v2 (PDF p. 16). For two points
-  `z₁`, `z₂` that are quadratic conjugates over `F`, it says that a Möbius map over `F` of order `n` fixing exactly those two exists iff `n = 2` and the
-  characteristic is not `2`, or the `n`-th roots of unity generate the field `F(z₁, z₂)`. The
-  [authors' copy of 26 September 2014](https://math.washington.edu/~bviray/papers/FMV_AutConjAlgorithms.pdf) (PDF pp. 18-19) states it for a single
-  multiplier `ξ`, with the condition that `ξ = -1` and the characteristic is not `2`, or `ξ` is a root of unity and generates that field. In our example
-  `F` is `ℚ` with `i` adjoined, and `z₁` and `z₂` are the square roots of `i`. The primitive eighth roots of unity generate `F(z₁, z₂)`, and no map over
-  `F` has order `8`. The example follows from the criterion of Beauville and of Faber (Sources). We have not read
-  the journal's version (Journal of Algebra 423, 2015, doi:10.1016/j.jalgebra.2014.08.048), and have not raised this with the authors.
+- `gauss_eight_control` and a published lemma do not agree, as of 2027-01-01, and the difference is not resolved. The lemma is Lemma 6.1 of X. Faber,
+  M. Manes and B. Viray, "Computing conjugating sets and automorphism groups of rational functions", Journal of Algebra 423 (2015), 1161-1190,
+  doi:10.1016/j.jalgebra.2014.08.048 (p. 1184). For two points `z₁`, `z₂` that are quadratic conjugates over `F`, and a multiplier `ξ`, it says that the
+  map with fixed points `z₁`, `z₂` and multiplier `ξ` is a nontrivial Möbius map over `F` of finite order iff `ξ = -1` and the characteristic is not `2`,
+  or `ξ` is a root of unity and `F(ξ) = F(z₁)`. In our example `F` is `ℚ` with `i` adjoined, and `z₁` and `z₂` are the square roots of `i`. A primitive
+  eighth root of unity generates `F(z₁)`, and no map over `F` has order `8`. The example follows from the criterion of Beauville and of Faber (Sources).
+  The earlier arXiv:1202.5557v2 (PDF p. 16) states the lemma by order instead of multiplier, and the example does not agree with that form either. We
+  have not raised this with the authors.
 - Our list over `ZMod p` and a theorem in an arXiv paper: the section of the same name in `ZeroParadox/Multihomed/MobiusOrderPadic.md`.
 
 ## Sources
