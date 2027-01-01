@@ -1,4 +1,4 @@
--- finite orders of Möbius maps over a field `K`: for `n ≥ 2` with `n ≠ 0` in `K`, a matrix has order exactly `n` as a map of `OnePoint K` iff its trace squared over its determinant is `2 + z + z⁻¹` for a primitive `n`-th root of unity `z` in the algebraic closure, and some matrix has order `n` iff `z + z⁻¹` is in `K`; the orders are `1, 2, 3, 4, 6` over `ℚ` and over `ℚ_[2]`, and every positive `n` over `ℝ` and `ℂ`; in characteristic `p` the only order divisible by `p` is `p`; controls.
+-- finite orders of Möbius maps over a field `K`: for `n ≥ 2` with `n ≠ 0` in `K`, a matrix has order exactly `n` as a map of `OnePoint K` iff its trace squared over its determinant is `2 + z + z⁻¹` for a primitive `n`-th root of unity `z` in the algebraic closure, and some matrix has order `n` iff `z + z⁻¹` is in `K`; the orders are `1, 2, 3, 4, 6` over `ℚ` and over `ℚ_[2]`, and every positive `n` over `ℝ` and `ℂ`; in characteristic `p` the only finite order divisible by `p` is `p`; controls.
 import ZeroParadox.Multihomed.CornerCentralizer
 import ZeroParadox.Multihomed.TurnOrder
 import Mathlib.Algebra.QuadraticAlgebra.Basic
@@ -899,13 +899,64 @@ example : ∃ s : AlgebraicClosure Gauss, s ^ 2 = algebraMap Gauss _ gaussI ∧ 
   obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap Gauss (AlgebraicClosure Gauss) gaussI) two_pos
   exact ⟨s, hs, primitive_eight gaussI_sq two_ne_zero hs⟩
 
-/-- `Statement:` CONTROL: no Möbius map over `ZMod 3` has order `8`. -/
+/-- `Statement:` `3` is not a square in `Gauss`. -/
+theorem three_not_sq_gauss (x : Gauss) : x ^ 2 ≠ 3 := by
+  intro h
+  have a := congrArg QuadraticAlgebra.re h
+  have b := congrArg QuadraticAlgebra.im h
+  have r2 : QuadraticAlgebra.re (3 : Gauss) = 3 := rfl
+  have i2 : QuadraticAlgebra.im (3 : Gauss) = 0 := rfl
+  simp only [sq, QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul, r2, i2] at a b
+  have c : x.re * x.im = 0 := by linear_combination b / 2
+  rcases mul_eq_zero.1 c with c | c
+  · rw [c] at a; nlinarith [sq_nonneg x.im]
+  · have h2 : ¬ IsSquare (3 : ℚ) := by norm_num
+    exact h2 ⟨x.re, by rw [c] at a; linear_combination -a⟩
+
+open IntermediateField in
+/-- `Statement:` CONTROL: over `Gauss`, order `3` occurs and order `12` does not, though a primitive cube root and a primitive twelfth root of unity in an extension `L` generate the same field. -/
+theorem gauss_three_twelve_control {L : Type*} [Field L] [Algebra Gauss L] {w z : L}
+    (hw : IsPrimitiveRoot w 3) (hz : IsPrimitiveRoot z 12) :
+    3 ∈ mobiusOrders Gauss ∧ 12 ∉ mobiusOrders Gauss ∧ adjoin Gauss {w} = adjoin Gauss {z} := by
+  refine ⟨three_mem_mobiusOrders, fun h => ?_, ?_⟩
+  · obtain ⟨x, hx⟩ := (twelve_mem_iff two_ne_zero three_ne_zero).1 h
+    exact three_not_sq_gauss x hx
+  have h6 := half_pow (m := 6) (by norm_num) hz
+  have hi : algebraMap Gauss L gaussI ^ 2 = -1 := by rw [← map_pow, gaussI_sq, map_neg, map_one]
+  have h3 : z ^ 3 = algebraMap Gauss L gaussI ∨ z ^ 3 = -algebraMap Gauss L gaussI :=
+    sq_eq_sq_iff_eq_or_eq_neg.1 (by rw [hi, ← h6]; ring)
+  have h4 : IsPrimitiveRoot (z ^ 4) 3 := hz.pow (by norm_num) (by norm_num)
+  have : NeZero 3 := ⟨by norm_num⟩
+  have hm : ∀ S : IntermediateField Gauss L, z ^ 3 ∈ S := fun S => by
+    rcases h3 with h | h <;> rw [h]
+    · exact S.algebraMap_mem _
+    · exact neg_mem (S.algebraMap_mem _)
+  apply le_antisymm
+  · rw [adjoin_simple_le_iff]
+    obtain ⟨k, -, e⟩ := h4.eq_pow_of_pow_eq_one hw.pow_eq_one
+    rw [← e]; exact pow_mem (pow_mem (mem_adjoin_simple_self _ _) _) _
+  · rw [adjoin_simple_le_iff]
+    obtain ⟨k, -, e⟩ := hw.eq_pow_of_pow_eq_one h4.pow_eq_one
+    have hz0 := hz.ne_zero (by norm_num)
+    have : z = z ^ 4 * (z ^ 3)⁻¹ := by field_simp
+    rw [this, ← e]
+    exact mul_mem (pow_mem (mem_adjoin_simple_self _ _) _) (inv_mem (hm _))
+
+/-- `Statement:` such roots exist in `AlgebraicClosure Gauss`. -/
+example : ∃ w z : AlgebraicClosure Gauss, IsPrimitiveRoot w 3 ∧ IsPrimitiveRoot z 12 := by
+  have : NeZero ((3 : ℕ) : AlgebraicClosure Gauss) := ⟨by norm_num⟩
+  have : NeZero ((12 : ℕ) : AlgebraicClosure Gauss) := ⟨by norm_num⟩
+  obtain ⟨w, hw⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure Gauss) 3
+  obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure Gauss) 12
+  exact ⟨w, z, hw, hz⟩
+
+/-- `Statement:` CONTROL for `mem_mobiusOrders_iff`: no Möbius map over `ZMod 3` has order `8`. -/
 theorem eight_not_mem_zmod3 : 8 ∉ mobiusOrders (ZMod 3) := fun h =>
   absurd ((eight_mem_iff (by decide)).1 h) (by decide)
 
 end Gauss
 
-/-! ## § X. CONTROLS: what fails when a hypothesis is dropped -/
+/-! ## § X. CONTROLS: what fails when a hypothesis is dropped, and converses that fail -/
 
 section Controls
 variable {K : Type*} [Field K] [DecidableEq K]
@@ -1014,6 +1065,9 @@ example : 3 ∈ mobiusOrders ℚ_[2] ∧ 4 ∈ mobiusOrders ℚ_[2] := by rw [mo
 
 /-- `Statement:` CONTROL for `torsionOrders_subset`: the inclusion can be strict, since `3` occurs over `ℝ` and no real number has order `3`. -/
 example : 3 ∈ mobiusOrders ℝ ∧ 3 ∉ torsionOrders ℝ := by rw [mobiusOrders_real, torsionOrders_real]; simp
+
+/-- `Statement:` over `ℂ` the inclusion `torsionOrders_subset` is an equality. -/
+example : torsionOrders ℂ = mobiusOrders ℂ := by rw [torsionOrders_complex, mobiusOrders_complex]
 
 /-- `Statement:` CONTROL for `primitive_eight` without `2 ≠ 0`: in `ZMod 2`, `1 ^ 2 = -1`, and `1` is not a primitive eighth root of unity. -/
 example : (1 : ZMod 2) ^ 2 = -1 ∧ ¬ IsPrimitiveRoot (1 : ZMod 2) 8 :=
@@ -1127,5 +1181,7 @@ open ZeroParadox.MobiusOrder
 #print axioms gaussI_ne_zero
 #print axioms eight_not_mem_gauss
 #print axioms gauss_eight_control
+#print axioms three_not_sq_gauss
+#print axioms gauss_three_twelve_control
 #print axioms eight_not_mem_zmod3
 end PurityCheck

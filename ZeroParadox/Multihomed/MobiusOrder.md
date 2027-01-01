@@ -14,8 +14,9 @@ The answers, each proved in the Lean file:
 | `ℝ` | every positive `n` (`mobiusOrders_real`) |
 | `ℂ` | every positive `n` (`mobiusOrders_complex`) |
 
-The test by trace, the criterion for which orders occur, the list over `ℚ` and the statement in characteristic `p` are known results
-(Sources), and no novelty is claimed for them. The list over `ℚ_[2]` follows from the criterion.
+The test by trace, the criterion for which orders occur, the lists over `ℚ` and `ℝ` and the statement in characteristic `p` are known
+results (Sources), and no novelty is claimed for them. The list over `ℂ` is immediate, since `ℂ` has a root of unity of every order. The list
+over `ℚ_[2]` follows from the criterion.
 
 ## What is proved
 
@@ -29,7 +30,8 @@ are the order of some matrix; such an `n` "occurs" over `K`.
   (`mapOrder_of_ne`). With one repeated eigenvalue, and the map not the identity, the order is the characteristic of `K`, and in
   characteristic `0` it is infinite (`mapOrder_of_eq`).
 - § III, over any field, for `n ≥ 2` with `n ≠ 0` in `K`. The order is exactly `n` iff `trace² / det = 2 + z + z⁻¹` for some primitive `n`-th
-  root of unity `z` in the algebraic closure (`mapOrder_eq_iff`). The "if" half holds without `n ≠ 0` (`mapOrder_of_primitiveRoot`).
+  root of unity `z` in the algebraic closure (`mapOrder_eq_iff`). The "if" half holds with `z` in any extension of
+  `K` (`mapOrder_of_primitiveRoot`).
 - §§ IV and V. For small orders the value does not depend on the choice of `z`:
 
   | order | test | fields | Lean |
@@ -64,10 +66,11 @@ are the order of some matrix; such an `n` "occurs" over `K`.
 `Statement:` CARRIER. Which orders occur depends on the field: `1, 2, 3, 4, 6` over `ℚ_[2]` (`mobiusOrders_q2`), every positive `n` over `ℝ`
 (`mobiusOrders_real`).
 
-`Statement:` CARRIER. The elements of the field and the maps of its line give different lists. The elements of finite order in `ℚ_[2]`, and
+`Statement:` CARRIER. Over `ℚ_[2]` and over `ℝ`, the elements of the field and the maps of its line give different lists. The elements of
+finite order in `ℚ_[2]`, and
 those in `ℝ`, have orders `1` and `2` only (`torsionOrders_q2`, `torsionOrders_real` in `ZeroParadox/Multihomed/TurnOrder.lean`). Counted by
 elements the two fields agree, and counted by Möbius maps they do not. Every order of an element is the order of a map
-(`torsionOrders_subset`).
+(`torsionOrders_subset`). Over `ℂ` the two lists are the same, every positive `n` (an `example` in § X).
 
 `Statement:` INVARIANT. Running a map backwards keeps its order (Mathlib's `orderOf_inv`).
 
@@ -87,11 +90,14 @@ Those without a name are `example`s in § X, each named there for the theorem it
   `12` does not occur.
 - Finite order, for `mapOrder_eq_char`: over the rational functions in `X` with coefficients in `ZMod p`, `x ↦ X · x` has infinite order.
 - The inclusions can be strict: `5` occurs over `ℝ` and not over `ℚ`, and `3` occurs over `ℝ` and is not the order of a real number.
-- The field of the root of unity does not decide whether an order occurs (`gauss_eight_control`). Take `ℚ` with a square root `i` of `-1` adjoined. The map
+- The field of the root of unity does not decide whether an order occurs (`gauss_three_twelve_control`). Take `ℚ` with a square root `i` of
+  `-1` adjoined. In an extension, a primitive cube root and a primitive twelfth root of unity generate the same field. Order `3` occurs and
+  order `12` does not, because `3` is not a square in the smaller field (`three_not_sq_gauss`).
+- Nor is it enough that the field of the root of unity is the field of two fixed points (`gauss_eight_control`). Over the same field, the map
   `x ↦ i / x` has order 2, and in an extension holding a square root `s` of `i` it fixes exactly `s` and `-s`. There, every primitive eighth root of
   unity generates the same field as `s` and `-s`. No Möbius map over the smaller field has order `8` (`eight_not_mem_gauss`), because `2` is not a
-  square in it (`two_not_sq_gauss`). Having the field of the root of unity as the field of two fixed points is therefore not enough for
-  the order to occur: the criterion asks for `z + z⁻¹` in `K`.
+  square in it (`two_not_sq_gauss`). The criterion asks for `z + z⁻¹` in `K`.
+- `mem_mobiusOrders_iff` over a finite field: no map over `ZMod 3` has order `8` (`eight_not_mem_zmod3`).
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -100,7 +106,9 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - `mapOrder_eq_iff` without `n ≠ 0` in `K`: the step that says the two eigenvalues are different. With a repeated one the order is the
   characteristic (`mapOrder_of_eq`), which is `0` in `K`.
 - `mapOrder_eq_char` without finite order: the order is recorded as `0`, which every `p` divides.
-- `not_mem_mobiusOrders_q2` without "prime to `6`": `3` and `4` occur over `ℚ_[2]`.
+- `not_mem_mobiusOrders_q2` without "prime to `3`": the step that says `z³` is again a primitive `n`-th root of unity. Without "odd": the step
+  that pairs the powers of `z³` other than `1` with their inverses, which needs `n = 2m + 1`. Both hypotheses are needed: `3` and `4` occur
+  over `ℚ_[2]`.
 
 ## Not proved here
 
@@ -123,10 +131,12 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - In Lean, over any field, for every `n ≥ 3`: M. Hua,
   [Commutator-IO/GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) at commit `a61c83f5`,
   `Grothendieck/Geometry/Folder85Order.lean`, `exactOrder_iff_of_field`. That file attributes the
-  proposition to A. Grothendieck's folder 85, page 29, and adds the hypothesis `n ≠ 0`. With `a = trace² / det - 2` and `a ≠ 2`, `a ≠ -2`, a matrix has order exactly `n` in PGL2 iff `n ≠ 0` in the field
-  and `a` is a root of the minimal polynomial over `ℤ` of `2 cos(2π/n)`. `exactOrder_everywhere_iff` is a form over any commutative ring. Read at
+  proposition to A. Grothendieck's folder 85, page 29, and the condition that `n` is invertible to the modern reading of that folder. With
+  `a = trace² / det - 2` and `a ≠ 2`, `a ≠ -2`, a matrix has order exactly `n` in PGL2 iff `n ≠ 0` in the field and `a` is a root of the
+  minimal polynomial over `ℤ` of `2 cos(2π/n)`. `exactOrder_everywhere_iff` is a form over any commutative ring. Read at
   that commit; not built. `mapOrder_eq_iff` states the value through `z + z⁻¹` instead and includes `n = 2`.
-- In Lean, the order from eigenvalues, over any commutative ring: TauCeti at commit `0670fb52`,
+- In Lean, the order from eigenvalues, over any commutative ring:
+  [TauCeti](https://github.com/TauCetiProject/TauCeti) at commit `0670fb52`,
   `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjGenLinGroup/OrderOf.lean`, `Matrix.ProjGenLinGroup.orderOf_mk_of_conj_eq_diagonal`: a matrix
   conjugate to a diagonal one has, in PGL2, the order of the ratio of the diagonal entries. Read at that commit; not built.
 - Orders 2 and 3 by trace: the Sources of `ZeroParadox/Multihomed/CornerCentralizer.md`.
@@ -137,16 +147,25 @@ Searched 2027-01-01. A null result says nothing about what exists.
   that `ζ + ζ⁻¹` is in the field. He calls it classical.
 - X. Faber, "Finite p-irregular subgroups of PGL2(k)", La Matematica 2 (2023), arXiv:1112.1999v4, Theorem 7.1 (PDF p. 22): the same criterion for
   cyclic subgroups of order prime to the characteristic. The matrix `[[x + 1, -1], [1, 1]]` of `sumMat` is the one used in both proofs.
-- Over `ℚ`. D. Zaitsev, arXiv:2602.06162, Corollary 2.21 (PDF p. 5), lists all the finite subgroups of PGL2(ℚ); the cyclic ones have order at
-  most 4, or 6. A. M. Uludag, arXiv:1605.07726, § 4 (PDF p. 5), states that the finite orders there are 2, 3, 4 and 6, crediting a 2004
+- Over `ℚ`. R. W. Benim, M. Hunnell and A. K. Sutherland, "Isomorphy classes of finite order automorphisms of SL(2, k)",
+  arXiv:1504.00036v1, Theorem 7.7 (PDF p. 12): the finite orders of automorphisms of SL(2, ℚ) are 1, 2, 3, 4 and 6. A. V. Zaitsev, "Finite
+  subgroups of Cremona group of rank 3 over the field of rational numbers", arXiv:2602.06162v1, Corollary 2.21 (PDF p. 5), lists all the
+  finite subgroups of PGL2(ℚ); the cyclic ones have order at most 4, or 6. A. M. Uludag, "A presentation of PGL(2,Q)", arXiv:1605.07726v1, §
+  4 (PDF p. 5), states that the finite orders there are 2, 3, 4 and 6, crediting a 2004
   paper of G. Dresden that we have not read, and that PGL2(ℝ) has elements of every order.
+- Over `ℚ`, in Lean: [Timeroot/InverseGaloisProblem](https://github.com/Timeroot/InverseGaloisProblem) at commit `973f72c1`,
+  `InverseGalois/Rigidity/RET/MobiusFinite.lean`, uses substitutions of `ℚ(u)` of orders 4 and 6 (`orderOf_squareRot`, `orderOf_hexRot`) to
+  realize cyclic groups. That no orders but 1, 2, 3, 4 and 6 occur is said there in prose. Read at that commit; not built.
 - Over `ℚ_[2]`, not located as of 2027-01-01: the list of orders, on paper or in a proof assistant. It is a short consequence of the criterion
-  above.
+  above. Nearest: S. Cantat and S. U. Jang, "Orbits of automorphism groups of affine surfaces over p-adic fields", arXiv:2410.08579v1 (PDF
+  p. 20), who read finite order in PGL2 off `trace² / det - 2` over a finite extension of `ℚ_[p]` and conclude that the orders are bounded.
 
 ### Characteristic `p`
 
 - H. Chu, S.-J. Hu, M. Kang and J. Zhang, "Groups with essential dimension one", arXiv:math/0611917v1, Lemma 2.3 (PDF p. 5), over any field of
   characteristic `p`: a finite order in PGL2 is prime to `p` or equal to `p`.
+- In Lean, for `p = 2`: TauCeti at commit `0670fb52`, `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjGenLinGroup/CharTwo.lean`,
+  `Matrix.ProjGenLinGroup.sq_eq_one_of_pow_two_pow_eq_one`: an element of 2-power order has order at most 2. Read at that commit; not built.
 - In Lean, for odd `p`: [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean) at commit `4b4f49a4`,
   `MathlibExt/GroupTheory/DicksonPGL2Wild.lean`, `orderOf_eq_char_of_char_dvd`. Read at that commit; not built.
 

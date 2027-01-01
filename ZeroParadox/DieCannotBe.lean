@@ -5997,5 +5997,6 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.MobiusOrder.mobiusOrders_real -- Statement: over `ℝ` every positive `n` is the order of a Möbius map, and over `ℂ` too (`mobiusOrders_complex`)
 #check @ZeroParadox.MobiusOrder.mapOrder_eq_char -- Statement: in prime characteristic `p`, a finite order divisible by `p` is `p`, and `x ↦ x + 1` has it (`mapOrder_shift`)
 #check @ZeroParadox.MobiusOrder.gauss_eight_control -- Statement: CONTROL: over `ℚ` with `i` adjoined no Möbius map has order `8`, though `x ↦ i / x` fixes exactly the two square roots of `i` in an extension holding them, and every primitive eighth root of unity there generates the same field as those two; none over `ZMod 3` either (`eight_not_mem_zmod3`)
+#check @ZeroParadox.MobiusOrder.gauss_three_twelve_control -- Statement: CONTROL: over `ℚ` with `i` adjoined, order `3` occurs and order `12` does not, though a primitive cube root and a primitive twelfth root of unity in an extension generate the same field
 
 end DieCannotBeIndex
