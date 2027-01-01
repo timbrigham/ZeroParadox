@@ -14,13 +14,14 @@ prime `p`: `ZMod p`, with `p` elements, and `ℚ_[p]`, the `p`-adic numbers.
 
 At `p = 7` the lists are `1, 2, 3, 4, 6, 7, 8` over `ZMod 7` and `1, 2, 3, 4, 6, 8` over `ℚ_[7]` (`mobiusOrders_seven`).
 
-No novelty is claimed for any of these lists. The one over `ZMod p` is published for every finite field, and the one over `ℚ_[p]` is published
-for the smaller group PSL2, where it is called well known (Sources).
+No novelty is claimed for any of these lists. The one over `ZMod p` is published for every finite field. Over `ℚ_[p]`, what is published is the
+corresponding list for the smaller group PSL2, a different list, which is called well known there (Sources).
 
 ## What is proved
 
 Throughout, `p` is prime. By the criterion of `MobiusOrder.lean` (`mem_mobiusOrders_iff`), when `n ≠ 0` in `K`, `n` occurs over `K` iff
-`z + z⁻¹` is in `K` for some primitive `n`-th root of unity `z` in the algebraic closure. Everything below decides when that sum is in `K`.
+`z + z⁻¹` is in `K` for some primitive `n`-th root of unity `z` in the algebraic closure. The multiples of `p` over `ZMod p`, where `n = 0` in `K`, are
+settled without that sum (`char_mem_mobiusOrders` and `not_mem_of_char`, in `MobiusOrder.lean`).
 
 - §§ I and II, over `ZMod p`. In characteristic `p`, for `w ≠ 0`, the `p`-th power fixes `w + w⁻¹` iff `w ^ (p - 1) = 1` or `w ^ (p + 1) = 1`
   (`sum_pow_char_iff`). So for `n` not divisible by `p`, `n` occurs iff it divides `p - 1` or `p + 1` (`mem_mobiusOrders_zmod_iff`). Of the
@@ -65,9 +66,9 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 - `mem_mobiusOrders_padic_iff` without "`p` does not divide `n`": the step that says the image of `z` in characteristic `p` is still a primitive
   `n`-th root of unity. When `p` divides `n` there is none in characteristic `p`.
-- `self_mem_padic_iff` at `p = 2` and `p = 3`: the count that rules out order `p`. For `z` a primitive `p`-th root of unity, each of the `p - 1`
-  numbers `(1 - z ^ j)(1 - z ^ (-j))` is divisible by `p`, and their product is `p ^ 2`, so `p - 1 ≤ 2`. At `2` and `3` that is no contradiction, and
-  order `p` does occur.
+- `mobiusOrders_padic` without `p ≥ 5`: the step that rules out order `p` (`self_mem_padic_iff`). If order `p` occurs over `ℚ_[p]`, some primitive
+  `p`-th root of unity `z` has `z + z⁻¹` in `ℚ_[p]`. For that `z`, each of the `p - 1` numbers `(1 - z ^ j)(1 - z ^ (-j))`, `0 < j < p`, is `p`
+  times an element of `ℤ_[p]`, and their product is `p ^ 2`, so `p - 1 ≤ 2`. At `2` and `3` that is no contradiction, and order `p` does occur.
 
 ## Not proved here
 
@@ -85,10 +86,16 @@ Searched 2027-01-01. A null result says nothing about what exists.
   `q` elements, `q` a power of `p`: the orders of elements of PGL(2, q) are `p` and every factor of `q - 1` and of `q + 1`.
 - A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, Proposition 11.1 (PDF p. 33): an order greater than `1` is `p`, or divides
   `q - 1`, or divides `q + 1`, according to the fixed points.
+- M. Manes and B. Thompson, "Periodic points in towers of finite fields for polynomials associated to algebraic groups", arXiv:1301.6158v1,
+  Lemma 5.4 (PDF pp. 12-13): for nonzero `ζ` in the algebraic closure of the field with `p ^ n` elements, `ζ + ζ⁻¹` is in that field iff `ζ` is, or
+  `ζ ^ (p ^ n + 1) = 1`. Lemma 5.2 (PDF p. 12) is the factorization behind it. At `n = 1` this is the step of `sum_pow_char_iff`.
 - In Lean, the upper bound over every finite field:
   [isadofschi/casacuberta-dicks](https://github.com/isadofschi/casacuberta-dicks) at commit `3d7f9b34`,
   `casacuberta-dicks-compact/CDCompact/FiniteSimpleGroups/PGL2/Orders.lean`, `PGLTwo.orderOf_dvd_PGL`: an order divides `p`, `q - 1` or `q + 1`. That
   each divisor occurs is not stated in that file. Read at that commit; not built.
+- In Lean, the whole list at `p = 7`: [google-deepmind/formal-papers-2024](https://github.com/google-deepmind/formal-papers-2024) at commit
+  `386f845d`, `arxiv/2408.07732/Papers/arxiv_2408_07732/S7PGL27.lean`. The private lemma `s7_orderType_eq_tableOrderS7` counts the elements of each
+  order in PGL(2, `ZMod 7`); the orders with a nonzero count are 1, 2, 3, 4, 6, 7 and 8. Read at that commit; not built.
 
 ### Over `ℚ_[p]`
 
@@ -96,20 +103,25 @@ Searched 2027-01-01. A null result says nothing about what exists.
   Proposition 3.3 (PDF p. 6), for PSL2 in place of PGL2: the nontrivial finite subgroups of
   PSL2(`ℚ_[p]`), which they call a well-known classification. For `p ≥ 5` the cyclic ones have the orders `n > 1` with `p ≡ ±1` modulo `2n`, and for
   `p = 2` and `p = 3` the orders `2` and `3`. Theorem A' (PDF pp. 11-12) says that each case occurs. Version 3 of the paper does not
-  contain this list.
+  contain this list. Its Proposition 3.5 (PDF p. 6) bounds the orders in PSL2(K), for `K` of characteristic `0` with residue field of `q`
+  elements: the part of a finite order prime to `p` divides `q + 1` or `q - 1`.
 - The list for PSL2 does not contain the one for PGL2: at `p = 5`, orders `4` and `6` occur in PGL2 and not in PSL2.
 - The list for PGL2(`ℚ_[p]`): not located as of 2027-01-01.
 - S. Cantat and S. U. Jang, "Orbits of automorphism groups of affine surfaces over p-adic fields", arXiv:2410.08579v1 (PDF p. 20), read finite order
   in PGL2 off `trace² / det - 2` over a finite extension of `ℚ_[p]` and conclude that the orders are bounded.
+- A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic homographic dynamical systems", arXiv:1305.0762v2 (PDF p. 19): when the
+  fixed points of a Möbius map over `ℚ_[p]` are outside `ℚ_[p]` and its multiplier is a root of unity of order `ℓ`, every point has period `ℓ`. Which
+  `ℓ` occur is not stated on that page.
 
 The criterion itself, and the lists over `ℚ`, `ℚ_[2]`, `ℝ` and `ℂ`: the Sources of `ZeroParadox/Multihomed/MobiusOrder.md`.
 
 ### How the search was run
 
-Also not located as of 2027-01-01: either list, complete, in a proof assistant.
+Also not located as of 2027-01-01: either list, for every prime `p`, in a proof assistant.
 
 Searched as follows: our corpus; the pinned Mathlib, by text and with `exact?`; the local papers library; theoremsearch, informal and formal
 phrasings; GitHub code search for Lean, Rocq, Isabelle and Agda; the pinned public repositories; GigaLean, by fragments of declaration names;
 Metamath's `set.mm`; Reservoir, by package name and description; LeanExplore, on a local copy with data of 2026-07-14; the open web; and the
-citation lists of Conder and Schillewaert, Beauville, van der Put and Voskuil, and Cantat and Jang, by title. Five outside repositories were
-downloaded and searched by text; the others with possible matches were not.
+citation lists, by title, of Conder and Schillewaert, of Beauville, of Cantat and Jang, and of M. van der Put and H. H. Voskuil, "Discontinuous
+subgroups of PGL2(K)", J. Algebra 271 (2004), which we have not read. Five outside repositories were downloaded and searched by text; the
+others with possible matches were not.

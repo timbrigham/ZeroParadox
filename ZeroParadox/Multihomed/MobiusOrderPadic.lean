@@ -1,4 +1,4 @@
--- finite orders of Möbius maps over `ZMod p` and over `ℚ_[p]`, `p` prime: over `ZMod p`, exactly `p` and the divisors of `p - 1` and of `p + 1`; over `ℚ_[p]`, an `n` not divisible by `p` occurs iff it divides `p - 1` or `p + 1`, and `p` itself occurs iff `p < 5`; so the list over `ℚ_[p]` is those divisors for `p ≥ 5`, and `1, 2, 3, 4, 6` over `ℚ_[3]`; controls.
+-- finite orders of Möbius maps over `ZMod p` and over `ℚ_[p]`, `p` prime: over `ZMod p`, exactly `p` and the divisors of `p - 1` and of `p + 1`; over `ℚ_[p]`, an `n` not divisible by `p` occurs iff it divides `p - 1` or `p + 1`, and `p` itself occurs iff `p < 5`; so for `p ≥ 5` the list over `ℚ_[p]` is those divisors. Over `ℚ_[3]` the list is `1, 2, 3, 4, 6`, where `9` and `12` are ruled out separately. Controls.
 import ZeroParadox.Multihomed.MobiusOrder
 import Mathlib.Algebra.Polynomial.Identities
 import Mathlib.FieldTheory.Finite.Basic
