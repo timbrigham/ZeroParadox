@@ -301,6 +301,12 @@ theorem centralizer_iff (h3 : (3 : K) ≠ 0) (g : GL (Fin 2) K) :
         fun y => by rw [hh, hh]; exact halfTurn_s0i h3 y,
         fun y => by rw [hh, hh]; exact halfTurn_s1i h3 y⟩
 
+/-- `Statement:` the same with two swaps in place of three: commuting with `s01` and `s0i` is enough. -/
+theorem centralizer_iff_two (h3 : (3 : K) ≠ 0) (g : GL (Fin 2) K) :
+    ((∀ y : OnePoint K, g • s01 y = s01 (g • y)) ∧ (∀ y : OnePoint K, g • s0i y = s0i (g • y))) ↔
+      ((∀ y : OnePoint K, g • y = y) ∨ (∀ y : OnePoint K, g • y = halfTurn h3 • y)) :=
+  (commutes_iff_two (fun y => g • y)).symm.trans (centralizer_iff h3 g)
+
 /-- `Statement:` over a field with `3 = 0`: a Möbius map commutes with `s01`, `s0i` and `s1i` iff it
 acts as the identity. -/
 theorem centralizer_iff_char_three (h3 : (3 : K) = 0) (g : GL (Fin 2) K) :
@@ -637,6 +643,7 @@ open ZeroParadox.CornerCentralizer
 #print axioms halfTurn_s0i
 #print axioms halfTurn_s1i
 #print axioms centralizer_iff
+#print axioms centralizer_iff_two
 #print axioms centralizer_iff_char_three
 #print axioms halfTurn_infty
 #print axioms halfTurn_trivial_iff

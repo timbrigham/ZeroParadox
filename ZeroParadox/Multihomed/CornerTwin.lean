@@ -307,16 +307,15 @@ theorem exactly_one_char_three (h3 : (3 : K) = 0) (S : Finset (OnePoint K)) :
   · rintro rfl; exact corners_instance
 
 omit [Field K] [DecidableEq K] in
-/-- `Statement:` an involution carrying a finite set of odd size into itself fixes a point of it, on any type; from `Equiv.Perm.exists_fixed_point_of_prime` at `p = 2`, `n = 1`, applied to the restriction to the set. -/
+/-- `Statement:` a map carrying a finite set of odd size into itself, and undoing itself on that set, fixes a point of it, on any type; from `Equiv.Perm.exists_fixed_point_of_prime` at `p = 2`, `n = 1`, applied to the restriction to the set. -/
 theorem exists_fixed_of_odd_card {α : Type*} {S : Finset α} {s : α → α}
-    (hodd : Odd S.card) (hc : ∀ y ∈ S, s y ∈ S) (hs : Function.Involutive s) :
+    (hodd : Odd S.card) (hc : ∀ y ∈ S, s y ∈ S) (hs : ∀ y ∈ S, s (s y) = y) :
     ∃ y ∈ S, s y = y := by
-  let σ : Equiv.Perm {x // x ∈ S} :=
-    (Function.Involutive.toPerm s hs).subtypePerm fun x =>
-      ⟨fun h => by simpa [hs x] using hc _ h, hc x⟩
-  have h2 : σ ^ 2 ^ 1 = 1 := by
+  have hi : Function.Involutive (fun x : {x // x ∈ S} => (⟨s x.1, hc _ x.2⟩ : {x // x ∈ S})) :=
+    fun x => Subtype.ext (hs x.1 x.2)
+  have h2 : hi.toPerm ^ 2 ^ 1 = 1 := by
     rw [pow_one, pow_two]
-    exact Equiv.ext fun x => Subtype.ext (hs x.1)
+    exact Equiv.ext hi
   obtain ⟨⟨y, hy⟩, e⟩ := Equiv.Perm.exists_fixed_point_of_prime (p := 2) (n := 1)
     (by rw [Fintype.card_coe]; exact fun h => (Nat.not_even_iff_odd.mpr hodd) (even_iff_two_dvd.mpr h)) h2
   exact ⟨y, hy, congrArg Subtype.val e⟩
@@ -359,8 +358,36 @@ theorem instance_iff_closed (S : Finset (OnePoint K)) :
     Instance S ↔ S.card = 3 ∧ (∀ y ∈ S, s01 y ∈ S) ∧ (∀ y ∈ S, s0i y ∈ S) ∧ (∀ y ∈ S, s1i y ∈ S) := by
   refine ⟨fun h => ⟨h.three, h.c01, h.c0i, h.c1i⟩, fun ⟨h3, h1, h2, h4⟩ => ?_⟩
   have hodd : Odd S.card := by rw [h3]; decide
-  exact ⟨h3, h1, h2, h4, exists_fixed_of_odd_card hodd h1 s01_involutive,
-    exists_fixed_of_odd_card hodd h2 s0i_involutive, exists_fixed_of_odd_card hodd h4 s1i_involutive⟩
+  exact ⟨h3, h1, h2, h4, exists_fixed_of_odd_card hodd h1 fun y _ => s01_involutive y,
+    exists_fixed_of_odd_card hodd h2 fun y _ => s0i_involutive y,
+    exists_fixed_of_odd_card hodd h4 fun y _ => s1i_involutive y⟩
+
+/-- `Statement:` the third swap is made of the other two, in every field: `s1i` is `s0i`, then `s01`, then `s0i`. -/
+theorem s1i_eq (y : OnePoint K) : s1i y = s0i (s01 (s0i y)) := by
+  induction y using OnePoint.rec with
+  | infty => simp [s1i, s0i, s01]
+  | coe x =>
+    by_cases h0 : x = 0
+    · subst h0; simp [s1i, s0i, s01]
+    · by_cases h1 : x = 1
+      · subst h1; simp [s1i, s0i, s01]
+      · have d : x - 1 ≠ 0 := sub_ne_zero.2 h1
+        have e : 1 - x⁻¹ = (x - 1) / x := by field_simp
+        have n : (x - 1) / x ≠ 0 := div_ne_zero d h0
+        simp [s1i, s0i, s01, h0, h1, e, n]
+
+/-- `Statement:` a map of the projective line to itself, of any kind, commutes with the three swaps exactly when it commutes with `s01` and `s0i`. -/
+theorem commutes_iff_two (f : OnePoint K → OnePoint K) :
+    ((∀ y, f (s01 y) = s01 (f y)) ∧ (∀ y, f (s0i y) = s0i (f y)) ∧ (∀ y, f (s1i y) = s1i (f y))) ↔
+      (∀ y, f (s01 y) = s01 (f y)) ∧ (∀ y, f (s0i y) = s0i (f y)) :=
+  ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, fun y => by rw [s1i_eq, h.2, h.1, h.2, ← s1i_eq]⟩⟩
+
+/-- `Statement:` a set is an instance exactly when it has three points and `s01` and `s0i` carry it into itself, in every field. -/
+theorem instance_iff_closed_two (S : Finset (OnePoint K)) :
+    Instance S ↔ S.card = 3 ∧ (∀ y ∈ S, s01 y ∈ S) ∧ (∀ y ∈ S, s0i y ∈ S) := by
+  rw [instance_iff_closed]
+  exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.1⟩, fun h => ⟨h.1, h.2.1, h.2.2, fun y hy => by
+    rw [s1i_eq]; exact h.2.2 _ (h.2.1 _ (h.2.2 _ hy))⟩⟩
 
 end Field
 
@@ -436,6 +463,41 @@ example : (∀ y ∈ ({OnePoint.some 0, OnePoint.some 1} : Finset (OnePoint ℚ)
   · rintro ⟨y, hy, e⟩
     simp only [Finset.mem_insert, Finset.mem_singleton] at hy
     rcases hy with rfl | rfl <;> simp [s01] at e
+
+/-- `Statement:` CONTROL for `exists_fixed_of_odd_card`: undoing itself on the set is strictly weaker than being an involution. The
+constant map `0` undoes itself on `{0}` and is not an involution of `ℕ`. -/
+example : (∀ y ∈ ({0} : Finset ℕ), (fun _ : ℕ => 0) ((fun _ : ℕ => 0) y) = y) ∧
+    ¬ Function.Involutive (fun _ : ℕ => 0) :=
+  ⟨by simp, fun h => by simpa using h 1⟩
+
+/-- `Statement:` CONTROL for `instance_iff_closed_two`: closure under `s01` alone is not enough. The set of `control` has three points, is
+carried into itself by `s01`, and is not an instance. -/
+example : ({∞, OnePoint.some 2, OnePoint.some (-1)} : Finset (OnePoint ℚ)).card = 3 ∧
+    (∀ y ∈ ({∞, OnePoint.some 2, OnePoint.some (-1)} : Finset (OnePoint ℚ)),
+      s01 y ∈ ({∞, OnePoint.some 2, OnePoint.some (-1)} : Finset (OnePoint ℚ))) ∧
+    ¬ Instance ({∞, OnePoint.some 2, OnePoint.some (-1)} : Finset (OnePoint ℚ)) := by
+  refine ⟨?_, ?_, control⟩
+  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton] <;>
+      simp [OnePoint.infty_ne_coe]
+    norm_num
+  · intro y hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl <;> norm_num [s01]
+
+/-- `Statement:` CONTROL for `instance_iff_closed_two`: closure under `s0i` alone is not enough. Over `ℚ`, `{∞, 0, -1}` has three points, is
+carried into itself by `s0i`, and is not an instance. -/
+example : ({∞, OnePoint.some 0, OnePoint.some (-1)} : Finset (OnePoint ℚ)).card = 3 ∧
+    (∀ y ∈ ({∞, OnePoint.some 0, OnePoint.some (-1)} : Finset (OnePoint ℚ)),
+      s0i y ∈ ({∞, OnePoint.some 0, OnePoint.some (-1)} : Finset (OnePoint ℚ))) ∧
+    ¬ Instance ({∞, OnePoint.some 0, OnePoint.some (-1)} : Finset (OnePoint ℚ)) := by
+  refine ⟨?_, ?_, fun h => ?_⟩
+  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton] <;>
+      simp [OnePoint.infty_ne_coe]
+  · intro y hy
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl <;> norm_num [s0i]
+  · have := h.c01 (OnePoint.some 0) (by simp)
+    norm_num [s01] at this
 
 /-! Positive examples, not controls. -/
 
@@ -946,6 +1008,9 @@ open ZeroParadox.CornerTwin
 #print axioms s0i_involutive
 #print axioms s1i_involutive
 #print axioms instance_iff_closed
+#print axioms s1i_eq
+#print axioms commutes_iff_two
+#print axioms instance_iff_closed_two
 #print axioms fact3
 #print axioms zmod2_one
 #print axioms zmod3_one

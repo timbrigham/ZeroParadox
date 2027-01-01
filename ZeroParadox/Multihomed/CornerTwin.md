@@ -21,13 +21,16 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
   `3 = 0`, `1/2`, `2` and `-1` are one point, and no instance contains it (`exactly_one_char_three`). The three fixed-point fields of
   `Instance` follow from the three-point and closure fields (`instance_iff_closed`, through `Equiv.Perm.exists_fixed_point_of_prime` in the
   pinned Mathlib), and for the two-point set `{0, 1}` over `ℚ` closure under `s01` gives no fixed point (the CONTROL `example` in § II).
+  Two swaps are enough: `s1i` is `s0i`, then `s01`, then `s0i` (`s1i_eq`), so a set of three points that `s01` and `s0i` carry into
+  itself is an instance (`instance_iff_closed_two`), and any map commuting with those two commutes with the third (`commutes_iff_two`).
+  Neither `s01` nor `s0i` alone is enough for a set (two CONTROL `example`s in § II).
 - § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the instances are exactly `corners` and `trio` over `ℚ`, over
   `ℝ`, and over `ZMod p` for every prime `p ≥ 5`; the Lean sets `corners` and `trio` differ in every field, since `∞` is in one and not the
   other (`trio` is written with `2⁻¹`, `2`, `-1`, three points when `2 ≠ 0` and `3 ≠ 0` by `card_trio`); and
   `exactly_one_char_three` applies to `GaloisField 3 2`, which has nine elements.
 - § III. A die motion (`Motion`, `ZeroParadox/Die.lean`) is a set of states with a step relation, saying which states a state can move to,
-  and a landing operation, a partial map sending a state to where it settles and leaving a settled state where it is. Over `ℚ`, `swapMotion` is the die motion whose landing is the identity and whose
-  step applies one of the three maps. A point steps to itself exactly at the corners and at the harmonic points (`self_iff`), and every point
+  and a landing operation, a partial map sending a state to where it settles and leaving a settled state where it is. Over `ℚ`,
+  `swapMotion` is the die motion whose landing is the identity and whose step applies one of the three maps. A point steps to itself exactly at the corners and at the harmonic points (`self_iff`), and every point
   also steps to another point (`leaves`). The map `hSwap`, `x ↦ (x - 2) / (2x - 1)`, is its own inverse (`hSwap_hSwap`), commutes with each
   of the three maps (`hSwap_s01`, `hSwap_s0i`, `hSwap_s1i`), and is a strict isomorphism of `swapMotion` with itself (`hSwapIso`).
 - § III, the motion of one map `g`. `hSwap` is a map of `Motion.ofFun g` to itself iff it commutes with `g` (`twin_iff`, an instance of
@@ -100,6 +103,11 @@ the open web; and RamanujanPetersson and TauCeti, read at the commits below.
   `TauCeti/Topology/Compactification/OnePoint/CrossRatio/Basic.lean`, on the projective line `OnePoint K`: the cross ratio, and the action
   of the transpositions of four points on it through `t ↦ 1 - t`, `t ↦ t / (t - 1)` and `t ↦ t⁻¹`, which it calls the anharmonic group
   (`crossRatio_swap_first_second` and its five companions). Read at that commit; not built.
+- In Lean, the identity behind `s1i_eq`: TauCeti at commit `0670fb52`, `TauCeti/AlgebraicGeometry/ModularCurve/LegendreLine.lean`, over
+  any commutative ring, on the coordinate ring of the Legendre line, where `l` and `l - 1` are invertible. `l ↦ 1 - l` and `l ↦ 1 / l`
+  composed as first, second, first and as second, first, second give the same map, `l ↦ l / (l - 1)`
+  (`oneSubAut_mul_invAut_mul_oneSubAut`), and the group the two generate consists of the six substitutions (`mem_anharmonicGroup_iff`).
+  Read at that commit; not built. `s1i_eq` is the second form on the whole projective line over a field, with the corners included.
 - In Lean, over `ℂ`: [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit `e40841e3`,
   `PaperLib/AlgebraicTopology/Sphere/ThricePuncturedSphere/Symmetry.lean`: an action of the symmetric group on three letters on `ℂ` with
   `0` and `1` removed, one Möbius map for each permutation of the punctures `0`, `1`, `∞` (`anharmonicHom`), the harmonic points `1/2`,
@@ -115,8 +123,8 @@ A map that semiconjugates `g` to itself carries points `g` fixes to points it fi
 `Function.IsFixedPt.map`, and here, for maps of the motion of `g`, it is `rest_to_rest` and the `example` after it. When the map is
 one-to-one it also carries a point with two different predecessors to such a point: proved here for strict isomorphisms as `fanIn_to`,
 from `Motion.LaxHom.fanIn`.
-Not located as of 2026-12-31: a source naming a map that commutes with all three maps, in these coordinates (for a conjugate group,
-Beauville names one: `ZeroParadox/Multihomed/CornerCentralizer.md`); the die-motion packaging of § III, that is `swapMotion`, `hSwapIso`,
+Not located as of 2026-12-31: a source naming a map that commutes with all three maps, in these coordinates (for a group conjugate to
+this one over a separable closure when `2 ≠ 0` and `3 ≠ 0`, Beauville names one: `ZeroParadox/Multihomed/CornerCentralizer.md`); the die-motion packaging of § III, that is `swapMotion`, `hSwapIso`,
 the `no_twin_*` obstructions, and `kSwap` with `halfStep`. Searched as follows: our corpus; the pinned Mathlib; theoremsearch, informal
 and formal phrasings; GitHub code search; pinned public repositories; Metamath's `set.mm` and `iset.mm`; Reservoir; LeanExplore, on a
 local copy; GigaLean, by fragments of declaration names; local papers; the open web; and the references of arXiv:2603.03413.
