@@ -69,6 +69,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [iehality/Hydra](https://github.com/iehality/Hydra) | [AgreementPoint.md](/ZeroParadox/Information/AgreementPoint.md), [Epsilon0LeastFP.md](/ZeroParadox/Ordinal/Epsilon0LeastFP.md) |
 | [inria-cambium/not-choosing-is-still-a-choice](https://github.com/inria-cambium/not-choosing-is-still-a-choice) | [ChoicePrices.md](/ZeroParadox/Category/ChoicePrices.md) |
 | [isabelle-prover/mirror-afp-devel](https://github.com/isabelle-prover/mirror-afp-devel) | [ChoicePrices.md](/ZeroParadox/Category/ChoicePrices.md), [ChoiceSymmetry.md](/ZeroParadox/Category/ChoiceSymmetry.md), [AgreementPoint.md](/ZeroParadox/Information/AgreementPoint.md), [CnfLogFibres.md](/ZeroParadox/Ordinal/CnfLogFibres.md), [NormalBand.md](/ZeroParadox/Ordinal/NormalBand.md) |
+| [isadofschi/casacuberta-dicks](https://github.com/isadofschi/casacuberta-dicks) | [MobiusOrderPadic.md](/ZeroParadox/Multihomed/MobiusOrderPadic.md) |
 | [jiamo/lambda-computability](https://github.com/jiamo/lambda-computability) | [OmegaRole.md](/ZeroParadox/Computability/OmegaRole.md) |
 | [johnny-shaman/Sign](https://github.com/johnny-shaman/Sign) | [ChoiceCannotBe.md](/ZeroParadox/Category/ChoiceCannotBe.md) |
 | [jonhanke/quadratic-forms-lean](https://github.com/jonhanke/quadratic-forms-lean) | [PadicBallWave.lean](/ZeroParadox/Valuation/PadicBallWave.lean) |

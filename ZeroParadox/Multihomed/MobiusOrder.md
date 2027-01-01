@@ -7,7 +7,7 @@ field?
 
 The answers, each proved in the Lean file:
 
-| `K` | the orders of Möbius maps that are finite |
+| `K` | the finite orders that occur |
 |---|---|
 | `ℚ` | `1, 2, 3, 4, 6` (`mobiusOrders_rat`) |
 | `ℚ_[2]` | `1, 2, 3, 4, 6` (`mobiusOrders_q2`) |
@@ -113,7 +113,7 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 ## Not proved here
 
 - Which finite groups of Möbius maps occur over these fields. Only the orders of single maps are listed.
-- The list for `ℚ_[p]` with `p` other than `2`.
+- The lists for `ℚ_[p]` with `p` other than `2`, and for `ZMod p`: `ZeroParadox/Multihomed/MobiusOrderPadic.lean`.
 - How many maps, or how many conjugacy classes, have a given order.
 - A general count of fixed points by order. The corner swaps and the turn are counted in
   `ZeroParadox/Multihomed/CornerCentralizer.lean`.
@@ -125,7 +125,7 @@ Searched 2027-01-01. A null result says nothing about what exists.
 ### The test by trace
 
 - A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, Corollary 12.7 (PDF p. 42), over every finite field: the order of an element
-  of PGL2 from `trace² / det`, in every characteristic.
+  of PGL2 other than the identity from `trace² / det`, in every characteristic.
 - K. Buzzard and A. Lauder, "A computation of modular forms of weight one and small level", arXiv:1605.05346v1, Lemma 1 (PDF p. 4), over `ℂ`:
   `trace² / det` of a matrix whose class has order `n` is `2 + ζ + ζ⁻¹` for a primitive `n`-th root of unity `ζ`.
 - In Lean, over any field, for every `n ≥ 3`: M. Hua,
@@ -148,7 +148,8 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - X. Faber, "Finite p-irregular subgroups of PGL2(k)", La Matematica 2 (2023), arXiv:1112.1999v4, Theorem 7.1 (PDF p. 22): the same criterion for
   cyclic subgroups of order prime to the characteristic. The matrix `[[x + 1, -1], [1, 1]]` of `sumMat` is the one used in both proofs.
 - Over `ℚ`. R. W. Benim, M. Hunnell and A. K. Sutherland, "Isomorphy classes of finite order automorphisms of SL(2, k)",
-  arXiv:1504.00036v1, Theorem 7.7 (PDF p. 12): the finite orders of automorphisms of SL(2, ℚ) are 1, 2, 3, 4 and 6. A. V. Zaitsev, "Finite
+  arXiv:1504.00036v1, Theorem 7.7 (PDF p. 12): the finite orders of automorphisms of SL(2, ℚ), whose group is
+  PGL2(ℚ), are 1, 2, 3, 4 and 6. A. V. Zaitsev, "Finite
   subgroups of Cremona group of rank 3 over the field of rational numbers", arXiv:2602.06162v1, Corollary 2.21 (PDF p. 5), lists all the
   finite subgroups of PGL2(ℚ); the cyclic ones have order at most 4, or 6. A. M. Uludag, "A presentation of PGL(2,Q)", arXiv:1605.07726v1, §
   4 (PDF p. 5), states that the finite orders there are 2, 3, 4 and 6, crediting a 2004
@@ -156,8 +157,8 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - Over `ℚ`, in Lean: [Timeroot/InverseGaloisProblem](https://github.com/Timeroot/InverseGaloisProblem) at commit `973f72c1`,
   `InverseGalois/Rigidity/RET/MobiusFinite.lean`, uses substitutions of `ℚ(u)` of orders 4 and 6 (`orderOf_squareRot`, `orderOf_hexRot`) to
   realize cyclic groups. That no orders but 1, 2, 3, 4 and 6 occur is said there in prose. Read at that commit; not built.
-- Over `ℚ_[2]`, not located as of 2027-01-01: the list of orders, on paper or in a proof assistant. It is a short consequence of the criterion
-  above. Nearest: S. Cantat and S. U. Jang, "Orbits of automorphism groups of affine surfaces over p-adic fields", arXiv:2410.08579v1 (PDF
+- Over `ℚ_[2]`, not located as of 2027-01-01: the list of orders in PGL2, on paper or in a proof assistant. It is a short consequence of the
+  criterion above. For the smaller group PSL2 the list is published: the Sources of `ZeroParadox/Multihomed/MobiusOrderPadic.md`. Also near: S. Cantat and S. U. Jang, "Orbits of automorphism groups of affine surfaces over p-adic fields", arXiv:2410.08579v1 (PDF
   p. 20), who read finite order in PGL2 off `trace² / det - 2` over a finite extension of `ℚ_[p]` and conclude that the orders are bounded.
 
 ### Characteristic `p`
