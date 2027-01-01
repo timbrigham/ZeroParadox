@@ -91,6 +91,7 @@ import ZeroParadox.Multihomed.ScaleTrades
 import ZeroParadox.Multihomed.SlowOrbit
 import ZeroParadox.Multihomed.CornerTwin
 import ZeroParadox.Multihomed.CornerCentralizer
+import ZeroParadox.Multihomed.MobiusOrder
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -5985,5 +5986,16 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.CornerCentralizer.mobTurn_fixes_iff -- Statement: over a field with `2 ≠ 0`, the turn fixes a point of the projective line iff `-3` is a square; when `3 ≠ 0`, iff the field has a primitive cube root of unity (`mobTurn_fixes_iff_primitiveRoot`)
 #check @ZeroParadox.CornerCentralizer.halfTurn_fixedBy_iff -- Statement: over a field with `3 ≠ 0`, `halfTurn` and the turn fix the same points iff `2 ≠ 0`
 #check @ZeroParadox.CornerCentralizer.q2_fixed_separates -- Statement: over `ℚ_[2]`, a matrix acting as a swap fixes exactly two points, and one acting as the turn or its inverse fixes none; CONTROL: over `ℚ_[7]` the turn fixes two (`q7_fixed_not_separates`)
+
+/-! ### § XLIX. The finite orders of Möbius maps, per field -/
+-- Statement: CARRIER — which orders occur depends on the field; results in `ZeroParadox/Multihomed/MobiusOrder.lean`.
+#check @ZeroParadox.MobiusOrder.mapOrder_eq_iff -- Statement: over any field, for `2 ≤ n` with `n ≠ 0` in `K`, a matrix has order exactly `n` as a map of `OnePoint K` iff its trace squared over its determinant is `2 + z + z⁻¹` for some primitive `n`-th root of unity `z` in `AlgebraicClosure K`
+#check @ZeroParadox.MobiusOrder.mapOrder_four_iff_trace -- Statement: when `2 ≠ 0`, order `4` is trace squared equal to twice the determinant; order `2`, trace `0` (`mapOrder_two_iff_trace`); order `3`, when `3 ≠ 0`, trace squared equal to the determinant (`mapOrder_three_iff_trace`); order `6`, when `2 ≠ 0` and `3 ≠ 0`, to three times it (`mapOrder_six_iff_trace`)
+#check @ZeroParadox.MobiusOrder.mapOrder_of_actsAsSwap -- Statement: over any field, a matrix acting as a corner swap has order `2`, and one acting as the turn or its inverse has order `3` (`mapOrder_of_actsAsTurn`)
+#check @ZeroParadox.MobiusOrder.mem_mobiusOrders_iff -- Statement: when `n ≠ 0` in `K`, `n` is the order of some Möbius map over `K` iff `z + z⁻¹` is in `K` for some primitive `n`-th root of unity `z`; equally for every one (`mem_mobiusOrders_iff_forall`)
+#check @ZeroParadox.MobiusOrder.mobiusOrders_q2 -- Statement: the orders of Möbius maps over `ℚ_[2]` are exactly `1, 2, 3, 4, 6`, and the same over `ℚ` (`mobiusOrders_rat`)
+#check @ZeroParadox.MobiusOrder.mobiusOrders_real -- Statement: over `ℝ` every positive `n` is the order of a Möbius map, and over `ℂ` too (`mobiusOrders_complex`)
+#check @ZeroParadox.MobiusOrder.mapOrder_eq_char -- Statement: in prime characteristic `p`, a finite order divisible by `p` is `p`, and `x ↦ x + 1` has it (`mapOrder_shift`)
+#check @ZeroParadox.MobiusOrder.gauss_eight_control -- Statement: CONTROL: over `ℚ` with `i` adjoined no Möbius map has order `8`, though `x ↦ i / x` fixes exactly the two square roots of `i` in an extension holding them, and every primitive eighth root of unity there generates the same field as those two; none over `ZMod 3` either (`eight_not_mem_zmod3`)
 
 end DieCannotBeIndex
