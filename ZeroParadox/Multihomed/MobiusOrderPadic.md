@@ -14,8 +14,9 @@ prime `p`: `ZMod p`, with `p` elements, and `ℚ_[p]`, the `p`-adic numbers.
 
 At `p = 7` the lists are `1, 2, 3, 4, 6, 7, 8` over `ZMod 7` and `1, 2, 3, 4, 6, 8` over `ℚ_[7]` (`mobiusOrders_seven`).
 
-No novelty is claimed for any of these lists. The one over `ZMod p` is published for every finite field. Over `ℚ_[p]`, what is published is the
-corresponding list for the smaller group PSL2, a different list, which is called well known there (Sources).
+No novelty is claimed for any of these lists. The one over `ZMod p` is published for every finite field. Over `ℚ_[p]`, we
+found a published list only for the smaller group PSL2. It is a different list, called well known there. The main step for PGL2 is published too
+(Sources).
 
 ## What is proved
 
@@ -102,15 +103,19 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - M. J. Conder and J. Schillewaert, "Discrete two-generator subgroups of PSL2 over non-archimedean local fields", arXiv:2208.12404v2,
   Proposition 3.3 (PDF p. 6), for PSL2 in place of PGL2: the nontrivial finite subgroups of
   PSL2(`ℚ_[p]`), which they call a well-known classification. For `p ≥ 5` the cyclic ones have the orders `n > 1` with `p ≡ ±1` modulo `2n`, and for
-  `p = 2` and `p = 3` the orders `2` and `3`. Theorem A' (PDF pp. 11-12) says that each case occurs. Version 3 of the paper does not
-  contain this list. Its Proposition 3.5 (PDF p. 6) bounds the orders in PSL2(K), for `K` of characteristic `0` with residue field of `q`
+  `p = 2` and `p = 3` the orders `2` and `3`. Theorem A' (PDF pp. 11-12) says, over all local fields
+  together, that each of its cases can occur. Version 3 of the paper does not
+  contain this list. Its Proposition 3.5 (PDF p. 6) restricts the orders in PSL2(K), for `K` of characteristic `0` with residue field of `q`
   elements: the part of a finite order prime to `p` divides `q + 1` or `q - 1`.
 - The list for PSL2 does not contain the one for PGL2: at `p = 5`, orders `4` and `6` occur in PGL2 and not in PSL2.
 - The list for PGL2(`ℚ_[p]`): not located as of 2027-01-01.
+- E. Stacy, "Totally p-adic Numbers of Degree 3", arXiv:2009.01795v1, Lemma 2 (PDF p. 4), called well known there: for `α` in `ℚ(ζ_n)` and `p` not
+  dividing `n`, the minimal polynomial of `α` splits completely in `ℚ_[p]` iff the automorphism `ζ_n ↦ ζ_n ^ p` fixes `α`. At `α = ζ_n + ζ_n⁻¹` the
+  condition is that `n` divides `p - 1` or `p + 1`, which is `sum_mem_padic_iff`. With the criterion this gives the orders not divisible by `p`.
 - S. Cantat and S. U. Jang, "Orbits of automorphism groups of affine surfaces over p-adic fields", arXiv:2410.08579v1 (PDF p. 20), read finite order
   in PGL2 off `trace² / det - 2` over a finite extension of `ℚ_[p]` and conclude that the orders are bounded.
-- A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic homographic dynamical systems", arXiv:1305.0762v2 (PDF p. 19): when the
-  fixed points of a Möbius map over `ℚ_[p]` are outside `ℚ_[p]` and its multiplier is a root of unity of order `ℓ`, every point has period `ℓ`. Which
+- A. Fan, S. Fan, L. Liao and Y. Wang, "On minimal decomposition of p-adic homographic dynamical systems", arXiv:1305.0762v2 (PDF p. 19): when a
+  Möbius map over `ℚ_[p]` fixes neither `∞` nor any point of `ℚ_[p]`, and its multiplier is a root of unity of order `ℓ`, every point has period `ℓ`. Which
   `ℓ` occur is not stated on that page.
 
 The criterion itself, and the lists over `ℚ`, `ℚ_[2]`, `ℝ` and `ℂ`: the Sources of `ZeroParadox/Multihomed/MobiusOrder.md`.
