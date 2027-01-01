@@ -1,7 +1,10 @@
--- the centralizer of the three corner swaps `s01`, `s0i`, `s1i` of `CornerTwin`, in two readings: inside the group of maps of the projective line they generate, only the identity commutes with all three; among all Möbius maps over a field with `3 ≠ 0`, exactly the identity and the half-turn `x ↦ (x - 2) / (2x - 1)` do, and over `ℚ` the half-turn is `hSwap`; the half-turn is the identity iff `2 = 0`, and lies outside the group when `2 ≠ 0`; controls; credits in `CornerCentralizer.md`.
+-- the centralizer of the three corner swaps `s01`, `s0i`, `s1i` of `CornerTwin`, in two readings: inside the group of maps of the projective line they generate, only the identity commutes with all three; among all Möbius maps over a field with `3 ≠ 0`, exactly the identity and the half-turn `x ↦ (x - 2) / (2x - 1)` do, and over `ℚ` the half-turn is `hSwap`; the half-turn is the identity iff `2 = 0`, and lies outside the group when `2 ≠ 0`; the group's members other than the identity sorted into the swaps and the turn `x ↦ 1 / (1 - x)` with its inverse, by trace, determinant, discriminant and fixed points; controls; credits in `CornerCentralizer.md`.
 import ZeroParadox.Multihomed.CornerTwin
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Mathlib.Analysis.Complex.Order
+import Mathlib.NumberTheory.Padics.Hensel
+import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.Tactic
 
 /-!
@@ -19,7 +22,7 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ## Formal Overview (AI-assisted)
 
 The maps commuting with the three corner swaps, inside their group and among Möbius maps
-(`OnePoint.instGLAction`). Scope, sources, search: `CornerCentralizer.md`.
+(`OnePoint.instGLAction`), and the non-identity maps of that group sorted by trace and determinant. Scope, sources, search: `CornerCentralizer.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -624,6 +627,651 @@ example : ¬ ((mob01 : GL (Fin 2) ℚ) 1 0 = 0 ∧ (mob01 : GL (Fin 2) ℚ) 0 1 
 
 end Rat
 
+/-! ## § VI. The turn, and the members of `anharmonic K` -/
+
+section Turn
+attribute [local instance] fact3
+variable {K : Type*} [Field K] [DecidableEq K]
+
+/-- `Statement:` the matrix `[[0, 1], [-1, 1]]` in `GL (Fin 2) K`; it acts as the turn `x ↦ 1 / (1 - x)` (`mobTurn_coe`). -/
+def mobTurn : GL (Fin 2) K :=
+  Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; -1, 1] (by simp [Matrix.det_fin_two_of])
+
+/-- `Statement:` the turn is `s01`, then `s0i`. -/
+theorem mobTurn_smul (y : OnePoint K) : (mobTurn : GL (Fin 2) K) • y = s0i (s01 y) := by
+  have e : ∀ i j, (mobTurn : GL (Fin 2) K) i j = 1 * (mob0i * mob01 : GL (Fin 2) K) i j := by
+    intro i j
+    fin_cases i <;> fin_cases j <;>
+      simp [mobTurn, mob0i, mob01, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_mul,
+        Matrix.mul_apply, Fin.sum_univ_two]
+  rw [smul_eq_of_entries e, mul_smul, mob01_smul, mob0i_smul]
+/-- `Statement:` its inverse is `s0i`, then `s01`. -/
+theorem mobTurn_inv_smul (y : OnePoint K) : (mobTurn : GL (Fin 2) K)⁻¹ • y = s01 (s0i y) := by
+  rw [inv_smul_eq_iff, mobTurn_smul, s01_involutive, s0i_involutive]
+/-- `Statement:` off `1`, the turn is `x ↦ 1 / (1 - x)`. -/
+theorem mobTurn_coe {x : K} (hx : x ≠ 1) :
+    (mobTurn : GL (Fin 2) K) • (x : OnePoint K) = ((1 / (1 - x) : K) : OnePoint K) := by
+  rw [mobTurn_smul]; simp [s01, s0i, sub_ne_zero.2 (Ne.symm hx)]
+/-- `Statement:` off `0`, its inverse is `x ↦ (x - 1) / x`. -/
+theorem mobTurn_inv_coe {x : K} (hx : x ≠ 0) :
+    (mobTurn : GL (Fin 2) K)⁻¹ • (x : OnePoint K) = (((x - 1) / x : K) : OnePoint K) := by
+  rw [mobTurn_inv_smul]; simp [s01, s0i, hx]; field_simp
+/-- `Statement:` the turn cycles the corners: `∞` to `0` to `1` to `∞`. -/
+theorem mobTurn_corners : (mobTurn : GL (Fin 2) K) • (∞ : OnePoint K) = ((0 : K) : OnePoint K) ∧
+    (mobTurn : GL (Fin 2) K) • ((0 : K) : OnePoint K) = ((1 : K) : OnePoint K) ∧
+    (mobTurn : GL (Fin 2) K) • ((1 : K) : OnePoint K) = ∞ := by
+  simp only [mobTurn_smul]; simp [s01, s0i]
+/-- `Statement:` the third iterate of the turn is the identity. -/
+theorem mobTurn_iterate_three : (fun y : OnePoint K => (mobTurn : GL (Fin 2) K) • y)^[3] = id := by
+  funext y
+  have e : ∀ i j, (mobTurn * (mobTurn * mobTurn) : GL (Fin 2) K) i j = (-1) * (1 : GL (Fin 2) K) i j := by
+    intro i j
+    fin_cases i <;> fin_cases j <;>
+      simp [mobTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, id_eq, ← mul_smul]
+  rw [smul_eq_of_entries e, one_smul]
+/-- `Statement:` CONTROL: in every field the first and the second iterate of the turn are not the identity. -/
+example : (fun y : OnePoint K => (mobTurn : GL (Fin 2) K) • y) ≠ id ∧
+    (fun y : OnePoint K => (mobTurn : GL (Fin 2) K) • y)^[2] ≠ id := by
+  obtain ⟨a, b, -⟩ := mobTurn_corners (K := K)
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · simpa [a] using congrFun h ∞
+  · simpa [a, b] using congrFun h ∞
+/-- `Statement:` over `ℚ`, the turn is `CornerTwin.turn`. -/
+example (y : QLine) : (mobTurn : GL (Fin 2) ℚ) • y = turn y := mobTurn_smul y
+
+/-- `Statement:` `M` acts as one of the three swaps. -/
+def ActsAsSwap (M : GL (Fin 2) K) : Prop :=
+  (∀ y : OnePoint K, M • y = s01 y) ∨ (∀ y : OnePoint K, M • y = s0i y) ∨ (∀ y : OnePoint K, M • y = s1i y)
+/-- `Statement:` `M` acts as the turn or as its inverse. -/
+def ActsAsTurn (M : GL (Fin 2) K) : Prop :=
+  (∀ y : OnePoint K, M • y = (mobTurn : GL (Fin 2) K) • y) ∨
+    (∀ y : OnePoint K, M • y = (mobTurn : GL (Fin 2) K)⁻¹ • y)
+
+/-- `Statement:` the turn as a permutation of `OnePoint K`. -/
+def permTurn : Equiv.Perm (OnePoint K) := MulAction.toPerm (mobTurn : GL (Fin 2) K)
+
+/-- `Statement:` over any field, the members of `anharmonic K` are the identity, the three swaps, the turn and its inverse. -/
+theorem mem_anharmonic_iff (g : Equiv.Perm (OnePoint K)) : g ∈ anharmonic K ↔
+    g = 1 ∨ g = perm01 ∨ g = perm0i ∨ g = perm1i ∨ g = permTurn ∨ g = permTurn⁻¹ := by
+  have m01 : perm01 ∈ anharmonic K := Subgroup.subset_closure (by simp)
+  have m0i : perm0i ∈ anharmonic K := Subgroup.subset_closure (by simp)
+  have m1i : perm1i ∈ anharmonic K := Subgroup.subset_closure (by simp)
+  have pp : (perm01 : Equiv.Perm (OnePoint K)) * perm01 = 1 :=
+    Equiv.ext fun y => by simp [perm01, mob01_smul, s01_involutive y]
+  have qq : (perm0i : Equiv.Perm (OnePoint K)) * perm0i = 1 :=
+    Equiv.ext fun y => by simp [perm0i, mob0i_smul, s0i_involutive y]
+  have rq : (perm1i : Equiv.Perm (OnePoint K)) = perm0i * (perm01 * perm0i) :=
+    Equiv.ext fun y => by simp [perm1i, perm01, perm0i, mob1i_smul, mob01_smul, mob0i_smul, s1i_eq]
+  have tq : (permTurn : Equiv.Perm (OnePoint K)) = perm0i * perm01 :=
+    Equiv.ext fun y => by simp [permTurn, perm01, perm0i, mobTurn_smul, mob01_smul, mob0i_smul]
+  have ti : (permTurn : Equiv.Perm (OnePoint K))⁻¹ = perm01 * perm0i := by
+    rw [tq, mul_inv_rev, inv_eq_of_mul_eq_one_left pp, inv_eq_of_mul_eq_one_left qq]
+  have t3 : (permTurn : Equiv.Perm (OnePoint K)) * (permTurn * permTurn) = 1 :=
+    Equiv.ext fun y => congrFun (mobTurn_iterate_three (K := K)) y
+  have braid : (perm01 : Equiv.Perm (OnePoint K)) * (perm0i * perm01) = perm0i * (perm01 * perm0i) := by
+    have h : (permTurn : Equiv.Perm (OnePoint K)) * permTurn = permTurn⁻¹ := (inv_eq_of_mul_eq_one_right t3).symm
+    rw [ti, tq] at h
+    calc (perm01 : Equiv.Perm (OnePoint K)) * (perm0i * perm01) = (perm01 * perm0i) * perm01 := by group
+      _ = perm0i * perm01 * (perm0i * perm01) * perm01 := by rw [h]
+      _ = perm0i * (perm01 * perm0i) * (perm01 * perm01) := by group
+      _ = _ := by rw [pp, mul_one]
+  have pc : ∀ a : Equiv.Perm (OnePoint K), perm01 * (perm01 * a) = a := fun a => by rw [← mul_assoc, pp, one_mul]
+  have qc : ∀ a : Equiv.Perm (OnePoint K), perm0i * (perm0i * a) = a := fun a => by rw [← mul_assoc, qq, one_mul]
+  constructor
+  · intro hg
+    rw [ti, tq, rq]
+    have lp : ∀ y : Equiv.Perm (OnePoint K), (y = 1 ∨ y = perm01 ∨ y = perm0i ∨ y = perm0i * (perm01 * perm0i) ∨
+        y = perm0i * perm01 ∨ y = perm01 * perm0i) → (perm01 * y = 1 ∨ perm01 * y = perm01 ∨ perm01 * y = perm0i ∨
+        perm01 * y = perm0i * (perm01 * perm0i) ∨ perm01 * y = perm0i * perm01 ∨ perm01 * y = perm01 * perm0i) := by
+      rintro _ (rfl | rfl | rfl | rfl | rfl | rfl)
+      · simp
+      · simp [pp]
+      · simp
+      · simp [← braid, pc]
+      · simp [braid]
+      · simp [pc]
+    have lq : ∀ y : Equiv.Perm (OnePoint K), (y = 1 ∨ y = perm01 ∨ y = perm0i ∨ y = perm0i * (perm01 * perm0i) ∨
+        y = perm0i * perm01 ∨ y = perm01 * perm0i) → (perm0i * y = 1 ∨ perm0i * y = perm01 ∨ perm0i * y = perm0i ∨
+        perm0i * y = perm0i * (perm01 * perm0i) ∨ perm0i * y = perm0i * perm01 ∨ perm0i * y = perm01 * perm0i) := by
+      rintro _ (rfl | rfl | rfl | rfl | rfl | rfl)
+      · simp
+      · simp
+      · simp [qq]
+      · simp [qc]
+      · simp [qc]
+      · simp
+    have gen : ∀ x ∈ ({perm01, perm0i, perm1i} : Set (Equiv.Perm (OnePoint K))), ∀ y : Equiv.Perm (OnePoint K),
+        (y = 1 ∨ y = perm01 ∨ y = perm0i ∨ y = perm0i * (perm01 * perm0i) ∨ y = perm0i * perm01 ∨ y = perm01 * perm0i) →
+        (x * y = 1 ∨ x * y = perm01 ∨ x * y = perm0i ∨ x * y = perm0i * (perm01 * perm0i) ∨ x * y = perm0i * perm01 ∨
+          x * y = perm01 * perm0i) := by
+      rintro x (rfl | rfl | rfl) y hy
+      · exact lp y hy
+      · exact lq y hy
+      · rw [rq, mul_assoc, mul_assoc]; exact lq _ (lp _ (lq y hy))
+    have inv : ∀ x ∈ ({perm01, perm0i, perm1i} : Set (Equiv.Perm (OnePoint K))), x⁻¹ = x := by
+      rintro x (rfl | rfl | rfl)
+      · exact inv_eq_of_mul_eq_one_left pp
+      · exact inv_eq_of_mul_eq_one_left qq
+      · refine inv_eq_of_mul_eq_one_left ?_
+        rw [rq, mul_assoc, mul_assoc, qc, pc, qq]
+    rw [anharmonic] at hg
+    induction hg using Subgroup.closure_induction_left with
+    | one => exact Or.inl rfl
+    | mul_left x hx y _ ih => exact gen x hx y ih
+    | inv_mul_cancel x hx y _ ih => rw [inv x hx]; exact gen x hx y ih
+  · rintro (rfl | rfl | rfl | rfl | rfl | rfl)
+    · exact one_mem _
+    · exact m01
+    · exact m0i
+    · exact m1i
+    · rw [tq]; exact mul_mem m0i m01
+    · rw [ti]; exact mul_mem m01 m0i
+
+/-- `Statement:` the sort: a matrix acting as a member `g` of `anharmonic K` acts as a swap, as the turn or as its inverse iff `g` is not the identity. -/
+theorem anharmonic_sort {g : Equiv.Perm (OnePoint K)} (hg : g ∈ anharmonic K) {M : GL (Fin 2) K}
+    (hM : ∀ y, g y = M • y) : g ≠ 1 ↔ ActsAsSwap M ∨ ActsAsTurn M := by
+  constructor
+  · intro h1
+    rcases (mem_anharmonic_iff g).1 hg with h | rfl | rfl | rfl | rfl | rfl
+    · exact absurd h h1
+    · exact Or.inl (Or.inl fun y => by rw [← hM, ← mob01_smul]; rfl)
+    · exact Or.inl (Or.inr (Or.inl fun y => by rw [← hM, ← mob0i_smul]; rfl))
+    · exact Or.inl (Or.inr (Or.inr fun y => by rw [← hM, ← mob1i_smul]; rfl))
+    · exact Or.inr (Or.inl fun y => by rw [← hM]; rfl)
+    · exact Or.inr (Or.inr fun y => by rw [← hM]; rfl)
+  · rintro h rfl
+    have hM' : ∀ y : OnePoint K, M • y = y := fun y => (hM y).symm
+    rcases h with (h | h | h) | h | h
+    · simpa [hM', s01] using h ((0 : K) : OnePoint K)
+    · simpa [hM', s0i] using h (∞ : OnePoint K)
+    · simpa [hM', s1i] using h (∞ : OnePoint K)
+    · simpa [hM', mobTurn_corners.1] using h (∞ : OnePoint K)
+    · simpa [hM', mobTurn_inv_smul, s01, s0i] using h (∞ : OnePoint K)
+
+/-! ## § VII. Trace, determinant, discriminant -/
+
+/-- `Statement:` two matrices that act alike: for one `t ≠ 0`, the trace is multiplied by `t`, the determinant and the discriminant by `t ^ 2`. -/
+theorem invariants_of_smul_eq {M N : GL (Fin 2) K} (h : ∀ y : OnePoint K, M • y = N • y) :
+    ∃ t : K, t ≠ 0 ∧ M.val.trace = t * N.val.trace ∧ M.val.det = t ^ 2 * N.val.det ∧
+      M.val.discr = t ^ 2 * N.val.discr := by
+  obtain ⟨t, ht⟩ := entries_of_smul_eq h
+  have hd : M.val.det = t ^ 2 * N.val.det := by
+    rw [Matrix.det_fin_two, Matrix.det_fin_two, ht, ht, ht, ht]; ring
+  have htr : M.val.trace = t * N.val.trace := by
+    rw [Matrix.trace_fin_two, Matrix.trace_fin_two, ht, ht]; ring
+  refine ⟨t, ?_, htr, hd, ?_⟩
+  · rintro rfl; exact M.det_ne_zero (by rw [hd]; ring)
+  · rw [Matrix.discr_fin_two, Matrix.discr_fin_two, htr, hd]; ring
+
+/-- `Statement:` over any field, a matrix acting as a swap has trace `0`, and discriminant `4 t ^ 2` with `t ≠ 0`. -/
+theorem swap_trace_discr {M : GL (Fin 2) K} (h : ActsAsSwap M) :
+    M.val.trace = 0 ∧ ∃ t : K, t ≠ 0 ∧ M.val.discr = 4 * t ^ 2 := by
+  have key : ∀ N : GL (Fin 2) K, (∀ y : OnePoint K, M • y = N • y) → N.val.trace = 0 → N.val.det = -1 →
+      M.val.trace = 0 ∧ ∃ t : K, t ≠ 0 ∧ M.val.discr = 4 * t ^ 2 := fun N e tr d => by
+    obtain ⟨t, t0, a, -, c⟩ := invariants_of_smul_eq e
+    exact ⟨by rw [a, tr, mul_zero], t, t0, by rw [c, Matrix.discr_fin_two, tr, d]; ring⟩
+  rcases h with h | h | h
+  · refine key mob01 (fun y => by rw [h, mob01_smul]) ?_ ?_ <;>
+      simp [mob01, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two]
+  · refine key mob0i (fun y => by rw [h, mob0i_smul]) ?_ ?_ <;>
+      simp [mob0i, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two]
+  · refine key mob1i (fun y => by rw [h, mob1i_smul]) ?_ ?_ <;>
+      simp [mob1i, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two]
+
+/-- `Statement:` over any field, a matrix acting as the turn or its inverse has trace squared equal to determinant, and discriminant `-3 t ^ 2` with `t ≠ 0`. -/
+theorem turn_trace_discr {M : GL (Fin 2) K} (h : ActsAsTurn M) :
+    M.val.trace ^ 2 = M.val.det ∧ ∃ t : K, t ≠ 0 ∧ M.val.discr = -3 * t ^ 2 := by
+  have key : ∀ N : GL (Fin 2) K, (∀ y : OnePoint K, M • y = N • y) → N.val.trace = 1 → N.val.det = 1 →
+      M.val.trace ^ 2 = M.val.det ∧ ∃ t : K, t ≠ 0 ∧ M.val.discr = -3 * t ^ 2 := fun N e tr d => by
+    obtain ⟨t, t0, a, b, c⟩ := invariants_of_smul_eq e
+    exact ⟨by rw [a, b, tr, d]; ring, t, t0, by rw [c, Matrix.discr_fin_two, tr, d]; ring⟩
+  rcases h with h | h
+  · refine key mobTurn h ?_ ?_ <;>
+      simp [mobTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two]
+  · refine key mobTurn⁻¹ h ?_ ?_ <;>
+      simp [mobTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two,
+        Matrix.inv_def, Matrix.adjugate_fin_two]
+
+/-- `Statement:` over any field, among the matrices acting as a member of `anharmonic K` other than the identity, trace `0` marks the swaps, and trace squared equal to determinant marks the turn and its inverse. -/
+theorem sort_by_trace {g : Equiv.Perm (OnePoint K)} (hg : g ∈ anharmonic K) (h1 : g ≠ 1) {M : GL (Fin 2) K}
+    (hM : ∀ y, g y = M • y) :
+    (ActsAsSwap M ↔ M.val.trace = 0) ∧ (ActsAsTurn M ↔ M.val.trace ^ 2 = M.val.det) := by
+  have no : ¬ (M.val.trace = 0 ∧ M.val.trace ^ 2 = M.val.det) := fun ⟨a, b⟩ =>
+    M.det_ne_zero (by rw [← b, a]; ring)
+  have s := (anharmonic_sort hg hM).1 h1
+  exact ⟨⟨fun h => (swap_trace_discr h).1, fun h => s.resolve_right fun t => no ⟨h, (turn_trace_discr t).1⟩⟩,
+    ⟨fun h => (turn_trace_discr h).1, fun h => s.resolve_left fun t => no ⟨(swap_trace_discr t).1, h⟩⟩⟩
+
+/-- `Statement:` CONTROL for `sort_by_trace` without `g ≠ 1`: when `2 = 0` the identity matrix has trace `0`, and when `3 = 0` its trace squared is its determinant. -/
+example : ((2 : K) = 0 → (1 : GL (Fin 2) K).val.trace = 0) ∧
+    ((3 : K) = 0 → (1 : GL (Fin 2) K).val.trace ^ 2 = (1 : GL (Fin 2) K).val.det) := by
+  refine ⟨fun h => by simpa [Matrix.trace_fin_two, one_add_one_eq_two] using h, fun h => ?_⟩
+  simp only [Units.val_one, Matrix.trace_fin_two, Matrix.one_apply_eq, Matrix.det_one]
+  linear_combination h
+
+/-- `Statement:` when `3 ≠ 0`, a matrix acting as `halfTurn` has trace `0`, as a swap does, and discriminant `-3 t ^ 2`, as the turn does, with `t ≠ 0` when `2 ≠ 0`. -/
+theorem halfTurn_trace_discr (h3 : (3 : K) ≠ 0) {M : GL (Fin 2) K}
+    (h : ∀ y : OnePoint K, M • y = halfTurn h3 • y) :
+    M.val.trace = 0 ∧ ∃ t : K, ((2 : K) ≠ 0 → t ≠ 0) ∧ M.val.discr = -3 * t ^ 2 := by
+  have tr : (halfTurn h3).val.trace = 0 := by
+    simp [halfTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two]
+  have d : (halfTurn h3).val.det = 3 := by
+    simp [halfTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two]; ring
+  obtain ⟨t, t0, a, -, c⟩ := invariants_of_smul_eq h
+  exact ⟨by rw [a, tr, mul_zero], 2 * t, fun h2 => mul_ne_zero h2 t0,
+    by rw [c, Matrix.discr_fin_two, tr, d]; ring⟩
+
+/-- `Statement:` CONTROL for `sort_by_trace` without membership in `anharmonic K`: when `2 ≠ 0` and `3 ≠ 0`, `halfTurn` has trace `0` and does not act as a swap. -/
+theorem halfTurn_not_swap (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
+    (halfTurn h3).val.trace = 0 ∧ ¬ ActsAsSwap (halfTurn h3) := by
+  refine ⟨(halfTurn_trace_discr h3 fun _ => rfl).1, fun h => ?_⟩
+  have h21 : (2 : K) ≠ 1 := fun e => one_ne_zero (α := K) (by linear_combination e)
+  rcases h with h | h | h <;> have := h ∞ <;> rw [halfTurn_infty h2 h3] at this <;>
+    simp [s01, s0i, s1i, h2, h21] at this
+
+/-- `Statement:` CONTROL for the turn: over `ℚ`, `[[0, 2], [-1/2, 1]]` has trace squared equal to determinant and acts neither as the turn nor as its inverse. -/
+example : ∃ M : GL (Fin 2) ℚ, M.val.trace ^ 2 = M.val.det ∧ ¬ ActsAsTurn M := by
+  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 2; -1/2, 1] (by norm_num [Matrix.det_fin_two_of]), ?_, ?_⟩
+  · norm_num [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two]
+  · rintro (h | h) <;> have := h ((0 : ℚ) : OnePoint ℚ) <;> rw [smul_some_eq_ite] at this
+    · rw [mobTurn_corners.2.1] at this
+      norm_num [Matrix.GeneralLinearGroup.mkOfDetNeZero] at this
+    · rw [mobTurn_inv_smul] at this
+      norm_num [Matrix.GeneralLinearGroup.mkOfDetNeZero, s01, s0i] at this
+
+/-- `Statement:` a matrix acting as a swap is `Matrix.IsParabolic` iff `2 = 0`. -/
+theorem swap_isParabolic_iff {M : GL (Fin 2) K} (h : ActsAsSwap M) : M.IsParabolic ↔ (2 : K) = 0 := by
+  obtain ⟨-, t, t0, d⟩ := swap_trace_discr h
+  constructor
+  · rintro ⟨-, h0⟩
+    have : (2 : K) ^ 2 * t ^ 2 = 0 := by rw [← h0, d]; ring
+    simpa [t0] using this
+  · intro h2
+    refine ⟨?_, by rw [d]; linear_combination 2 * t ^ 2 * h2⟩
+    rintro ⟨a, ha⟩
+    have hid : ∀ y : OnePoint K, M • y = y := fun y => by
+      have e : ∀ i j, M i j = a * (1 : GL (Fin 2) K) i j := by
+        intro i j; rw [← ha]; fin_cases i <;> fin_cases j <;> simp
+      rw [smul_eq_of_entries e y, one_smul]
+    exact ((anharmonic_sort (one_mem _) fun y => (hid y).symm).2 (Or.inl h)) rfl
+/-- `Statement:` a matrix acting as the turn or its inverse is `Matrix.IsParabolic` iff `3 = 0`. -/
+theorem turn_isParabolic_iff {M : GL (Fin 2) K} (h : ActsAsTurn M) : M.IsParabolic ↔ (3 : K) = 0 := by
+  obtain ⟨-, t, t0, d⟩ := turn_trace_discr h
+  constructor
+  · rintro ⟨-, h0⟩
+    have : (3 : K) * t ^ 2 = 0 := by linear_combination -h0 + d
+    simpa [t0] using this
+  · intro h3
+    refine ⟨?_, by rw [d]; linear_combination -t ^ 2 * h3⟩
+    rintro ⟨a, ha⟩
+    have hid : ∀ y : OnePoint K, M • y = y := fun y => by
+      have e : ∀ i j, M i j = a * (1 : GL (Fin 2) K) i j := by
+        intro i j; rw [← ha]; fin_cases i <;> fin_cases j <;> simp
+      rw [smul_eq_of_entries e y, one_smul]
+    exact ((anharmonic_sort (one_mem _) fun y => (hid y).symm).2 (Or.inr h)) rfl
+
+/-! ## § VIII. Fixed points -/
+
+omit [DecidableEq K] in
+/-- `Statement:` the points `s01` fixes: `∞` and `1/2` when `2 ≠ 0`, only `∞` when `2 = 0`. -/
+theorem fixedPoints_s01 : ((2 : K) ≠ 0 →
+      Function.fixedPoints (s01 : OnePoint K → OnePoint K) = {∞, (((2 : K)⁻¹ : K) : OnePoint K)}) ∧
+    ((2 : K) = 0 → Function.fixedPoints (s01 : OnePoint K → OnePoint K) = {∞}) := by
+  refine ⟨fun h2 => Set.ext fun y => ⟨fun h => ?_, ?_⟩, fun h2 => Set.ext fun y => ⟨fun h => ?_, ?_⟩⟩
+  · rcases fix01 y h with h | h
+    · exact Or.inl h
+    · exact Or.inr h.2
+  · rintro (rfl | rfl)
+    · rfl
+    · show s01 _ = _
+      simp only [s01, OnePoint.coe_eq_coe]; field_simp; ring
+  · exact (fix01 y h).resolve_right fun h => h.1 h2
+  · rintro rfl; rfl
+/-- `Statement:` the points `s0i` fixes are `1` and `-1`, over any field. -/
+theorem fixedPoints_s0i :
+    Function.fixedPoints (s0i : OnePoint K → OnePoint K) = {((1 : K) : OnePoint K), ((-1 : K) : OnePoint K)} := by
+  ext y
+  show s0i y = y ↔ _
+  induction y using OnePoint.rec with
+  | infty => simp [s0i]
+  | coe x =>
+    by_cases h0 : x = 0
+    · subst h0; simp [s0i, eq_comm (a := (0 : K))]
+    · simp only [s0i, h0, ite_false, OnePoint.coe_eq_coe, Set.mem_insert_iff, Set.mem_singleton_iff]
+      rw [← mul_eq_one_iff_inv_eq₀ h0, mul_self_eq_one_iff]
+/-- `Statement:` the points `s1i` fixes are `0` and `2`, over any field. -/
+theorem fixedPoints_s1i :
+    Function.fixedPoints (s1i : OnePoint K → OnePoint K) = {((0 : K) : OnePoint K), ((2 : K) : OnePoint K)} := by
+  ext y
+  show s1i y = y ↔ _
+  induction y using OnePoint.rec with
+  | infty => simp [s1i]
+  | coe x =>
+    by_cases h1 : x = 1
+    · subst h1
+      have : (1 : K) ≠ 2 := fun e => one_ne_zero (α := K) (by linear_combination -e)
+      simp [s1i, this]
+    · have d : x - 1 ≠ 0 := sub_ne_zero.2 h1
+      simp only [s1i, h1, ite_false, OnePoint.coe_eq_coe, Set.mem_insert_iff, Set.mem_singleton_iff]
+      rw [div_eq_iff d, ← sub_eq_zero (b := (2 : K)), ← mul_eq_zero]
+      constructor <;> intro h <;> linear_combination -h
+
+/-- `Statement:` a matrix acting as a swap fixes exactly two points when `2 ≠ 0`, and exactly one when `2 = 0`. -/
+theorem swap_ncard_fixedBy {M : GL (Fin 2) K} (h : ActsAsSwap M) :
+    ((2 : K) ≠ 0 → (MulAction.fixedBy (OnePoint K) M).ncard = 2) ∧
+      ((2 : K) = 0 → (MulAction.fixedBy (OnePoint K) M).ncard = 1) := by
+  have e : ∀ s : OnePoint K → OnePoint K, (∀ y, M • y = s y) →
+      MulAction.fixedBy (OnePoint K) M = Function.fixedPoints s := fun s hs => by
+    ext y; rw [MulAction.mem_fixedBy, hs]; rfl
+  rcases h with h | h | h <;> rw [e _ h]
+  · exact ⟨fun h2 => by rw [fixedPoints_s01.1 h2, Set.ncard_pair (OnePoint.infty_ne_coe _)],
+      fun h2 => by rw [fixedPoints_s01.2 h2, Set.ncard_singleton]⟩
+  · rw [fixedPoints_s0i]
+    refine ⟨fun h2 => Set.ncard_pair ?_, fun h2 => ?_⟩
+    · rw [Ne, OnePoint.coe_eq_coe]; intro e; exact h2 (by linear_combination e)
+    · rw [show (-1 : K) = 1 by linear_combination -h2, Set.pair_eq_singleton, Set.ncard_singleton]
+  · rw [fixedPoints_s1i]
+    refine ⟨fun h2 => Set.ncard_pair ?_, fun h2 => ?_⟩
+    · rw [Ne, OnePoint.coe_eq_coe]; exact Ne.symm h2
+    · rw [h2, Set.pair_eq_singleton, Set.ncard_singleton]
+
+/-- `Statement:` over any field, a point is fixed by the turn iff it is some `x` in `K` with `x ^ 2 - x + 1 = 0`. -/
+theorem mobTurn_fixed_iff (y : OnePoint K) :
+    (mobTurn : GL (Fin 2) K) • y = y ↔ ∃ x : K, y = (x : OnePoint K) ∧ x ^ 2 - x + 1 = 0 := by
+  induction y using OnePoint.rec with
+  | infty => rw [mobTurn_corners.1]; simp
+  | coe x =>
+    rw [← Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff]
+    have e : (mobTurn : GL (Fin 2) K).fixpointPolynomial.aeval x = -(x ^ 2 - x + 1) := by
+      simp [Matrix.GeneralLinearGroup.fixpointPolynomial, mobTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero]; ring
+    simp only [e, neg_eq_zero, OnePoint.coe_eq_coe, exists_eq_left']
+/-- `Statement:` every matrix acting as the turn or its inverse fixes the same points as `mobTurn`. -/
+theorem turn_fixedBy {M : GL (Fin 2) K} (h : ActsAsTurn M) :
+    MulAction.fixedBy (OnePoint K) M = MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) := by
+  ext y
+  rw [MulAction.mem_fixedBy, MulAction.mem_fixedBy]
+  rcases h with h | h <;> rw [h]
+  rw [inv_smul_eq_iff, eq_comm]
+
+/-- `Statement:` when `2 ≠ 0` and `r * r = -3`, the turn fixes exactly `(1 + r) / 2` and `(1 - r) / 2`. -/
+theorem mobTurn_fixedBy_of_sq (h2 : (2 : K) ≠ 0) {r : K} (hr : r * r = -3) :
+    MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) =
+      {(((1 + r) / 2 : K) : OnePoint K), (((1 - r) / 2 : K) : OnePoint K)} := by
+  ext y
+  rw [MulAction.mem_fixedBy, mobTurn_fixed_iff]
+  constructor
+  · rintro ⟨x, rfl, hx⟩
+    have : (2 * x - (1 + r)) * (2 * x - (1 - r)) = 0 := by linear_combination 4 * hx - hr
+    rcases mul_eq_zero.1 this with e | e
+    · left; rw [OnePoint.coe_eq_coe, eq_div_iff h2]; linear_combination e
+    · right; rw [Set.mem_singleton_iff, OnePoint.coe_eq_coe, eq_div_iff h2]; linear_combination e
+  · rintro (rfl | rfl) <;> refine ⟨_, rfl, ?_⟩ <;> field_simp <;> linear_combination hr
+/-- `Statement:` over a field with `2 ≠ 0`, the turn fixes a point iff `-3` is a square. -/
+theorem mobTurn_fixes_iff (h2 : (2 : K) ≠ 0) :
+    (∃ y : OnePoint K, (mobTurn : GL (Fin 2) K) • y = y) ↔ IsSquare (-3 : K) := by
+  constructor
+  · rintro ⟨y, hy⟩
+    obtain ⟨x, -, hx⟩ := (mobTurn_fixed_iff y).1 hy
+    exact ⟨2 * x - 1, by linear_combination -4 * hx⟩
+  · rintro ⟨r, hr⟩
+    refine ⟨(((1 + r) / 2 : K) : OnePoint K), ?_⟩
+    rw [← MulAction.mem_fixedBy, mobTurn_fixedBy_of_sq h2 hr.symm]; exact Or.inl rfl
+/-- `Statement:` when `2 ≠ 0`, `3 ≠ 0` and `-3` is a square, the turn fixes exactly two points. -/
+theorem mobTurn_ncard_fixedBy (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (hs : IsSquare (-3 : K)) :
+    (MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K)).ncard = 2 := by
+  obtain ⟨r, hr⟩ := hs
+  rw [mobTurn_fixedBy_of_sq h2 hr.symm, Set.ncard_pair]
+  rw [Ne, OnePoint.coe_eq_coe, div_left_inj' h2]
+  intro e
+  have r0 : r = 0 := (mul_eq_zero.1 (by linear_combination e : (2 : K) * r = 0)).resolve_left h2
+  exact h3 (by rw [r0] at hr; linear_combination -hr)
+/-- `Statement:` when `3 = 0`, the turn fixes exactly one point, `-1`. -/
+theorem mobTurn_fixedBy_char_three (h3 : (3 : K) = 0) :
+    MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) = {((-1 : K) : OnePoint K)} := by
+  ext y
+  rw [MulAction.mem_fixedBy, mobTurn_fixed_iff, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨x, rfl, hx⟩
+    have : (x + 1) ^ 2 = 0 := by linear_combination hx + x * h3
+    rw [OnePoint.coe_eq_coe]; linear_combination pow_eq_zero_iff (n := 2) (by norm_num) |>.1 this
+  · rintro rfl; exact ⟨-1, rfl, by linear_combination h3⟩
+/-- `Statement:` over a field with `3 ≠ 0`, `2 = 0` included, the turn fixes a point iff `K` has a primitive cube root of unity. -/
+theorem mobTurn_fixes_iff_primitiveRoot (h3 : (3 : K) ≠ 0) :
+    (∃ y : OnePoint K, (mobTurn : GL (Fin 2) K) • y = y) ↔ ∃ z : K, IsPrimitiveRoot z 3 := by
+  constructor
+  · rintro ⟨y, hy⟩
+    obtain ⟨x, -, hx⟩ := (mobTurn_fixed_iff y).1 hy
+    refine ⟨-x, ?_⟩
+    rw [IsPrimitiveRoot.iff_orderOf]
+    refine orderOf_eq_prime (by linear_combination -(x + 1) * hx) fun e => h3 ?_
+    have : x = -1 := by linear_combination -e
+    rw [this] at hx; linear_combination hx
+  · rintro ⟨z, hz⟩
+    refine ⟨((-z : K) : OnePoint K), (mobTurn_fixed_iff _).2 ⟨_, rfl, ?_⟩⟩
+    have h1 : z - 1 ≠ 0 := sub_ne_zero.2 (hz.ne_one (by norm_num))
+    exact (mul_eq_zero.1 (by linear_combination hz.pow_eq_one : (z - 1) * ((-z) ^ 2 - (-z) + 1) = 0)).resolve_left h1
+
+/-- `Statement:` when `3 ≠ 0`, `2 = 0` included, and `z` is a primitive cube root of unity, the turn fixes exactly two points, `-z` and `1 + z`. -/
+theorem mobTurn_fixedBy_of_primitiveRoot (h3 : (3 : K) ≠ 0) {z : K} (hz : IsPrimitiveRoot z 3) :
+    MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) = {((-z : K) : OnePoint K), ((1 + z : K) : OnePoint K)} ∧
+      (MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K)).ncard = 2 := by
+  have h1 : z - 1 ≠ 0 := sub_ne_zero.2 (hz.ne_one (by norm_num))
+  have q : z ^ 2 + z + 1 = 0 :=
+    (mul_eq_zero.1 (by linear_combination hz.pow_eq_one : (z - 1) * (z ^ 2 + z + 1) = 0)).resolve_left h1
+  have e : MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) =
+      {((-z : K) : OnePoint K), ((1 + z : K) : OnePoint K)} := by
+    ext y
+    rw [MulAction.mem_fixedBy, mobTurn_fixed_iff]
+    constructor
+    · rintro ⟨x, rfl, hx⟩
+      rcases mul_eq_zero.1 (by linear_combination hx - q : (x + z) * (x - (1 + z)) = 0) with e | e
+      · left; rw [OnePoint.coe_eq_coe]; linear_combination e
+      · right; rw [Set.mem_singleton_iff, OnePoint.coe_eq_coe]; linear_combination e
+    · rintro (rfl | rfl)
+      · exact ⟨_, rfl, by linear_combination q⟩
+      · exact ⟨_, rfl, by linear_combination q⟩
+  refine ⟨e, ?_⟩
+  rw [e, Set.ncard_pair]
+  rw [Ne, OnePoint.coe_eq_coe]
+  intro d
+  exact h3 (by linear_combination 4 * q + (1 + 2 * z) * d)
+
+/-- `Statement:` CONTROL for `mobTurn_fixes_iff` without `2 ≠ 0`: in `ZMod 2`, `-3` is a square and the turn fixes no point. -/
+example : IsSquare (-3 : ZMod 2) ∧ ¬ ∃ y : OnePoint (ZMod 2), (mobTurn : GL (Fin 2) (ZMod 2)) • y = y := by
+  refine ⟨⟨1, by decide⟩, ?_⟩
+  rintro ⟨y, hy⟩
+  obtain ⟨x, -, hx⟩ := (mobTurn_fixed_iff y).1 hy
+  revert x; decide
+/-- `Statement:` CONTROL for `mobTurn_fixes_iff_primitiveRoot` without `3 ≠ 0`: in `ZMod 3` the turn fixes a point and there is no primitive cube root of unity. -/
+example : (∃ y : OnePoint (ZMod 3), (mobTurn : GL (Fin 2) (ZMod 3)) • y = y) ∧ ¬ ∃ z : ZMod 3, IsPrimitiveRoot z 3 := by
+  refine ⟨⟨_, (mobTurn_fixed_iff _).2 ⟨-1, rfl, by decide⟩⟩, ?_⟩
+  rintro ⟨z, hz⟩
+  have h : ∀ z : ZMod 3, z ^ 3 = 1 → z = 1 := by decide
+  exact hz.ne_one (by norm_num) (h z hz.pow_eq_one)
+/-- `Statement:` in the field with four elements, where `2 = 0` too, the turn fixes a point. -/
+example [DecidableEq (GaloisField 2 2)] : (2 : GaloisField 2 2) = 0 ∧
+    ∃ y : OnePoint (GaloisField 2 2), (mobTurn : GL (Fin 2) (GaloisField 2 2)) • y = y := by
+  have h2 : (2 : GaloisField 2 2) = 0 := by exact_mod_cast CharP.cast_eq_zero (GaloisField 2 2) 2
+  have hc : Nat.card (GaloisField 2 2) = 4 := by rw [GaloisField.card 2 2 (by norm_num)]; norm_num
+  refine ⟨h2, ?_⟩
+  obtain ⟨x, h0, h1⟩ : ∃ x : GaloisField 2 2, x ≠ 0 ∧ x ≠ 1 := by
+    by_contra h
+    push Not at h
+    have := Set.ncard_le_ncard (fun x _ => by by_cases h0 : x = 0 <;> simp [h0, h x] :
+      (Set.univ : Set (GaloisField 2 2)) ⊆ {0, 1})
+    rw [Set.ncard_univ, hc, Set.ncard_pair zero_ne_one] at this
+    omega
+  let _ := Fintype.ofFinite (GaloisField 2 2)
+  have hp : x ^ 4 = x := by
+    have := FiniteField.pow_card x
+    rwa [← Nat.card_eq_fintype_card, hc] at this
+  refine ⟨(x : OnePoint _), (mobTurn_fixed_iff _).2 ⟨x, rfl, ?_⟩⟩
+  have : x * (x - 1) * (x ^ 2 - x + 1) = 0 := by linear_combination hp - (x ^ 3 - x ^ 2) * h2
+  exact (mul_eq_zero.1 this).resolve_left (mul_ne_zero h0 (sub_ne_zero.2 h1))
+
+/-- `Statement:` when `3 ≠ 0`, `halfTurn` and the turn fix the same points iff `2 ≠ 0`. -/
+theorem halfTurn_fixedBy_iff (h3 : (3 : K) ≠ 0) :
+    MulAction.fixedBy (OnePoint K) (halfTurn h3) = MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) ↔
+      (2 : K) ≠ 0 := by
+  constructor
+  · intro h h2
+    have : (∞ : OnePoint K) ∈ MulAction.fixedBy (OnePoint K) (mobTurn : GL (Fin 2) K) :=
+      h ▸ (halfTurn_trivial_iff h3).2 h2 ∞
+    rw [MulAction.mem_fixedBy, mobTurn_corners.1] at this
+    exact OnePoint.coe_ne_infty _ this
+  · intro h2
+    ext y
+    rw [MulAction.mem_fixedBy, MulAction.mem_fixedBy, mobTurn_fixed_iff]
+    induction y using OnePoint.rec with
+    | infty => rw [halfTurn_infty h2 h3]; simp
+    | coe x =>
+      rw [← Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff]
+      have e : (halfTurn h3).fixpointPolynomial.aeval x = 2 * (x ^ 2 - x + 1) := by
+        simp [Matrix.GeneralLinearGroup.fixpointPolynomial, halfTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero]; ring
+      simp only [e, mul_eq_zero, h2, false_or, OnePoint.coe_eq_coe, exists_eq_left']
+
+/-- `Statement:` CONTROL for `3 ≠ 0`: when `3 = 0` the matrix of `halfTurn` has determinant `0`, so it is no Möbius map. -/
+example (h3 : (3 : K) = 0) : (!![1, -2; 2, -1] : Matrix (Fin 2) (Fin 2) K).det = 0 := by
+  rw [Matrix.det_fin_two_of]; linear_combination h3
+
+end Turn
+
+/-! ## § IX. Over an ordered field -/
+
+section Ordered
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- `Statement:` over a linearly ordered field, every matrix acting as a swap is hyperbolic. -/
+theorem swap_isHyperbolic {M : GL (Fin 2) K} (h : ActsAsSwap M) : M.IsHyperbolic := by
+  obtain ⟨-, t, t0, d⟩ := swap_trace_discr h
+  show 0 < M.val.discr
+  rw [d]; positivity
+/-- `Statement:` over a linearly ordered field, every matrix acting as the turn or its inverse is elliptic. -/
+theorem turn_isElliptic {M : GL (Fin 2) K} (h : ActsAsTurn M) : M.IsElliptic := by
+  obtain ⟨-, t, t0, d⟩ := turn_trace_discr h
+  show M.val.discr < 0
+  have : 0 < t ^ 2 := by positivity
+  rw [d]; linarith
+/-- `Statement:` over a linearly ordered field, every matrix acting as `halfTurn` has trace `0`, as the swaps do, and is elliptic, as the turn is. -/
+theorem halfTurn_isElliptic {M : GL (Fin 2) K} (h : ∀ y : OnePoint K, M • y = halfTurn (three_ne_zero' K) • y) :
+    M.val.trace = 0 ∧ M.IsElliptic := by
+  obtain ⟨tr, t, t0, d⟩ := halfTurn_trace_discr _ h
+  refine ⟨tr, ?_⟩
+  show M.val.discr < 0
+  have := t0 two_ne_zero
+  have : 0 < t ^ 2 := by positivity
+  rw [d]; linarith
+/-- `Statement:` CONTROL: the identity matrix acts as neither, and is neither hyperbolic nor elliptic. -/
+example : ¬ (1 : GL (Fin 2) K).IsHyperbolic ∧ ¬ (1 : GL (Fin 2) K).IsElliptic := by
+  have : (1 : GL (Fin 2) K).val.discr = 0 := by
+    rw [Matrix.discr_fin_two]; simp; norm_num
+  exact ⟨fun h => (ne_of_gt h) this, fun h => (ne_of_lt h) this⟩
+
+end Ordered
+
+open scoped ComplexOrder in
+open Classical in
+/-- `Statement:` CONTROL for the linear order: over `ℂ` with Mathlib's partial order `ComplexOrder`, `mobTurn` is elliptic and a matrix acting as the turn is hyperbolic. -/
+example : (mobTurn : GL (Fin 2) ℂ).IsElliptic ∧ ∃ M : GL (Fin 2) ℂ, ActsAsTurn M ∧ M.IsHyperbolic := by
+  constructor
+  · show Matrix.discr _ < 0
+    rw [Matrix.discr_fin_two]
+    simp [mobTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two]
+  · refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, Complex.I; -Complex.I, Complex.I]
+      (by simp [Matrix.det_fin_two_of]), Or.inl (smul_eq_of_entries (t := Complex.I) fun i j => ?_), ?_⟩
+    · fin_cases i <;> fin_cases j <;> simp [mobTurn, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    · show 0 < Matrix.discr _
+      rw [Matrix.discr_fin_two]
+      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two]
+
+/-! ## § X. The norm of `trace ^ 2 / det` -/
+
+/-- `Statement:` over any field, `trace ^ 2 / det` is `0` on every matrix acting as a swap and `1` on every matrix acting as the turn or its inverse. -/
+theorem trace_sq_div_det {K : Type*} [Field K] [DecidableEq K] (M : GL (Fin 2) K) :
+    (ActsAsSwap M → M.val.trace ^ 2 / M.val.det = 0) ∧ (ActsAsTurn M → M.val.trace ^ 2 / M.val.det = 1) :=
+  ⟨fun h => by rw [(swap_trace_discr h).1]; simp,
+    fun h => by rw [(turn_trace_discr h).1]; exact div_self M.det_ne_zero⟩
+/-- `Statement:` over every normed field, `‖trace ^ 2 / det‖ ≤ 1` for every matrix acting as one of the five maps. -/
+theorem norm_trace_sq_div_det_le {K : Type*} [NormedField K] [DecidableEq K] {M : GL (Fin 2) K}
+    (h : ActsAsSwap M ∨ ActsAsTurn M) : ‖M.val.trace ^ 2 / M.val.det‖ ≤ 1 := by
+  rcases h with h | h
+  · rw [(trace_sq_div_det M).1 h]; simp
+  · rw [(trace_sq_div_det M).2 h]; simp
+/-- `Statement:` CONTROL: over `ℝ` the identity matrix is outside the bound, with the value `4`. -/
+example : ‖(1 : GL (Fin 2) ℝ).val.trace ^ 2 / (1 : GL (Fin 2) ℝ).val.det‖ = 4 := by
+  norm_num [Matrix.trace_fin_two]
+
+section Padic
+
+open Classical in
+/-- `Statement:` over `ℚ_[2]`, the matrix `[[2, 0], [0, 1]]`, acting as `x ↦ 2 x`, is outside the bound: the norm is `2`. -/
+theorem double_norm_trace_sq_div_det : ∃ M : GL (Fin 2) ℚ_[2],
+    (∀ x : ℚ_[2], M • (x : OnePoint ℚ_[2]) = ((2 * x : ℚ_[2]) : OnePoint ℚ_[2])) ∧
+      ‖M.val.trace ^ 2 / M.val.det‖ = 2 := by
+  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![2, 0; 0, 1] (by simp [Matrix.det_fin_two_of]), fun x => ?_, ?_⟩
+  · rw [smul_some_eq_ite]; simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  · have h3 : ‖(3 : ℚ_[2])‖ = 1 := by
+      have := (Padic.norm_natCast_eq_one_iff (p := 2) (n := 3)).2 (by norm_num); exact_mod_cast this
+    have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by have := Padic.norm_p (p := 2); exact_mod_cast this
+    have e : (2 : ℚ_[2]) + 1 = 3 := by norm_num
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, Matrix.det_fin_two, e, h3, h2]
+
+/-- `Statement:` `-3` is not a square in `ℚ_[2]`: modulo 8 it is `5`, and no square is. -/
+theorem neg_three_not_isSquare_q2 : ¬ IsSquare (-3 : ℚ_[2]) := by
+  rintro ⟨x, hx⟩
+  have h3 : ‖(-3 : ℚ_[2])‖ = 1 := by
+    rw [norm_neg]
+    have := (Padic.norm_natCast_eq_one_iff (p := 2) (n := 3)).2 (by norm_num); exact_mod_cast this
+  have hn : ‖x‖ ≤ 1 := by
+    rw [hx, norm_mul] at h3
+    nlinarith [norm_nonneg x]
+  obtain ⟨z, rfl⟩ : ∃ z : ℤ_[2], (z : ℚ_[2]) = x := ⟨⟨x, hn⟩, rfl⟩
+  have hz : (-3 : ℤ_[2]) = z * z := PadicInt.ext (by
+    rw [PadicInt.coe_mul, PadicInt.coe_neg, show ((3 : ℤ_[2]) : ℚ_[2]) = 3 from rfl]; exact hx)
+  have h8 := congrArg (PadicInt.toZModPow (p := 2) 3) hz
+  rw [map_mul, map_neg, map_ofNat] at h8
+  generalize PadicInt.toZModPow (p := 2) 3 z = a at h8
+  revert a; decide
+open Classical in
+/-- `Statement:` over `ℚ_[2]` the number of fixed points separates what the bound does not: a matrix acting as a swap fixes two points, and one acting as the turn or its inverse fixes none. -/
+theorem q2_fixed_separates (M : GL (Fin 2) ℚ_[2]) :
+    (ActsAsSwap M → (MulAction.fixedBy (OnePoint ℚ_[2]) M).ncard = 2) ∧
+      (ActsAsTurn M → MulAction.fixedBy (OnePoint ℚ_[2]) M = ∅) := by
+  refine ⟨fun h => (swap_ncard_fixedBy h).1 two_ne_zero, fun h => ?_⟩
+  rw [turn_fixedBy h, Set.eq_empty_iff_forall_notMem]
+  exact fun y hy => neg_three_not_isSquare_q2 ((mobTurn_fixes_iff two_ne_zero).1 ⟨y, hy⟩)
+
+/-- `Statement:` 7 is prime, as a `Fact`. -/
+theorem fact7 : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+attribute [local instance] fact7
+
+open Classical in
+/-- `Statement:` CONTROL: over `ℚ_[7]` the number of fixed points does not separate them: `-3` is a square there (`hensels_lemma`, from `2`), and the turn fixes two points, as a swap does. -/
+theorem q7_fixed_not_separates : IsSquare (-3 : ℚ_[7]) ∧
+    (MulAction.fixedBy (OnePoint ℚ_[7]) (mobTurn : GL (Fin 2) ℚ_[7])).ncard = 2 := by
+  have hs : IsSquare (-3 : ℚ_[7]) := by
+    let F : Polynomial ℤ := Polynomial.X ^ 2 + 3
+    have h7 : ‖(7 : ℤ_[7])‖ = 7⁻¹ := by
+      have := PadicInt.norm_p (p := 7); exact_mod_cast this
+    have h4 : ‖(4 : ℤ_[7])‖ = 1 := by
+      refine le_antisymm (PadicInt.norm_le_one _) (not_lt.1 fun h => ?_)
+      have : ‖((4 : ℤ) : ℤ_[7])‖ < 1 := by exact_mod_cast h
+      rw [PadicInt.norm_int_lt_one_iff_dvd] at this
+      norm_num at this
+    have ha : Polynomial.aeval (2 : ℤ_[7]) F = 7 := by simp [F, map_ofNat]; norm_num
+    have hd : Polynomial.aeval (2 : ℤ_[7]) (Polynomial.derivative F) = 4 := by
+      simp [F, map_ofNat]; norm_num
+    obtain ⟨z, hz, -⟩ := hensels_lemma (F := F) (a := 2) (by rw [ha, hd, h7, h4]; norm_num)
+    refine ⟨(z : ℚ_[7]), ?_⟩
+    have h0 : z ^ 2 + 3 = 0 := by simpa [F, map_ofNat] using hz
+    have h' : ((z ^ 2 + 3 : ℤ_[7]) : ℚ_[7]) = 0 := by rw [h0]; simp
+    rw [PadicInt.coe_add, PadicInt.coe_pow, show ((3 : ℤ_[7]) : ℚ_[7]) = 3 from rfl] at h'
+    linear_combination -h'
+  exact ⟨hs, mobTurn_ncard_fixedBy two_ne_zero three_ne_zero hs⟩
+
+end Padic
+
 end ZeroParadox.CornerCentralizer
 
 section PurityCheck
@@ -666,4 +1314,47 @@ open ZeroParadox.CornerCentralizer
 #print axioms patch_commutes
 #print axioms patch_not_mob
 #print axioms mob01_control
+#print axioms mobTurn
+#print axioms mobTurn_smul
+#print axioms mobTurn_inv_smul
+#print axioms mobTurn_coe
+#print axioms mobTurn_inv_coe
+#print axioms mobTurn_corners
+#print axioms mobTurn_iterate_three
+#print axioms ActsAsSwap
+#print axioms ActsAsTurn
+#print axioms permTurn
+#print axioms mem_anharmonic_iff
+#print axioms anharmonic_sort
+#print axioms invariants_of_smul_eq
+#print axioms swap_trace_discr
+#print axioms turn_trace_discr
+#print axioms sort_by_trace
+#print axioms halfTurn_trace_discr
+#print axioms halfTurn_not_swap
+#print axioms swap_isParabolic_iff
+#print axioms turn_isParabolic_iff
+#print axioms fixedPoints_s01
+#print axioms fixedPoints_s0i
+#print axioms fixedPoints_s1i
+#print axioms swap_ncard_fixedBy
+#print axioms mobTurn_fixed_iff
+#print axioms turn_fixedBy
+#print axioms mobTurn_fixedBy_of_sq
+#print axioms mobTurn_fixes_iff
+#print axioms mobTurn_ncard_fixedBy
+#print axioms mobTurn_fixedBy_char_three
+#print axioms mobTurn_fixes_iff_primitiveRoot
+#print axioms mobTurn_fixedBy_of_primitiveRoot
+#print axioms halfTurn_fixedBy_iff
+#print axioms swap_isHyperbolic
+#print axioms turn_isElliptic
+#print axioms halfTurn_isElliptic
+#print axioms trace_sq_div_det
+#print axioms norm_trace_sq_div_det_le
+#print axioms double_norm_trace_sq_div_det
+#print axioms neg_three_not_isSquare_q2
+#print axioms q2_fixed_separates
+#print axioms fact7
+#print axioms q7_fixed_not_separates
 end PurityCheck

@@ -7,6 +7,12 @@ the dihedral group of order 6 (the identification is classical and is not built 
 three swaps? It is answered twice, for candidates inside that group and for candidates among all Möbius maps, and both answers are
 proved; they differ when `2 ≠ 0` and `3 ≠ 0`.
 
+The second half of the file sorts the members of the group. They are the identity, the three swaps, the turn `x ↦ 1 / (1 - x)` and its
+inverse (`mem_anharmonic_iff`). On a matrix, the trace tells the swaps from the turn and its inverse over every field (`sort_by_trace`); the
+sign of the discriminant does so over a linearly ordered field (`swap_isHyperbolic`, `turn_isElliptic`); the number of fixed points does so
+over `ℚ_[2]` and not over `ℚ_[7]` (`q2_fixed_separates`, `q7_fixed_not_separates`). These pieces follow from known results (Sources), and no
+novelty is claimed for them.
+
 ## What is proved
 
 Möbius maps are Mathlib's action of `GL (Fin 2) K` on `OnePoint K`, `OnePoint.instGLAction`: the matrix `[[a, b], [c, d]]` acts as
@@ -32,12 +38,62 @@ Möbius maps are Mathlib's action of `GL (Fin 2) K` on `OnePoint K`, `OnePoint.i
   `2 ≠ 0` and `3 ≠ 0`, `halfTurn` is not in `anharmonic K` (`halfTurn_not_mem`).
 - § V, over `ℚ`. `halfTurn` is `hSwap` of `CornerTwin` (`halfTurn_eq_hSwap`), so the Möbius maps commuting with the three swaps are
   exactly the identity and `hSwap` (`centralizer_rat`), and no member of `anharmonic ℚ` acts as `hSwap` (`hSwap_not_mem`).
+- § VI, over any field. `mobTurn`, the matrix `[[0, 1], [-1, 1]]`, acts as `s01` then `s0i` (`mobTurn_smul`), which off `1` is
+  `x ↦ 1 / (1 - x)` (`mobTurn_coe`); its inverse, off `0`, is `x ↦ (x - 1) / x` (`mobTurn_inv_coe`). The turn sends `∞` to `0` to `1` to `∞`
+  (`mobTurn_corners`), and its third iterate is the identity (`mobTurn_iterate_three`). A permutation of `OnePoint K` is in `anharmonic K`
+  iff it is the identity, one of the three swaps, the turn or its inverse (`mem_anharmonic_iff`); that these are pairwise different is not
+  stated. Below, a matrix "acts as a swap" when it acts as one of the three (`ActsAsSwap`), and "acts as the turn" when it acts as the
+  turn or as its inverse (`ActsAsTurn`).
+- § VII, over any field. Two matrices that act alike differ by one factor `t ≠ 0`: the trace changes by `t`, the determinant and the
+  discriminant by `t²` (`invariants_of_smul_eq`). So these three values belong to the matrix, while the
+  ratio `trace² / det` is the same for both and belongs to the map.
+  - A matrix acting as a swap has trace `0` and discriminant `4t²`, `t ≠ 0` (`swap_trace_discr`).
+  - A matrix acting as the turn has `trace² = det` and discriminant `-3t²`, `t ≠ 0` (`turn_trace_discr`).
+  - Among matrices acting as a member of `anharmonic K` other than the identity, trace `0` marks the swaps and `trace² = det` marks the turn
+    and its inverse (`sort_by_trace`).
+  - A matrix acting as a swap is `Matrix.IsParabolic` iff `2 = 0` (`swap_isParabolic_iff`); one acting as the turn, iff `3 = 0`
+    (`turn_isParabolic_iff`).
+  - When `3 ≠ 0`, `halfTurn` has trace `0`, as a swap does, and discriminant `-3t²`, as the turn does, with
+    `t ≠ 0` when `2 ≠ 0` (`halfTurn_trace_discr`).
+- § VIII, over any field: the number of points of `OnePoint K` each map fixes.
+
+  | `K` | each swap | the turn, and its inverse |
+  |---|---|---|
+  | `2 ≠ 0` and `3 ≠ 0` | 2 | 2 if `-3` is a square in `K`, otherwise 0 |
+  | `2 = 0` | 1 | 2 if `K` has a primitive cube root of unity, otherwise 0 |
+  | `3 = 0` | 2 | 1, the point `-1` |
+
+  - The swaps: `swap_ncard_fixedBy`. `s01` fixes `∞`, and `1/2` when `2 ≠ 0` (`fixedPoints_s01`); `s0i` fixes `1` and `-1`
+    (`fixedPoints_s0i`); `s1i` fixes `0` and `2` (`fixedPoints_s1i`).
+  - The turn fixes exactly the `x` in `K` with `x² - x + 1 = 0` (`mobTurn_fixed_iff`), and every matrix acting as the turn or its inverse
+    fixes the same points (`turn_fixedBy`).
+  - When `2 ≠ 0`, the turn fixes a point iff `-3` is a square (`mobTurn_fixes_iff`); the points are `(1 + r) / 2` and `(1 - r) / 2` with
+    `r² = -3` (`mobTurn_fixedBy_of_sq`), and they are two when also `3 ≠ 0` (`mobTurn_ncard_fixedBy`).
+  - When `3 ≠ 0`, with `2 = 0` allowed, it fixes a point iff `K` has a primitive cube root of unity (`mobTurn_fixes_iff_primitiveRoot`); for
+    such a root `z` the points are `-z` and `1 + z`, two of them (`mobTurn_fixedBy_of_primitiveRoot`).
+  - When `3 = 0`, it fixes `-1` alone (`mobTurn_fixedBy_char_three`).
+  - When `3 ≠ 0`, `halfTurn` fixes the same points as the turn iff `2 ≠ 0` (`halfTurn_fixedBy_iff`). When `2 = 0` it fixes every point, as it
+    acts as the identity (`halfTurn_trivial_iff`).
+- § IX, over a linearly ordered field. "Hyperbolic" and "elliptic" here are Mathlib's classes of matrices: discriminant positive
+  (`Matrix.IsHyperbolic`) and negative (`Matrix.IsElliptic`). Every matrix acting as a swap is hyperbolic (`swap_isHyperbolic`), and every
+  matrix acting as the turn is elliptic (`turn_isElliptic`). One acting as `halfTurn` has trace `0` and is elliptic (`halfTurn_isElliptic`).
+  Other authors class the swaps differently (Sources).
+- § X. `trace² / det` is `0` on a matrix acting as a swap and `1` on one acting as the turn, over any field (`trace_sq_div_det`). So its norm
+  is at most `1` over every normed field (`norm_trace_sq_div_det_le`), and the bound does not tell the two kinds apart. The number of fixed
+  points does over `ℚ_[2]`: a matrix acting as a swap fixes two points and one acting as the turn fixes none (`q2_fixed_separates`), because
+  `-3` is not a square there (`neg_three_not_isSquare_q2`). Over `ℚ_[7]` it does not: `-3` is a square and the turn fixes two points
+  (`q7_fixed_not_separates`), and so does each swap (`swap_ncard_fixedBy`).
 
 The two answers fit together when `2 ≠ 0` and `3 ≠ 0`: then the ambient centralizer is the identity and `halfTurn`, and the group meets
 it only in the identity, because `halfTurn` moves the corner `∞` to `1/2`. The proof of `inside` takes that route on the branch
 `2 ≠ 0`; on the branch `2 = 0` the second matrix form already acts as the identity.
 
 `Statement:` INVARIANT. Running `halfTurn` backwards is running it forwards, over every field with `3 ≠ 0` (`halfTurn_halfTurn`).
+
+`Statement:` INVARIANT. The turn and its inverse fix the same points, over every field (`turn_fixedBy`).
+
+`Statement:` CARRIER. How many points the turn fixes depends on the field: none over `ℚ_[2]` (`q2_fixed_separates`), two over `ℚ_[7]`
+(`q7_fixed_not_separates`), one when `3 = 0` (`mobTurn_fixedBy_char_three`).
 
 `Statement:` CARRIER. Whether the ambient centralizer has a second element depends on the field: a Möbius map commuting with the three
 swaps and not acting as the identity exists iff `2 ≠ 0` and `3 ≠ 0` (`centralizer_nontrivial_iff`). So the commuting Möbius maps act
@@ -47,13 +103,29 @@ one way, as the identity, otherwise: when `2 = 0` and `3 ≠ 0`, `halfTurn` acts
 
 ## Controls
 
-Both controls are over `ℚ`.
+For the centralizer, over `ℚ`:
 
 - Without the Möbius restriction the answer is larger: `patch`, equal to `hSwap` on the corners and harmonic points and to the identity
   elsewhere, commutes with the three swaps (`patch_commutes`) and is not a Möbius map (`patch_not_mob`): it fixes `3`, `4` and `5` and
   moves `∞`.
 - Commuting with one swap is not commuting with all: `mob01`, the matrix of `s01`, commutes with `s01` and not with `s0i`
   (`mob01_control`), and its matrix has neither form of `centralizer_entries` (the `example` on the entries of `mob01`).
+
+For the sort, over the field named in each. Those without a name are `example`s beside the theorem they test:
+
+- The turn has order exactly three in every field: its first and second iterates are not the identity.
+- `sort_by_trace` without `g ≠ 1`: when `2 = 0` the identity matrix has trace `0`, and when `3 = 0` its trace squared is its determinant.
+- `sort_by_trace` outside the group: when `2 ≠ 0` and `3 ≠ 0`, `halfTurn` has trace `0` and does not act as a swap (`halfTurn_not_swap`); over
+  `ℚ`, `[[0, 2], [-1/2, 1]]` has `trace² = det` and acts neither as the turn nor as its inverse.
+- `mobTurn_fixes_iff` without `2 ≠ 0`: in `ZMod 2`, `-3` is a square and the turn fixes no point. The primitive cube root is the test there: in
+  the field with four elements, where `2 = 0` too, the turn fixes a point.
+- `mobTurn_fixes_iff_primitiveRoot` without `3 ≠ 0`: in `ZMod 3` the turn fixes a point and there is no primitive cube root of unity.
+- `halfTurn` without `3 ≠ 0`: its matrix has determinant `0`.
+- The classes of § IX: over a linearly ordered field the identity matrix is neither hyperbolic nor elliptic. Over `ℂ` with Mathlib's
+  partial order `ComplexOrder`, `mobTurn` is elliptic and another matrix acting as the turn is hyperbolic, so there the class belongs to the
+  matrix and not to the map.
+- The bound of § X: over `ℝ` the identity matrix gives the value `4`; over `ℚ_[2]` a matrix acting as `x ↦ 2x` gives norm `2`
+  (`double_norm_trace_sq_div_det`).
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
@@ -120,16 +192,20 @@ its entries in `K`. What this file adds is `halfTurn` written in the coordinates
 
 ## Not proved here
 
-- That `anharmonic K` has six elements, or an isomorphism with `DihedralGroup 3`.
-- When `2 ≠ 0` and `3 ≠ 0`: the fixed points of `halfTurn`, the roots of `x² - x + 1`, or that it is the half-turn about the axis of
-  the order-3 rotation `x ↦ 1 / (1 - x)`.
+- That `anharmonic K` has six elements, or an isomorphism with `DihedralGroup 3`. Its members are listed (`mem_anharmonic_iff`), and that they
+  are pairwise different is not stated.
+- When `2 ≠ 0` and `3 ≠ 0`: that `halfTurn` is the half-turn about the axis of the order-3 rotation `x ↦ 1 / (1 - x)`. The two maps fix the
+  same points (`halfTurn_fixedBy_iff`), the roots of `x² - x + 1` in `K` (`mobTurn_fixed_iff`); no axis or angle is built here.
+- A classification of Möbius maps over `ℚ_[p]`. § X gives the norm of `trace² / det` and counts fixed points for the maps named there.
 - Which maps of the projective line, Möbius or not, commute with the three swaps. Over `ℚ` some that are not Möbius maps do: `patch`
   is one (`patch_commutes`, `patch_not_mob`).
 - Other values of `n`.
 
 ## Sources
 
-Searched 2026-12-31. A null result says nothing about what exists.
+Searched 2026-12-31 for the centralizer, and 2027-01-01 for the sort. A null result says nothing about what exists.
+
+### The centralizer
 
 - Mathlib: `OnePoint.instGLAction`, `OnePoint.smul_some_eq_ite` and `OnePoint.smul_infty_eq_ite`
   (`Mathlib/Topology/Compactification/OnePoint/ProjectiveLine.lean`), the representation used; `DihedralGroup.center_eq_bot_of_odd_ne_one`
@@ -163,3 +239,45 @@ follows: our corpus; the pinned Mathlib; the local papers library; theoremsearch
 Lean, Coq, Isabelle and Agda; the pinned public repositories; Metamath's `set.mm`; the Lean Reservoir package index, by package name and
 description; LeanExplore, on a local copy with data of 2026-07-14; GigaLean, by fragments of declaration names, on its index built
 2026-12-30; the open web; and the papers citing Behrend and Noohi and cited by them, by title.
+
+### The sort: trace, discriminant and fixed points
+
+The values of §§ VII to X are substitutions of these maps into known results.
+
+- Trace and order. Faber, arXiv:1112.1999v4, Lemma 3.3 (PDF p. 6), over an algebraically closed field of any characteristic: a nontrivial
+  element of PGL2 has order 2 iff its trace is `0`, and order 3 iff its trace squared is its determinant. In Lean, for order 2, over any field
+  with `2 ≠ 0`: TauCeti at commit `0670fb52`, `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjGenLinGroup/KleinFour.lean`,
+  `Matrix.ProjGenLinGroup.orderOf_mk_eq_two_iff_trace_eq_zero`. Read at that commit; not built.
+- The fixed points. A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, § 8 (PDF p. 26), finds the points of the line over an
+  algebraic closure that some member of this group other than the identity fixes, in every characteristic: besides the corners they are
+  `1/2`, `2`, `-1` and `-ω`, `-ω²` with `ω² + ω + 1 = 0` when the characteristic is not 2 or 3, `-ω` and `-ω²` when it is 2, and `-1` when it
+  is 3.
+- Mathlib: the classes `Matrix.IsParabolic`, `Matrix.IsHyperbolic` and `Matrix.IsElliptic`
+  (`Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`); the fixed points in `K` as the roots of a quadratic, over any field
+  (`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff`), and none for an elliptic matrix over a linearly ordered field
+  (`Matrix.GeneralLinearGroup.IsElliptic.smul_ne_self`), both in `Mathlib/Topology/Compactification/OnePoint/ProjectiveLine.lean`.
+- In Lean, over `ℂ`, the six maps: `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean` of
+  [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology) at commit `32410dd4`. The Möbius
+  maps carrying `{0, 1, ∞}` to itself are six (`zeroOneInftyStabilizer_card`), with their formulas
+  (`zeroOneInftyStabilizer_six_functions`). No trace is computed in that file. Read at that commit; not built.
+
+The names of the classes depend on the author. Mathlib's rule is the sign of the discriminant, and it makes the swaps hyperbolic over a
+linearly ordered field. Three others, each applied here to the values of § VII:
+
+- Over `ℂ`, the same repository, `LowDimensionalTopology/Geometry/Mobius/Classification/SquaredTraceCriteria.lean`,
+  `mobius_four_types_squaredTrace`: a map other than the identity is elliptic iff `trace² / det` is real, at least `0` and less than `4`. With
+  the values `0` and `1`, the swaps and the turn are all elliptic there. Read at that commit; not built.
+- Over `ℝ`, [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit `147a587f`,
+  `PaperLib/Geometry/Hyperbolic/NECIsometry.lean`: a matrix with negative determinant and trace `0` is a mirror reflection
+  (`mk_sq_eq_one_iff_trace_eq_zero_of_det_neg`, `necIsometryType_eq_mirrorReflection_iff`), and "hyperbolic" is kept for positive determinant.
+  The swaps are mirror reflections there. Read in part at that commit; not built.
+- R. Dujardin and C. Favre, "Degenerations of SL(2,C) representations and Lyapunov exponents", arXiv:1803.07324, Proposition 2.2 (PDF p. 12), over
+  a complete non-Archimedean field with a nontrivial absolute value: a map other than the identity is hyperbolic iff `|tr| > 1` for a lift
+  of determinant 1, and elliptic otherwise. There `|tr|² = |trace² / det|`, so over such a field the bound of § X says that the swaps and the turn
+  are all elliptic in their sense. Over other normed fields it does not carry that meaning.
+
+Not located as of 2027-01-01: these trace, discriminant and fixed-point values listed together for the swaps and the turn. Searched as
+follows: our corpus; the pinned Mathlib, by text and with `exact?`; the local papers library; theoremsearch, informal and formal phrasings;
+GitHub code search for Lean, Rocq, Isabelle and Agda; the pinned public repositories; GigaLean, by fragments of declaration names;
+Metamath's `set.mm` and `iset.mm`; Reservoir, by package name and description; LeanExplore, on a local copy with data of 2026-07-14; the open
+web; and the papers citing Faber and citing Dujardin and Favre, by title. Archive searches of outside repositories were not run.
