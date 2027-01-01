@@ -598,8 +598,8 @@ RULE     four steps BEFORE building. (1) grep our own corpus. (2) grep the pinne
          UNCONDITIONALLY: GitHub code search per assistant (Lean, Agda, Coq/Rocq, Isabelle),
          GigaLean by name fragment, every repo we cite (`prior_art_repos.py queries`), Metamath by
          download. (4) the literature LADDER: papers → `theoremsearch` (three phrasings, one
-         `formality: "formal"`; ignore its score) → LeanExplore → open web → RETRIEVE, and file a
-         free public paper YOURSELF, subagents included (`add_paper`, § 3). Every null is UNINFORMATIVE;
+         `formality: "formal"`; ignore its score) → LeanExplore → open web → RETRIEVE, and file the
+         paper YOURSELF, subagents included (`add_paper`, § 3). Every null is UNINFORMATIVE;
          only RETRIEVAL is VERIFICATION. Standard framing is ADOPTED; check purity before swapping. `/prior-art-review`
          is the deep gate, a fresh agent recording its verdict in the verdictLedger. If you
          cannot yet state the claim, build first, then SEARCH BEFORE PROMOTING: a survey or a FIX

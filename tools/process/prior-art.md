@@ -407,8 +407,8 @@ re-reading.**
 A **probe or scratch script** goes in the session scratchpad and is deleted. A **fetched SOURCE** is
 the opposite: it goes in `.claude-local/papers/`, named `author_topic_year[_id].pdf`.
 
-**WHOEVER FINDS A USEFUL PAPER FILES IT, subagents included** (Tim, 2027-01-01). For a paper that is free to download from a public
-source (arXiv, an open-access publisher, the author's own page), do not ask and do not leave it for the caller:
+**WHOEVER FINDS A USEFUL PAPER FILES IT, subagents included** (Tim, 2027-01-01). Any paper useful to this project belongs
+in the library, whatever its source. Do not ask, and do not leave it for the caller:
 
 1. `mcp__repoSearch__papers(path_glob='*<arXiv number or author>*')`. Already held: read that copy.
 2. Download the PDF into the inbox folder that `mcp__repoSearch__status()` lists under `papers.adding.from`. From arXiv, take a
@@ -418,8 +418,9 @@ source (arXiv, an open-access publisher, the author's own page), do not ask and 
    (`<id>v<N>`) or `doi`. `already_held` is success; on `library_busy` or `source_busy`, call again.
 5. List every paper you filed in your note and your final message: name, source, why.
 
-The library is for INTERNAL use: cite a paper by its public address, and never publish, attach or link a filed copy. A paper behind
-a paywall, a login or a bot check is not covered: never try to get past one. Report its title and address, and the caller asks Tim.
+The library is private, for internal use, not for republication: cite a paper by its public address. If a paper cannot be fetched
+without a login or a purchase, report its title and address so that Tim can supply a copy; a copy already on this machine is filed by
+steps 3 to 5.
 
 **Measured 2026-08-02.** Nothing said this before, so every scout fetched, used and abandoned — and
 the next one re-fetched or wrongly reported the source unobtainable. 19 PDFs were sitting abandoned
