@@ -258,6 +258,11 @@ The values of §§ VII to X are substitutions of these maps into known results.
   is 3. In Lean, over the field itself: google-deepmind/formal-papers at commit `147a587f`,
   `PaperLib/GroupTheory/SpecialLinearTwo/Burnside.lean`, `natCard_fixedBy_eq_two_of_isSquare_discr`: when `2 ≠ 0`, a matrix of determinant
   `1` whose trace squared minus `4` is a nonzero square fixes exactly two points of `OnePoint K`. Its statement was read; not built.
+- Fixed points over the field itself. A. Trepalin, "Quotients of conic bundles", arXiv:1312.6867v2, Lemma 3.4 (PDF p. 8), in characteristic
+  0: the fixed points of an element of PGL2 of finite order `k > 2` are defined over the field iff the field contains a primitive `k`-th root
+  of unity. E. Nart, "Counting hyperelliptic curves", arXiv:math/0703549v1, Remark 3.2 (PDF pp. 7-8), over a finite field with `q` elements,
+  `q` odd: an element of PGL2 other than the identity has two fixed points over the field and order dividing `q - 1`, or one and order the
+  characteristic, or two that are conjugate over the quadratic extension and order dividing `q + 1`.
 - Mathlib: the classes `Matrix.IsParabolic`, `Matrix.IsHyperbolic` and `Matrix.IsElliptic`
   (`Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/FinTwo.lean`); the fixed points in `K` as the roots of a quadratic, over any field
   (`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff`), and none for an elliptic matrix over a linearly ordered field

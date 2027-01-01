@@ -343,7 +343,7 @@ Lawvere 1969, Aczel 1988, Ostrowski, Gentzen, Carlström — and `theoremsearch`
 those as sources, only as things other people cite. Skipping rung 4 on a rung-2 null is how a coverage
 gap becomes a recorded novelty claim.
 
-**Rung 5 — RETRIEVE AND READ THE FULL DOCUMENT.** File it in `papers/` as `author_topic_year[_id].pdf`,
+**Rung 5 — RETRIEVE AND READ THE FULL DOCUMENT.** File it in `papers/` by the steps in § 3,
 **validating before filing** (a tiny PDF is an error page, not a paper). **A citation is not confirmed
 until this rung.** Draft-from-source is unchanged by any of the above: existence may be cited freely; a
 source's *content* may not be asserted without the passage in hand.
@@ -406,6 +406,20 @@ re-reading.**
 
 A **probe or scratch script** goes in the session scratchpad and is deleted. A **fetched SOURCE** is
 the opposite: it goes in `.claude-local/papers/`, named `author_topic_year[_id].pdf`.
+
+**WHOEVER FINDS A USEFUL PAPER FILES IT, subagents included** (Tim, 2027-01-01). For a paper that is free to download from a public
+source (arXiv, an open-access publisher, the author's own page), do not ask and do not leave it for the caller:
+
+1. `mcp__repoSearch__papers(path_glob='*<arXiv number or author>*')`. Already held: read that copy.
+2. Download the PDF into the inbox folder that `mcp__repoSearch__status()` lists under `papers.adding.from`. From arXiv, take a
+   NAMED version (`https://arxiv.org/pdf/<id>v<N>`; the `/abs/` page gives the latest).
+3. Validate it: the file starts with `%PDF-` and its first page is the paper you wanted.
+4. `mcp__repoSearch__add_paper(path, name='author_topic_year_id.pdf', source={...})`, with `url` and, where there is one, `arxiv`
+   (`<id>v<N>`) or `doi`. `already_held` is success; on `library_busy` or `source_busy`, call again.
+5. List every paper you filed in your note and your final message: name, source, why.
+
+The library is for INTERNAL use: cite a paper by its public address, and never publish, attach or link a filed copy. A paper behind
+a paywall, a login or a bot check is not covered: never try to get past one. Report its title and address, and the caller asks Tim.
 
 **Measured 2026-08-02.** Nothing said this before, so every scout fetched, used and abandoned — and
 the next one re-fetched or wrongly reported the source unobtainable. 19 PDFs were sitting abandoned
