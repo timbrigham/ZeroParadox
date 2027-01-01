@@ -1,4 +1,4 @@
--- the three swaps of the corners `0`, `1`, `∞`: in every field the three-point role they define has two instances, the corners and the harmonic points `1/2`, `2`, `-1`, when `2 ≠ 0` and `3 ≠ 0`, and one otherwise; over `ℚ` a relabeling exchanging the two is a strict isomorphism of the die motion of the swaps; for the one-map motions of doubling, squaring and the majority vote, no strict isomorphism sends `0` to a harmonic point; credits in `CornerTwin.md`.
+-- the three swaps of the corners `0`, `1`, `∞`: in every field the three-point role they define has two instances, the corners and the harmonic points `1/2`, `2`, `-1`, when `2 ≠ 0` and `3 ≠ 0`, and one otherwise; closure under two of the swaps is enough to test for an instance, and under one iff the field has only `0` and `1`; over `ℚ` a relabeling exchanging the two is a strict isomorphism of the die motion of the swaps; for the one-map motions of doubling, squaring and the majority vote, no strict isomorphism sends `0` to a harmonic point; credits in `CornerTwin.md`.
 import ZeroParadox.Die
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Data.ZMod.Basic
@@ -389,6 +389,59 @@ theorem instance_iff_closed_two (S : Finset (OnePoint K)) :
   exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.1⟩, fun h => ⟨h.1, h.2.1, h.2.2, fun y hy => by
     rw [s1i_eq]; exact h.2.2 _ (h.2.1 _ (h.2.2 _ hy))⟩⟩
 
+/-- `Statement:` for an involution `s` of the line exchanging two corners and fixing a corner, "every set of three points that `s` carries into itself is an `Instance`" holds iff `0` and `1` are the only elements of `K`. -/
+theorem closed_one_iff {s : OnePoint K → OnePoint K} (hs : Function.Involutive s) {a b c : OnePoint K}
+    (ha : a ∈ corners) (hb : b ∈ corners) (hc : c ∈ corners) (hab : a ≠ b) (sa : s a = b) (sc : s c = c) :
+    (∀ S : Finset (OnePoint K), S.card = 3 → (∀ y ∈ S, s y ∈ S) → Instance S) ↔ ∀ x : K, x = 0 ∨ x = 1 := by
+  have sb : s b = a := by rw [← sa, hs]
+  constructor
+  · intro h x
+    by_contra hx
+    rw [not_or] at hx
+    have hxc : OnePoint.some x ∉ (corners : Finset (OnePoint K)) := by simp [corners, hx.1, hx.2]
+    have ne : ∀ {z}, z ∈ (corners : Finset (OnePoint K)) → z ≠ OnePoint.some x := fun hz e => hxc (e ▸ hz)
+    by_cases hf : s (OnePoint.some x) = OnePoint.some x
+    · have i := h {a, b, OnePoint.some x}
+        (Finset.card_eq_three.2 ⟨_, _, _, hab, ne ha, ne hb, rfl⟩) (by
+          intro y hy
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+          rcases hy with rfl | rfl | rfl <;> simp [sa, sb, hf])
+      exact hxc (corner_closure i (y := a) (by simp) ha ▸ by simp)
+    · have hcs : c ≠ s (OnePoint.some x) := fun e => ne hc (by rw [← sc, e, hs])
+      have i := h {c, OnePoint.some x, s (OnePoint.some x)}
+        (Finset.card_eq_three.2 ⟨_, _, _, ne hc, hcs, Ne.symm hf, rfl⟩) (by
+          intro y hy
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+          rcases hy with rfl | rfl | rfl
+          · simp [sc]
+          · simp
+          · simp [hs (OnePoint.some x)])
+      exact hxc (corner_closure i (y := c) (by simp) hc ▸ by simp)
+  · intro h S h3 _
+    have sub : S ⊆ corners := by
+      intro y _
+      induction y using OnePoint.rec with
+      | infty => simp [corners]
+      | coe x => rcases h x with rfl | rfl <;> simp [corners]
+    rw [Finset.eq_of_subset_of_card_le sub (by rw [h3, card_corners])]
+    exact corners_instance
+
+/-- `Statement:` `s01` alone is enough iff `0` and `1` are the only elements of `K`. -/
+theorem closed_s01_iff :
+    (∀ S : Finset (OnePoint K), S.card = 3 → (∀ y ∈ S, s01 y ∈ S) → Instance S) ↔ ∀ x : K, x = 0 ∨ x = 1 :=
+  closed_one_iff s01_involutive (a := OnePoint.some 0) (b := OnePoint.some 1) (c := ∞)
+    (by simp [corners]) (by simp [corners]) (by simp [corners]) (by simp) (by simp [s01]) rfl
+/-- `Statement:` `s0i` alone is enough iff `0` and `1` are the only elements of `K`. -/
+theorem closed_s0i_iff :
+    (∀ S : Finset (OnePoint K), S.card = 3 → (∀ y ∈ S, s0i y ∈ S) → Instance S) ↔ ∀ x : K, x = 0 ∨ x = 1 :=
+  closed_one_iff s0i_involutive (a := ∞) (b := OnePoint.some 0) (c := OnePoint.some 1)
+    (by simp [corners]) (by simp [corners]) (by simp [corners]) (OnePoint.infty_ne_coe _) rfl (by simp [s0i])
+/-- `Statement:` `s1i` alone is enough iff `0` and `1` are the only elements of `K`. -/
+theorem closed_s1i_iff :
+    (∀ S : Finset (OnePoint K), S.card = 3 → (∀ y ∈ S, s1i y ∈ S) → Instance S) ↔ ∀ x : K, x = 0 ∨ x = 1 :=
+  closed_one_iff s1i_involutive (a := ∞) (b := OnePoint.some 1) (c := OnePoint.some 0)
+    (by simp [corners]) (by simp [corners]) (by simp [corners]) (OnePoint.infty_ne_coe _) rfl (by simp [s1i])
+
 end Field
 
 /-! ## § II. The smallest fields, and controls -/
@@ -498,6 +551,64 @@ example : ({∞, OnePoint.some 0, OnePoint.some (-1)} : Finset (OnePoint ℚ)).c
     rcases hy with rfl | rfl | rfl <;> norm_num [s0i]
   · have := h.c01 (OnePoint.some 0) (by simp)
     norm_num [s01] at this
+
+/-- `Statement:` in `ZMod 2` one swap is enough: `closed_s01_iff` applies. -/
+example (S : Finset (OnePoint (ZMod 2))) (h3 : S.card = 3) (h : ∀ y ∈ S, s01 y ∈ S) : Instance S :=
+  closed_s01_iff.2 (by decide) S h3 h
+
+/-- `Statement:` CONTROL for `closed_s01_iff` without three points: in `ZMod 2` the empty set is carried into itself by `s01` and is not an instance. -/
+example : (∀ y ∈ (∅ : Finset (OnePoint (ZMod 2))), s01 y ∈ (∅ : Finset (OnePoint (ZMod 2)))) ∧
+    ¬ Instance (∅ : Finset (OnePoint (ZMod 2))) :=
+  ⟨by simp, fun h => by simpa using h.three⟩
+
+/-- `Statement:` CONTROL: in `ZMod 3` no swap alone is enough. -/
+example : (∃ S : Finset (OnePoint (ZMod 3)), S.card = 3 ∧ (∀ y ∈ S, s01 y ∈ S) ∧ ¬ Instance S) ∧
+    (∃ S : Finset (OnePoint (ZMod 3)), S.card = 3 ∧ (∀ y ∈ S, s0i y ∈ S) ∧ ¬ Instance S) ∧
+    ∃ S : Finset (OnePoint (ZMod 3)), S.card = 3 ∧ (∀ y ∈ S, s1i y ∈ S) ∧ ¬ Instance S := by
+  have n : ¬ ∀ x : ZMod 3, x = 0 ∨ x = 1 := by decide
+  refine ⟨?_, ?_, ?_⟩
+  · simpa using mt closed_s01_iff.1 n
+  · simpa using mt closed_s0i_iff.1 n
+  · simpa using mt closed_s1i_iff.1 n
+
+/-- `Statement:` CONTROL for `closed_one_iff` without an involution fixing a corner: over `ZMod 3` there is a map of the line for which the first condition holds and the second fails. The witness runs through the four points in a cycle, so it carries no set of three points into itself. -/
+example : ∃ s : OnePoint (ZMod 3) → OnePoint (ZMod 3),
+    (∀ S : Finset (OnePoint (ZMod 3)), S.card = 3 → (∀ y ∈ S, s y ∈ S) → Instance S) ∧
+      ¬ ∀ x : ZMod 3, x = 0 ∨ x = 1 := by
+  refine ⟨fun | ∞ => OnePoint.some 0 | OnePoint.some x => if x = 2 then ∞ else OnePoint.some (x + 1),
+    fun S h3 h => ?_, by decide⟩
+  exfalso
+  have i0 : (∞ : OnePoint (ZMod 3)) ∈ S → OnePoint.some (0 : ZMod 3) ∈ S := fun m => h _ m
+  have i1 : OnePoint.some (0 : ZMod 3) ∈ S → OnePoint.some (1 : ZMod 3) ∈ S := fun m => h _ m
+  have i2 : OnePoint.some (1 : ZMod 3) ∈ S → OnePoint.some (2 : ZMod 3) ∈ S := fun m => h _ m
+  have i3 : OnePoint.some (2 : ZMod 3) ∈ S → (∞ : OnePoint (ZMod 3)) ∈ S := fun m => h _ m
+  have hi : (∞ : OnePoint (ZMod 3)) ∈ S := by
+    obtain ⟨y, hy⟩ := Finset.card_pos.1 (by rw [h3]; norm_num : 0 < S.card)
+    induction y using OnePoint.rec with
+    | infty => exact hy
+    | coe x =>
+      have all3 : ∀ z : ZMod 3, z = 0 ∨ z = 1 ∨ z = 2 := by decide
+      rcases all3 x with rfl | rfl | rfl
+      · exact i3 (i2 (i1 hy))
+      · exact i3 (i2 hy)
+      · exact i3 hy
+  have := four_le hi (i0 hi) (i1 (i0 hi)) (i2 (i1 (i0 hi))) (OnePoint.infty_ne_coe _) (OnePoint.infty_ne_coe _)
+    (OnePoint.infty_ne_coe _) (by rw [Ne, OnePoint.coe_eq_coe]; decide) (by rw [Ne, OnePoint.coe_eq_coe]; decide)
+    (by rw [Ne, OnePoint.coe_eq_coe]; decide)
+  omega
+
+open Classical in
+/-- `Statement:` CONTROL: `2 = 0` in place of "only `0` and `1`" is not enough: in the field with four elements, `s01` alone is not. -/
+example : (2 : GaloisField 2 2) = 0 ∧
+    ∃ S : Finset (OnePoint (GaloisField 2 2)), S.card = 3 ∧ (∀ y ∈ S, s01 y ∈ S) ∧ ¬ Instance S := by
+  refine ⟨by exact_mod_cast CharP.cast_eq_zero (GaloisField 2 2) 2, ?_⟩
+  have n : ¬ ∀ x : GaloisField 2 2, x = 0 ∨ x = 1 := fun h => by
+    have hc : Nat.card (GaloisField 2 2) = 4 := by rw [GaloisField.card 2 2 (by norm_num)]; norm_num
+    have : (Set.univ : Set (GaloisField 2 2)) ⊆ {0, 1} := fun x _ => h x
+    have := Set.ncard_le_ncard this
+    rw [Set.ncard_univ, hc, Set.ncard_pair zero_ne_one] at this
+    omega
+  simpa using mt closed_s01_iff.1 n
 
 /-! Positive examples, not controls. -/
 
@@ -1011,6 +1122,10 @@ open ZeroParadox.CornerTwin
 #print axioms s1i_eq
 #print axioms commutes_iff_two
 #print axioms instance_iff_closed_two
+#print axioms closed_one_iff
+#print axioms closed_s01_iff
+#print axioms closed_s0i_iff
+#print axioms closed_s1i_iff
 #print axioms fact3
 #print axioms zmod2_one
 #print axioms zmod3_one

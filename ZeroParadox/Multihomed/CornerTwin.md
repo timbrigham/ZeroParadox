@@ -5,8 +5,9 @@ added), three maps each exchange two of the corners `0`, `1`, `∞` and fix the 
 call the group they generate the anharmonic group, and Bluher calls it the dihedral group of order 6 (Sources). The question: which sets of
 three points the three maps carry into themselves, with each map fixing one of the three points (`Instance`). When `2 ≠ 0` and `3 ≠ 0` there
 are two such sets, the corners and the harmonic points `1/2`, `2`, `-1`, called here their twin (`exactly_two`); when `2 = 0` or `3 = 0`
-the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`). Curated results are indexed in
-`ZeroParadox/DieCannotBe.lean` § XLVIII.
+the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`). Two of the three maps are enough to test a set in every
+field (`instance_iff_closed_two`); one is enough iff `0` and `1` are the only elements of `K` (`closed_s01_iff`, `closed_s0i_iff`,
+`closed_s1i_iff`). Curated results are indexed in `ZeroParadox/DieCannotBe.lean` § XLVIII.
 
 ## What is proved
 
@@ -23,7 +24,11 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
   pinned Mathlib), and for the two-point set `{0, 1}` over `ℚ` closure under `s01` gives no fixed point (the CONTROL `example` in § II).
   Two swaps are enough: `s1i` is `s0i`, then `s01`, then `s0i` (`s1i_eq`), so a set of three points that `s01` and `s0i` carry into
   itself is an instance (`instance_iff_closed_two`), and any map commuting with those two commutes with the third (`commutes_iff_two`).
-  Over `ℚ`, neither `s01` nor `s0i` alone is enough for a set (two CONTROL `example`s in § II).
+  One swap is enough iff `0` and `1` are the only elements of `K`: for each of the three, "every set of three points that the swap
+  carries into itself is an instance" holds iff every `x` in `K` is `0` or `1` (`closed_s01_iff`, `closed_s0i_iff`, `closed_s1i_iff`).
+  All three are cases of `closed_one_iff`, for an involution of the line that exchanges two corners and fixes a corner. If `K` has a third
+  element `x`, a failing set is the two exchanged corners with `x` when the swap fixes `x`, and the fixed corner with `x` and its image when
+  it does not. So over `ℚ` no swap alone is enough; two CONTROL `example`s in § II give sets for `s01` and for `s0i`.
 - § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the instances are exactly `corners` and `trio` over `ℚ`, over
   `ℝ`, and over `ZMod p` for every prime `p ≥ 5`; the Lean sets `corners` and `trio` differ in every field, since `∞` is in one and not the
   other (`trio` is written with `2⁻¹`, `2`, `-1`, three points when `2 ≠ 0` and `3 ≠ 0` by `card_trio`); and
@@ -60,6 +65,12 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
 - A second relabeling, `kSwap`, `x ↦ (x + 1) / (2x - 1)`, sends `∞`, `0`, `1` to `1/2`, `-1`, `2` (`kSwap_corners`). It is a strict
   isomorphism of `Motion.ofFun halfStep` with itself, `halfStep` being `x ↦ (2x + 1) / (2x)` (`kSwapIso`), and `hSwap` is not a map of that
   motion to itself (`no_hSwap_twin_halfStep`).
+- One swap (§ II). In `ZMod 2`, `s01` is enough (the `example` applying `closed_s01_iff`). The CONTROL `example`s beside it:
+  - without three points it fails: in `ZMod 2` the empty set is carried into itself and is not an instance;
+  - in `ZMod 3` none of the three swaps alone is enough;
+  - `2 = 0` is not the condition: in the field with four elements (`GaloisField 2 2`), `s01` alone is not enough;
+  - `closed_one_iff` without an involution fixing a corner: over `ZMod 3`, a map running through the four points of the line in one cycle
+    carries no set of three points into itself, so the first condition holds and the second fails.
 
 Which Möbius maps commute with all three maps is proved in `ZeroParadox/Multihomed/CornerCentralizer.lean`: the identity and `hSwap`
 over `ℚ` (`centralizer_rat`), and inside the group the swaps generate, the identity alone (`center_anharmonic`).
@@ -78,7 +89,7 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 ## Sources
 
-Searched 2026-12-31. A null result says nothing about what exists.
+Searched 2026-12-31, and 2027-01-01 for the one-swap test. A null result says nothing about what exists.
 
 The classification is an instance of the classical orbit structure of the anharmonic group, not the other way round. In Lean,
 RamanujanPetersson's `LegendreJ.lean` (below) has the orbit `{-1, 2, 1/2}` over any field with `2 ≠ 0`; that file, read whole, has no
@@ -124,6 +135,21 @@ the open web; and RamanujanPetersson and TauCeti, read at the commits below.
   [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology) at commit `32410dd4`,
   `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean`, over `ℂ`: the Möbius maps carrying `{0, 1, ∞}` to itself
   form a group isomorphic to the permutations of three letters (`zeroOneInftyEquivPermThree`). Read at that commit; not built.
+
+The one-swap test (`closed_one_iff` and its three cases) is elementary, and its ingredients are known:
+
+- PGL2 of any field is sharply 3-transitive on the projective line. In Lean: TauCeti at commit `0670fb52`,
+  `TauCeti/Topology/Compactification/OnePoint/MultipleTransitivity.lean`, on `OnePoint K` (`instIsMultiplyPretransitivePGL`,
+  `instIsCancelSMulPGL`). It has no statement on sets carried into themselves by one involution. Read at that commit; not built.
+- An involution that carries a set of three points into itself and moves one of them fixes another. In Lean, for an involution of any type:
+  [73is37backwards/loose-ends](https://github.com/73is37backwards/loose-ends) at commit `edc51f50`,
+  `problems/erdos_0835/lean/involution.lean`, `invariant_triple`. No field or projective line there. Read at that commit; not built.
+
+Not located as of 2027-01-01: the statement that one swap is enough iff the field has only the elements `0` and `1`. Searched as follows:
+our corpus; the pinned Mathlib, by text and with `exact?`; the local papers library; theoremsearch, informal and formal phrasings; GitHub
+code search for Lean, Rocq, Isabelle and Agda; the pinned public repositories; GigaLean, by fragments of declaration names; Metamath's
+`set.mm` and `iset.mm`; Reservoir, by package name and description; LeanExplore, on a local copy with data of 2026-07-14; and the open web.
+Archive searches of outside repositories were not run.
 
 A map that semiconjugates `g` to itself carries points `g` fixes to points it fixes: in the pinned Mathlib this is
 `Function.IsFixedPt.map`, and here, for maps of the motion of `g`, it is `rest_to_rest` and the `example` after it. When the map is
