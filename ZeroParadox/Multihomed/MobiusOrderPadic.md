@@ -79,11 +79,12 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 ## To follow up
 
-- Our list over `ZMod p` and a published theorem do not agree, as of 2027-01-01, and the difference is not resolved. The theorem is Theorem 7.9 of
+- Our list over `ZMod p` and a theorem in an arXiv paper do not agree, as of 2027-01-01, and the difference is not resolved. The theorem is Theorem 7.9 of
   R. W. Benim, M. Hunnell and A. K. Sutherland, "Isomorphy classes of finite order automorphisms of SL(2, k)", arXiv:1504.00036v1 (PDF pp. 12-13). It
   counts classes of automorphisms of order `n` of SL(2, k), which are conjugations by matrices in GL(2, k) (the proof of its Lemma 3.1, PDF p. 3). For
   `k = ZMod p` with `p` odd, and `n > 2`, it gives some only when `n` divides `p - 1`. Our list also has `p` and the divisors of `p + 1`
-  (`mobiusOrders_zmod`): at `p = 3`, the orders `3` and `4`. We have not read the published version (Communications in Algebra, 2017,
+  (`mobiusOrders_zmod`): at `p = 3`, the orders `3` and `4`. Theorem 6.2 of Brown and Leary (Sources) gives the same
+  list as ours. We have not read the journal's version (Communications in Algebra, 2017,
   doi:10.1080/00927872.2017.1298770), and have not raised this with the authors.
 
 ## Sources
@@ -112,8 +113,8 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - M. J. Conder and J. Schillewaert, "Discrete two-generator subgroups of PSL2 over non-archimedean local fields", arXiv:2208.12404v2,
   Proposition 3.3 (PDF p. 6), for PSL2 in place of PGL2: the nontrivial finite subgroups of
   PSL2(`ℚ_[p]`), which they call a well-known classification. For `p ≥ 5` the cyclic ones have the orders `n > 1` with `p ≡ ±1` modulo `2n`, and for
-  `p = 2` and `p = 3` the orders `2` and `3`. Theorem A' (PDF pp. 11-12) says that
-  each of its cases can occur. Version 3 of the paper does not
+  `p = 2` and `p = 3` the orders `2` and `3`. Theorem A' (PDF pp. 11-12), for a
+  non-archimedean local field in general, says that each of its cases can occur. Version 3 of the paper does not
   contain this list. Its Proposition 3.5 (PDF p. 6) restricts the orders in PSL2(K), for `K` of characteristic `0` with residue field of `q`
   elements: the part of a finite order prime to `p` divides `q + 1` or `q - 1`, and when `q` is odd so
   does twice that part.
