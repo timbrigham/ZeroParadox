@@ -118,13 +118,25 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - A general count of fixed points by order. The corner swaps and the turn are counted in
   `ZeroParadox/Multihomed/CornerCentralizer.lean`.
 
+## To follow up
+
+- `gauss_eight_control` and a published lemma do not agree, as of 2027-01-01, and the difference is not resolved. The lemma is Lemma 6.1 of X. Faber,
+  M. Manes and B. Viray, "Computing conjugating sets and automorphism groups of rational functions", arXiv:1202.5557v2 (PDF p. 16). For two points
+  `z₁`, `z₂` that are quadratic conjugates over `F`, it says that a Möbius map over `F` of order `n` fixing exactly those two exists iff `n = 2` and the
+  characteristic is not `2`, or the `n`-th roots of unity generate the field `F(z₁, z₂)`. The
+  [authors' copy of 26 September 2014](https://math.washington.edu/~bviray/papers/FMV_AutConjAlgorithms.pdf) (PDF pp. 18-19) states it for a single
+  multiplier `ξ`, with the condition that `ξ` is a root of unity and generates that field. In our example both conditions hold at order `8`, and no map
+  over `F` has order `8`. We have not read the journal's version (Journal of Algebra 423, 2015, doi:10.1016/j.jalgebra.2014.08.048), and have not
+  raised this with the authors.
+- Our list over `ZMod p` and a published theorem: the section of the same name in `ZeroParadox/Multihomed/MobiusOrderPadic.md`.
+
 ## Sources
 
 Searched 2027-01-01. A null result says nothing about what exists.
 
 ### The test by trace
 
-- A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, Corollary 12.7 (PDF p. 42), over every finite field: the order of an element
+- A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944v4, Corollary 12.7 (PDF p. 42), over every finite field: the order of an element
   of PGL2 other than the identity from `trace² / det`, in every characteristic.
 - K. Buzzard and A. Lauder, "A computation of modular forms of weight one and small level", arXiv:1605.05346v1, Lemma 1 (PDF p. 4), over `ℂ`:
   `trace² / det` of a matrix whose class has order `n` is `2 + ζ + ζ⁻¹` for a primitive `n`-th root of unity `ζ`.

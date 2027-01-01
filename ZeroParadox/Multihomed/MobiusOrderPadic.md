@@ -77,6 +77,15 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - Which finite groups of Möbius maps occur over these fields. Only the orders of single maps are listed.
 - How many maps, or how many conjugacy classes, have a given order.
 
+## To follow up
+
+- Our list over `ZMod p` and a published theorem do not agree, as of 2027-01-01, and the difference is not resolved. The theorem is Theorem 7.9 of
+  R. W. Benim, M. Hunnell and A. K. Sutherland, "Isomorphy classes of finite order automorphisms of SL(2, k)", arXiv:1504.00036v1 (PDF pp. 12-13). It
+  counts classes of automorphisms of order `n` of SL(2, k), which are conjugations by matrices in GL(2, k) (the proof of its Lemma 3.1, PDF p. 3). For
+  `k = ZMod p` with `p` odd, and `n > 2`, it gives some only when `n` divides `p - 1`. Our list also has `p` and the divisors of `p + 1`
+  (`mobiusOrders_zmod`): at `p = 3`, the orders `3` and `4`. We have not read the published version (Communications in Algebra, 2017,
+  doi:10.1080/00927872.2017.1298770), and have not raised this with the authors.
+
 ## Sources
 
 Searched 2027-01-01. A null result says nothing about what exists.
@@ -85,7 +94,7 @@ Searched 2027-01-01. A null result says nothing about what exists.
 
 - T. M. Brown and I. J. Leary, "Groups of type FP via graphical small cancellation", arXiv:2004.04550v6, Theorem 6.2 (PDF p. 25), over the field with
   `q` elements, `q` a power of `p`: the orders of elements of PGL(2, q) are `p` and every factor of `q - 1` and of `q + 1`.
-- A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, Proposition 11.1 (PDF p. 33): an order greater than `1` is `p`, or divides
+- A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944v4, Proposition 11.1 (PDF p. 33): an order greater than `1` is `p`, or divides
   `q - 1`, or divides `q + 1`, according to the fixed points.
 - M. Manes and B. Thompson, "Periodic points in towers of finite fields for polynomials associated to algebraic groups", arXiv:1301.6158v1,
   Lemma 5.4 (PDF pp. 12-13): for nonzero `ζ` in the algebraic closure of the field with `p ^ n` elements, `ζ + ζ⁻¹` is in that field iff `ζ` is, or
@@ -103,10 +112,11 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - M. J. Conder and J. Schillewaert, "Discrete two-generator subgroups of PSL2 over non-archimedean local fields", arXiv:2208.12404v2,
   Proposition 3.3 (PDF p. 6), for PSL2 in place of PGL2: the nontrivial finite subgroups of
   PSL2(`ℚ_[p]`), which they call a well-known classification. For `p ≥ 5` the cyclic ones have the orders `n > 1` with `p ≡ ±1` modulo `2n`, and for
-  `p = 2` and `p = 3` the orders `2` and `3`. Theorem A' (PDF pp. 11-12) says, over all local fields
-  together, that each of its cases can occur. Version 3 of the paper does not
+  `p = 2` and `p = 3` the orders `2` and `3`. Theorem A' (PDF pp. 11-12) says that
+  each of its cases can occur. Version 3 of the paper does not
   contain this list. Its Proposition 3.5 (PDF p. 6) restricts the orders in PSL2(K), for `K` of characteristic `0` with residue field of `q`
-  elements: the part of a finite order prime to `p` divides `q + 1` or `q - 1`.
+  elements: the part of a finite order prime to `p` divides `q + 1` or `q - 1`, and when `q` is odd so
+  does twice that part.
 - The list for PSL2 does not contain the one for PGL2: at `p = 5`, orders `4` and `6` occur in PGL2 and not in PSL2.
 - The list for PGL2(`ℚ_[p]`): not located as of 2027-01-01.
 - E. Stacy, "Totally p-adic Numbers of Degree 3", arXiv:2009.01795v1, Lemma 2 (PDF p. 4), called well known there: for `α` in `ℚ(ζ_n)` and `p` not
