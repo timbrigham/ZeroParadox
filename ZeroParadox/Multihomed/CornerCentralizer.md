@@ -252,6 +252,11 @@ The values of §§ VII to X are substitutions of these maps into known results.
   `arxiv/2509.06036/Papers/arxiv_2509_06036/CyclotomicGolden.lean`. In PGL2, the square of a class is the identity iff the class is the
   identity or its trace is `0` (`mk_sq_eq_one_iff`), and the cube of a class other than the identity is the identity iff its trace squared is
   its determinant (`mk_cube_eq_one_iff`); `trace² / det` is defined there on PGL2 (`traceSqDivDet`). Read in part at that commit; not built.
+- Trace and order, for every finite order `n`. K. Buzzard and A. Lauder, "A computation of modular forms of weight one and small level",
+  arXiv:1605.05346v1, Lemma 1 (PDF p. 4), over `ℂ`: `trace² / det` of a matrix whose class has order `n` is `2 + ζ + ζ⁻¹` for a primitive
+  `n`-th root of unity `ζ`, so `0` for order 2 and `1` for order 3. H. Chu, S.-J. Hu, M. Kang and J. Zhang, "Groups with essential dimension
+  one", arXiv:math/0611917v1, over any field whose characteristic does not divide `n`: the proof of Lemma 2.5 (PDF p. 6) finds the same value
+  when the characteristic polynomial is irreducible.
 - The fixed points. A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944, § 8 (PDF p. 26), finds the points of the line over an
   algebraic closure that some member of this group other than the identity fixes, in every characteristic: besides the corners they are
   `1/2`, `2`, `-1` and `-ω`, `-ω²` with `ω² + ω + 1 = 0` when the characteristic is not 2 or 3, `-ω` and `-ω²` when it is 2, and `-1` when it
