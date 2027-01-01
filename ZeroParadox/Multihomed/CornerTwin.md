@@ -23,7 +23,7 @@ the corners are the only one (`exactly_one_char_two`, `exactly_one_char_three`).
   pinned Mathlib), and for the two-point set `{0, 1}` over `ℚ` closure under `s01` gives no fixed point (the CONTROL `example` in § II).
   Two swaps are enough: `s1i` is `s0i`, then `s01`, then `s0i` (`s1i_eq`), so a set of three points that `s01` and `s0i` carry into
   itself is an instance (`instance_iff_closed_two`), and any map commuting with those two commutes with the third (`commutes_iff_two`).
-  Neither `s01` nor `s0i` alone is enough for a set (two CONTROL `example`s in § II).
+  Over `ℚ`, neither `s01` nor `s0i` alone is enough for a set (two CONTROL `example`s in § II).
 - § II. `ZMod 2` and `ZMod 3` (`zmod2_one`, `zmod3_one`). The `example`s there: the instances are exactly `corners` and `trio` over `ℚ`, over
   `ℝ`, and over `ZMod p` for every prime `p ≥ 5`; the Lean sets `corners` and `trio` differ in every field, since `∞` is in one and not the
   other (`trio` is written with `2⁻¹`, `2`, `-1`, three points when `2 ≠ 0` and `3 ≠ 0` by `card_trio`); and
@@ -98,26 +98,32 @@ the open web; and RamanujanPetersson and TauCeti, read at the commits below.
   in `K`, is the six-term set `{l, 1 - l, l⁻¹, (1 - l)⁻¹, l / (l - 1), (l - 1) / l}`, which the file calls the orbit of `l` under the
   anharmonic group; the orbit of `-1`, of `2` and of `1/2` is `{-1, 2, 1/2}` when `2 ≠ 0` (`legendreOrbit_neg_one`, `legendreOrbit_two`,
   `legendreOrbit_two_inv`), with three elements when also `3 ≠ 0` (`card_neg_one_two_inv`); and, when `2 ≠ 0`, `3 ≠ 0` and `l` is neither
-  `0` nor `1`, the size of the orbit of `l` times an automorphism index is 6 (`card_orbit_mul_jAutIndex`). Read at that commit; not built.
+  `0` nor `1`, the size of the orbit of `l` times an automorphism index is 6 (`card_orbit_mul_jAutIndex`). Closure under two of the maps
+  is its hypothesis too: when `2 ≠ 0`, a finite set without `0` and `1` that `l ↦ 1 - l` and `l ↦ l⁻¹` carry into itself contains the
+  orbit of each of its points (from `legendreOrbit_filter`). Read at that commit; not built.
 - In Lean, over any field: [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at commit `38ecd6e1`,
   `TauCeti/Topology/Compactification/OnePoint/CrossRatio/Basic.lean`, on the projective line `OnePoint K`: the cross ratio, and the action
   of the transpositions of four points on it through `t ↦ 1 - t`, `t ↦ t / (t - 1)` and `t ↦ t⁻¹`, which it calls the anharmonic group
   (`crossRatio_swap_first_second` and its five companions). Read at that commit; not built.
 - In Lean, the identity behind `s1i_eq`: TauCeti at commit `0670fb52`, `TauCeti/AlgebraicGeometry/ModularCurve/LegendreLine.lean`, over
   any commutative ring, on the coordinate ring of the Legendre line, where `l` and `l - 1` are invertible. `l ↦ 1 - l` and `l ↦ 1 / l`
-  composed as first, second, first and as second, first, second give the same map, `l ↦ l / (l - 1)`
-  (`oneSubAut_mul_invAut_mul_oneSubAut`), and the group the two generate consists of the six substitutions (`mem_anharmonicGroup_iff`).
-  Read at that commit; not built. `s1i_eq` is the second form on the whole projective line over a field, with the corners included.
+  composed as first, second, first and as second, first, second give the same map (`oneSubAut_mul_invAut_mul_oneSubAut`), which its
+  docstring gives as `l ↦ l / (l - 1)`, and the group the two generate consists of the six substitutions (`mem_anharmonicGroup_iff`).
+  Read at that commit; not built. `s1i_eq` is the second form on the whole projective line over a field, with the corners included. At the
+  same commit, `TauCeti/AlgebraicTopology/ThricePuncturedSphere/Anharmonic.lean` has it over `ℂ` without `0` and `1`, with `z ↦ 1 / z`
+  as the composite of the other two (`mob01_mob1Inf_mob01`, `mob1Inf_mob01_mob1Inf`).
 - In Lean, over `ℂ`: [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit `e40841e3`,
   `PaperLib/AlgebraicTopology/Sphere/ThricePuncturedSphere/Symmetry.lean`: an action of the symmetric group on three letters on `ℂ` with
   `0` and `1` removed, one Möbius map for each permutation of the punctures `0`, `1`, `∞` (`anharmonicHom`), the harmonic points `1/2`,
-  `2`, `-1` (`IsHarmonic`), and the points with `z² - z + 1 = 0` (`IsEquianharmonic`). Its declarations were read; it was not built.
+  `2`, `-1` (`IsHarmonic`), and the points with `z² - z + 1 = 0` (`IsEquianharmonic`); the orbit of a point has three elements exactly
+  when the point is harmonic (`card_orbit_eq_three_iff`). Its declarations were read; it was not built.
 - G. Ottaviani, "Some Classical Invariants, from Harmonic Quadruples to Triangle Groups", arXiv:2603.03413, Proposition 1.1: after
   permuting four distinct points, their cross-ratio takes six distinct values unless it lies in `{-1, 2, 1/2}`, which can be taken as the
   definition of a harmonic quadruple, or in `{e^(iπ/3), e^(-iπ/3)}`, the equianharmonic case.
 - The name anharmonic group is also used in
   [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology) at commit `32410dd4`,
-  `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean`. Only search fragments of this file were read.
+  `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean`, over `ℂ`: the Möbius maps carrying `{0, 1, ∞}` to itself
+  form a group isomorphic to the permutations of three letters (`zeroOneInftyEquivPermThree`). Read at that commit; not built.
 
 A map that semiconjugates `g` to itself carries points `g` fixes to points it fixes: in the pinned Mathlib this is
 `Function.IsFixedPt.map`, and here, for maps of the motion of `g`, it is `rest_to_rest` and the `example` after it. When the map is

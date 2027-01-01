@@ -55,10 +55,10 @@ It may hold uncommitted work you cannot see.
 ⛔ **AND YOU DO NOT AUTHOR FIXES.** `D1` gives remediation to the ADVERSARY, in its own worktree.
 You return findings and filed sources.
 
-⚠⚠ **The property protected is the CALLER'S uncommitted work.** Authoring in a PRIVATE worktree is
-permitted (`R-BRIEF`). Measured: a review agent once hard-reset three times, destroyed an uncommitted
+⚠⚠ **The property protected is the CALLER'S uncommitted work.** A probe that needs a checkout of its own
+goes in a PRIVATE worktree (`R-BRIEF`). Measured: a review agent once hard-reset three times, destroyed an uncommitted
 edit, then correctly verified the tree was clean, which *was* the destruction.
-⚠ **The second is not a loophole, it is what makes rung A work.** Both live under `.claude-local/`,
+⚠ **Filing PDFs, the second exception, is not a loophole: it is what makes rung A work.** Both exceptions live under `.claude-local/`,
 which is gitignored — so none of them touches the tracked tree, and the read-only property this section
 is protecting is unaffected. A scout that reads a source and files nothing leaves the library exactly as
 poor as it found it, and the decay is invisible because it looks like restraint.
@@ -197,7 +197,7 @@ files condemns the thirty-nine that passed.
 their indicted subset since 2026-09-03. A gap that is CATEGORICAL rather than partial is a missing
 affordance, not sloppiness — and this is the affordance.
 
-⛔ **Never write the count of records without `failing` into a brief: both halves of such a ratio move.** Compute it:
+⛔ **Never write the count of records without `failing` into a brief: the total beside it grows with every record, so the ratio goes stale.** Compute it:
 `find(tier='A')`, filter `verdict in (FAIL, UNDECIDED)`, count those with no `failing`.
 
 ⚠ **If your finding genuinely covers everything you examined, SAY SO EXPLICITLY** by listing them
