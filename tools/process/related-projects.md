@@ -13,6 +13,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | project | cited in |
 |---|---|
 | [0thernes/pauli-contextuality-lab](https://github.com/0thernes/pauli-contextuality-lab) | [QubitMerminSquare.md](/ZeroParadox/State/QubitMerminSquare.md) |
+| [73is37backwards/loose-ends](https://github.com/73is37backwards/loose-ends) | [CornerTwin.md](/ZeroParadox/Multihomed/CornerTwin.md) |
 | [agda/agda-categories](https://github.com/agda/agda-categories) | [CLAIMS.md](/CLAIMS.md), [RecursiveWellFoundedCat.md](/ZeroParadox/Category/RecursiveWellFoundedCat.md), [CoverGap.md](/ZeroParadox/Order/CoverGap.md), [SnapMotion.md](/ZeroParadox/Order/SnapMotion.md), [ForkDuality.md](/ZeroParadox/Settheory/ForkDuality.md), [ForkSchema.md](/ZeroParadox/Settheory/ForkSchema.md) |
 | [agda/agda-stdlib](https://github.com/agda/agda-stdlib) | [TapeRace.md](/ZeroParadox/Information/TapeRace.md) |
 | [agda/cubical](https://github.com/agda/cubical) | [ChoiceCannotBe.md](/ZeroParadox/Category/ChoiceCannotBe.md) |
@@ -56,7 +57,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [google-deepmind/formal-papers-2022](https://github.com/google-deepmind/formal-papers-2022) | [ThreeMotions.md](/ZeroParadox/Multihomed/ThreeMotions.md), [HistoryCode.md](/ZeroParadox/Order/HistoryCode.md), [HenonTwo.md](/ZeroParadox/Valuation/HenonTwo.md) |
 | [google-deepmind/formal-papers-2023](https://github.com/google-deepmind/formal-papers-2023) | [AdjoinedConverse.md](/ZeroParadox/Algebra/AdjoinedConverse.md), [ShapeSwap.md](/ZeroParadox/Category/ShapeSwap.md), [SlowOrbit.md](/ZeroParadox/Multihomed/SlowOrbit.md), [HenonTwo.md](/ZeroParadox/Valuation/HenonTwo.md) |
 | [google-deepmind/formal-papers-2024](https://github.com/google-deepmind/formal-papers-2024) | [LEAN_CUSTOM_REGISTRY.md](/LEAN_CUSTOM_REGISTRY.md), [ChoicePrices.md](/ZeroParadox/Category/ChoicePrices.md), [TwoSolenoids.md](/ZeroParadox/Multihomed/TwoSolenoids.md), [WeylTwist.md](/ZeroParadox/Multihomed/WeylTwist.md), [AtlasTower.md](/ZeroParadox/Order/AtlasTower.md) |
-| [google-deepmind/formal-papers-2025](https://github.com/google-deepmind/formal-papers-2025) | [TwoSolenoids.md](/ZeroParadox/Multihomed/TwoSolenoids.md), [HistoryTree.md](/ZeroParadox/Order/HistoryTree.md), [HenonTwo.md](/ZeroParadox/Valuation/HenonTwo.md) |
+| [google-deepmind/formal-papers-2025](https://github.com/google-deepmind/formal-papers-2025) | [CornerCentralizer.md](/ZeroParadox/Multihomed/CornerCentralizer.md), [TwoSolenoids.md](/ZeroParadox/Multihomed/TwoSolenoids.md), [HistoryTree.md](/ZeroParadox/Order/HistoryTree.md), [HenonTwo.md](/ZeroParadox/Valuation/HenonTwo.md) |
 | [google-deepmind/formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026) | [HenonTwo.md](/ZeroParadox/Valuation/HenonTwo.md) |
 | [GuardianEngineAI/corpus](https://github.com/GuardianEngineAI/corpus) | [AxiomLedger.lean](/ZeroParadox/Meta/AxiomLedger.lean), [Audit.lean](/ZeroParadox/Vendored/CorpusAudit/Audit.lean), [AuditChecks.lean](/ZeroParadox/Vendored/CorpusAudit/AuditChecks.lean), [Relation.lean](/ZeroParadox/Vendored/CorpusAudit/Relation.lean) |
 | [guilhermesilveira/henon-conj4-counterexample](https://github.com/guilhermesilveira/henon-conj4-counterexample) | [HenonTwo.md](/ZeroParadox/Valuation/HenonTwo.md) |
@@ -108,7 +109,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [SamPease/GSpinGGP](https://github.com/SamPease/GSpinGGP) | [ThreeMotions.md](/ZeroParadox/Multihomed/ThreeMotions.md) |
 | [SamuelSchlesinger/complexitylib-v1](https://github.com/SamuelSchlesinger/complexitylib-v1) | [IterateComplexity.md](/ZeroParadox/Computability/IterateComplexity.md), [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md), [ScaleChainComplexity.md](/ZeroParadox/Valuation/ScaleChainComplexity.md) |
 | [scyfw2/Godel-imcompleteness-lean](https://github.com/scyfw2/Godel-imcompleteness-lean) | [Loeb.md](/ZeroParadox/Settheory/Loeb.md) |
-| [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology) | [CornerTwin.md](/ZeroParadox/Multihomed/CornerTwin.md) |
+| [shuxuezhuyi/lean-low-dimensional-topology](https://github.com/shuxuezhuyi/lean-low-dimensional-topology) | [CornerCentralizer.md](/ZeroParadox/Multihomed/CornerCentralizer.md), [CornerTwin.md](/ZeroParadox/Multihomed/CornerTwin.md) |
 | [sigilante/lean-ski](https://github.com/sigilante/lean-ski) | [ChoiceCantorTopology.lean](/ZeroParadox/Category/ChoiceCantorTopology.lean) |
 | [SteveWmoc/lean-ordinal-analysis](https://github.com/SteveWmoc/lean-ordinal-analysis) | [CnfLogFibres.md](/ZeroParadox/Ordinal/CnfLogFibres.md) |
 | [t-wissmann/agda-bats4cats](https://github.com/t-wissmann/agda-bats4cats) | [RecursiveWellFoundedCat.md](/ZeroParadox/Category/RecursiveWellFoundedCat.md) |
