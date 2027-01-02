@@ -111,25 +111,26 @@ Searched 2027-01-01. A null result says nothing about what exists.
   than the identity with the same nonzero `trace² / det` are conjugate.
 - Simon's Corollary 5.4, over every field of characteristic other than `2`, for semisimple elements of nonzero trace (To follow up).
 - Two maps that each fix two points of the line, and two that each fix exactly one: O. Veblen and J. W. Young, "Projective Geometry", volume I (1910),
-  § 74, Theorems 4 and 5 (pp. 208-209), on assumptions that exclude characteristic `2` (p. 205, footnote). The first two are conjugate iff their
-  characteristic throws are equal; the second two are always conjugate.
+  § 74, Theorems 4 and 5 (pp. 208-209). The chapter assumes H₀ (p. 205, footnote; stated on p. 45), which excludes characteristic `2`. The first two
+  are conjugate iff their characteristic throws are equal: the cross ratio of the two fixed points, a point and its image, which is inverted when the
+  fixed points are exchanged (p. 205). The second two are always conjugate.
 - Order `2`, in PGL2 itself: A. Beauville, "Finite subgroups of PGL2(K)", arXiv:0909.3942v1, Theorem 4.2 (PDF p. 6), over every field of
   characteristic other than `2`: the classes correspond to `Kˣ` modulo squares, `α` going to `z ↦ α / z`. And J. Blanc, "Elements and cyclic subgroups of
   finite order of the Cremona group", arXiv:0809.4673v2, Lemma 3.2 (PDF pp. 10-11), over a field of characteristic `0` that contains all roots of unity.
   Its parts 1 and 2 also settle the other finite orders over such a field: those elements are diagonalisable, and `diag(1, a)` and `diag(1, b)` are
   conjugate in PGL2 iff `a = b` or `a = b⁻¹`.
-- Order `2`, characteristic other than `2`, for automorphisms of SL(2, k): C. Ciobotaru and A. Leitner, "Chabauty limits of groups of involutions in SL(2,F) for local fields",
-  arXiv:2208.12247v2, Theorem 3.2 (PDF p. 6), stated for automorphisms of SL(2, k) of order `2` and credited there to A. G. Helminck and L. Wu,
-  "Classification of involutions of SL(2,k)", Communications in Algebra 30 (2002), which we have not read: two are conjugate iff their parameters are
-  in the same square class, and the classes are as many as the square classes. For PGL2, the first sentence of
-  Simon's Corollary 5.4 fits this (To follow up).
-- Order `2`, characteristic `2`, for automorphisms of SL(2, k): N. J. Schwartz, "k-involutions of SL(n,k) over fields of characteristic 2", arXiv:1510.00054v1, Theorem 3.9 and
-  Corollary 3.10 (PDF p. 6): the same criterion and the same count.
+- Order `2`, characteristic other than `2`, for k-involutions of SL(2, k), the automorphisms of order `2` that are defined over k: C. Ciobotaru and
+  A. Leitner, "Chabauty limits of groups of involutions in SL(2,F) for local fields", arXiv:2208.12247v2, Theorem 3.2 (PDF p. 6), credited there to
+  A. G. Helminck and L. Wu, "Classification of involutions of SL(2,k)", Communications in Algebra 30 (2002), which we have not read: two are conjugate
+  iff their parameters are in the same square class, and the classes are as many as the square classes. For PGL2, the first sentence of Simon's
+  Corollary 5.4 fits this (To follow up).
+- Order `2`, characteristic `2`, for k-involutions of SL(2, k): N. J. Schwartz, "k-involutions of SL(n,k) over fields of characteristic 2",
+  arXiv:1510.00054v1, Theorem 3.9 and Corollary 3.10 (PDF p. 6): the same criterion and the same count.
 - A map and its inverse: N. Gill and A. Singh, "Real and strongly real classes in finite linear groups", arXiv:0809.4412v2, § 13.3 (PDF p. 44): for
   `q` odd, `q + 2` classes of PGL2 over the field with `q` elements are closed under inverse. That is every class, by Lemma 2.2 of Demirkiran and Nart
-  below. In characteristic other than `2` it follows from Theorem 17 of Veblen and Young (§ 78, pp. 223-224), by which every such map is a product of two
-  involutions: if `g = s t` with `s` and `t` their own inverses, then `s g s = t s = g⁻¹`. Over a general field we have not located a statement of
-  `isConj_mk_inv`.
+  below. Over any field of characteristic other than `2`, that every Möbius map is conjugate to its inverse follows from Theorem 17 of Veblen and
+  Young (§ 78, pp. 223-224), by which every Möbius map is a product of two involutions: if `g = s t` with `s` and `t` their own inverses,
+  then `s g s = t s = g⁻¹`. Over a general field we have not located a statement of `isConj_mk_inv`.
 - In Lean, order `2` over a finite field of odd order: [Qiuzhen-CFSG/CFSG](https://github.com/Qiuzhen-CFSG/CFSG) at commit `0c663552`,
   `GorensteinWalter/PGL2CanonicalOuterInvolutionFusion.lean`, `pgl2_outer_involutions_conjugate_of_odd_prime_power`: the involutions outside the
   image of PSL2 are all conjugate. Read at that commit; not built.
@@ -144,7 +145,7 @@ Searched 2027-01-01. A null result says nothing about what exists.
 ### How many classes
 
 - R. W. Benim, M. Hunnell and A. K. Sutherland, "Isomorphy classes of finite order automorphisms of SL(2, k)", arXiv:1504.00036v1, Theorem 6.2
-  (PDF p. 9), characteristic other than `2`: for `m > 2` the number of classes of automorphisms of order `m` is `φ(m) / 2` or `0`, and for `m = 2` it is
+  (PDF p. 9), characteristic other than `2`: for `m > 2` the number of classes of k-automorphisms of order `m` is `φ(m) / 2` or `0`, and for `m = 2` it is
   the number of square classes.
 - Beauville's Theorem 4.2, for `r > 2` prime to the characteristic: all subgroups of PGL2 isomorphic to `ℤ/r` are conjugate. It counts subgroups, not
   elements.
