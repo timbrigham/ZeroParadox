@@ -2787,6 +2787,22 @@
           "run_id": "rc-gap2-opus"
         },
         {
+          "blind_reading": "in a partial order, for an inflationary self-map g and a minimal element b, the preimage of the complement of b equals the complement of b if and only if b is a fixed point of g. The inflationary and minimality hypotheses are assumed outside the iff. Uses propext, choice and Quot.sound. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.preimage_off_isMin_eq_iff",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {g : α → α}, (∀ (x : α), x ≤ g x) → ∀ {b : α}, IsMin b → (g ⁻¹' {x : α | x ≠ b} = {x : α | x ≠ b} ↔ g b = b)",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "014ee3a8-e916-5e8f-be1a-5a54581c9990",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 437,
+          "line_sha256": "3b1fdb8823831c130f0d22cef3aeda97c0a09945c61c55f6dc4a3839c395d0bf",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "953eef40-4358-4ef0-b464-af92a2d4982c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
+        },
+        {
           "blind_reading": "ofOption is surjective iff LPO.",
           "decl": "example@L4894",
           "elaborated_type": "Function.Surjective ZeroParadox.NInf.ofOption ↔ ZeroParadox.LPO",
@@ -12755,6 +12771,22 @@
           "run_id": "rc-140aea6e-DCBP2-2026-11-19"
         },
         {
+          "blind_reading": "In any join-semilattice with an identity element (bot, as an algebraic structure), for S with S 0 = bot and S (n+1) = S n join α n, S is constantly bot if and only if for every n the preimage of the non-bot elements under x ↦ x join α n equals the set of non-bot elements. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.state_sequence_stays_iff",
+          "elaborated_type": "∀ {L : Type u_1} [inst : ZeroParadox.ZPSemilattice L] {S α : ℕ → L}, S 0 = ZeroParadox.ZPSemilattice.bot → (∀ (n : ℕ), S (n + 1) = ZeroParadox.ZPSemilattice.join (S n) (α n)) → ((∀ (n : ℕ), S n = ZeroParadox.ZPSemilattice.bot) ↔ ∀ (n : ℕ), (fun (x : L) => ZeroParadox.ZPSemilattice.join x (α n)) ⁻¹' {x : L | x ≠ ZeroParadox.ZPSemilattice.bot} = {x : L | x ≠ ZeroParadox.ZPSemilattice.bot})",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "05d34b18-3566-5e7d-ba80-852539079167",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 472,
+          "line_sha256": "8b19d230c4ca3f747953ed377e505a94e1f00d4e9ebcf7589944591924577e7b",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "a8516657-1e47-4860-bee7-6592f47016ff",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
+        },
+        {
           "blind_reading": "Projection: the self-map of a bundled measure-preserving system.",
           "decl": "ZeroParadox.BottomInvariantMeasure.f",
           "elaborated_type": "{X : Type u_1} →\n  [inst : MeasurableSpace X] → ZeroParadox.BottomInvariantMeasure X → X → X",
@@ -13873,6 +13905,22 @@
           "registry_id": "bd85eabc-dc6d-4751-8e74-1f6f613a684a",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2027-01-01-b19-one-swap-trace-r2"
+        },
+        {
+          "blind_reading": "a monotone sequence of naturals into a partial order that starts at b and is different from b at some index has exactly one index n with s n = b and s (n+1) ≠ b; b is not assumed minimal, and nothing is said about a sequence that never leaves. Uses propext, choice and Quot.sound. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.monotone_leaves_start_once",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {s : ℕ → α}, Monotone s → ∀ {b : α}, s 0 = b → (∃ (m : ℕ), s m ≠ b) → ∃! n : ℕ, s n = b ∧ s (n + 1) ≠ b",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "06567094-cd61-568e-90fe-6ecb90fcc641",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 459,
+          "line_sha256": "4e037c1feaabf798a5abe2b340d0264d9f66ef35e882beabe68cb97171126e98",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "805647ed-94b4-4dc6-b0ef-5e7708ea47d4",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
         },
         {
           "blind_reading": "Structure field: forward after inverse is the identity.",
@@ -54035,6 +54083,22 @@
           "run_id": "rc-505b637f-WD-BottomCannotBe-2026-11-26"
         },
         {
+          "blind_reading": "on Bool, false is minimal and is fixed by the constant-false map, yet that map does not send the complement of false into itself and the preimage of that complement is not that complement; the type does not itself state that the map is not inflationary.",
+          "decl": "example@L498",
+          "elaborated_type": "IsMin false ∧ (fun x => false) false = false ∧ ¬Set.MapsTo (fun x => false) {x | x ≠ false} {x | x ≠ false} ∧ (fun x => false) ⁻¹' {x | x ≠ false} ≠ {x | x ≠ false}",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "1918023d-4aea-59b7-8cc2-98b4bc41bba6",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 498,
+          "line_sha256": "eeac5c83751f2cda233a74f73070175aab88677a44b87c28936a81f3a4e4d835",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
+        },
+        {
           "blind_reading": "Reading coordinate 0 is continuous for the hand-built topologies. Gloss 'CONTROL, a non-constant member' matches.",
           "decl": "example L138 (zpExample_L138 in the scratch copy)",
           "elaborated_type": "ZeroParadox.CantorContinuous fun w => w 0",
@@ -62323,6 +62387,22 @@
           "run_id": "bd-B16-2026-11-16"
         },
         {
+          "blind_reading": "On the integers, x ≤ x + 1 for all x, yet x ↦ x + 1 does not map {x ≠ 0} into itself (0 is not minimal there).",
+          "decl": "example@L519",
+          "elaborated_type": "(∀ (x : ℤ), x ≤ x + 1) ∧ ¬Set.MapsTo (fun x => x + 1) {x | x ≠ 0} {x | x ≠ 0}",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "1d0124a0-63bb-5350-b77c-e97fddfc13a4",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 519,
+          "line_sha256": "caa0b59bdf0e63ee827ddc4f9725ee748c4e84c3f6bd7adb7918ae65af0e8e98",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
+        },
+        {
           "blind_reading": "det is antitone from Boolean sequences to the conaturals.",
           "decl": "ZeroParadox.NInf.det_antitone",
           "elaborated_type": "Antitone ZeroParadox.NInf.det",
@@ -64833,6 +64913,22 @@
           "registry_id": null,
           "registry_id_reason": "not in the registry (ssot.json declarations, by new.qualified, at assembly)",
           "run_id": "rc-0823929e-Miniature-2026-11-19"
+        },
+        {
+          "blind_reading": "there is some order-type instance on Bool (its class is not printed) for which the parity sequence n ↦ (n mod 2 = 1) is monotone, yet it is false that exactly one n has the value false at n and a value other than false at n+1; so with the instance a preorder, antisymmetry cannot be dropped.",
+          "decl": "example@L532",
+          "elaborated_type": "∃ inst, (Monotone fun n => n % 2 == 1) ∧ ¬∃! n, (n % 2 == 1) = false ∧ ((n + 1) % 2 == 1) ≠ false",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "1e2562d5-0046-5035-9467-6e296fc7a72d",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 532,
+          "line_sha256": "ea2c6e0359a1a68854c12fc2d76ee711fd19328a02878dba72be7a5d9d4ce334",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
         },
         {
           "blind_reading": "On Z_2, doubling lowers by norm with 0 norm-least, raises by q2Val with 0 q2Val-greatest, and every step out of 0 lands at 0.",
@@ -68145,6 +68241,22 @@
           "registry_id": "bba7b354-328a-43bd-85bd-bca6fd899503",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r4"
+        },
+        {
+          "blind_reading": "In any partial order, for g with x ≤ g x everywhere and b minimal, the preimage under g of the complement of {b} equals the complement of {b} if and only if g fixes b. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.preimage_off_isMin_eq_iff",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {g : α → α}, (∀ (x : α), x ≤ g x) → ∀ {b : α}, IsMin b → (g ⁻¹' {x : α | x ≠ b} = {x : α | x ≠ b} ↔ g b = b)",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "1fb190b8-3c69-51e1-b898-204d9871d812",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 437,
+          "line_sha256": "3ee116f9f5649f9d85a148ca90aa014f3a88c04d78fc65a72b9ff9a8fd258d06",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "953eef40-4358-4ef0-b464-af92a2d4982c",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "No motion on Unit has a corner (a corner needs up b ≠ b).",
@@ -77393,6 +77505,22 @@
           "registry_id": "bafb043e-2c8a-4dce-97d5-58470bb35abf",
           "registry_id_reason": null,
           "run_id": "gate-reconstruct-2026-12-24-henon-r9"
+        },
+        {
+          "blind_reading": "in a partial order, a self-map g with x ≤ g x for every x sends the complement of a minimal element b into itself; g is not assumed monotone, b need only be minimal (not least), and the contrapositive is that g x = b forces x = b. Axiom-free. []",
+          "decl": "ZeroParadox.inflationary_mapsTo_off_isMin",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {g : α → α}, (∀ (x : α), x ≤ g x) → ∀ {b : α}, IsMin b → Set.MapsTo g {x : α | x ≠ b} {x : α | x ≠ b}",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "24318b08-4987-5994-a113-81054967e768",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 431,
+          "line_sha256": "6599d5162a6c573d188d903bd320e5763867baedab8f9702955f1ef3a90664e4",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "15767026-83de-425b-b817-2e5cf3765784",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
         },
         {
           "blind_reading": "In the run motion of the halting machine on Unit, () has no step and is a landing.",
@@ -113843,6 +113971,22 @@
           "run_id": "rc-8edea4ab-DIEP6-2026-11-19"
         },
         {
+          "blind_reading": "it is false that exactly one natural n has n even and n+1 odd; the parity sequence leaves 0 more than once (the type does not mention monotonicity).",
+          "decl": "example@L527",
+          "elaborated_type": "¬∃! n, n % 2 = 0 ∧ (n + 1) % 2 ≠ 0",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "36079f44-9104-5949-94e2-7cd54edda0e3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 527,
+          "line_sha256": "c088b298b4792771ab6b831ec319d37d5c67aee3538f735fe5ac3f5fe053005f",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
+        },
+        {
           "blind_reading": "Some motion (on a three-point type) fails RunsClose.",
           "decl": "example@L967",
           "elaborated_type": "∃ M, ¬M.RunsClose",
@@ -129635,6 +129779,22 @@
           "run_id": "rc-6749c34a-DCBP1-2026-11-20"
         },
         {
+          "blind_reading": "There is some order structure on Bool (its class is not shown in the type as printed) for which x ≤ not x for all x and false is minimal, yet negation does not map {x ≠ false} into itself; such a structure cannot be a partial order.",
+          "decl": "example@L503",
+          "elaborated_type": "∃ inst, (∀ (x : Bool), x ≤ !x) ∧ IsMin false ∧ ¬Set.MapsTo not {x | x ≠ false} {x | x ≠ false}",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "3d28c748-b38c-53cc-9dbe-7980d2bc75f3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 503,
+          "line_sha256": "adcf52a382c4f39cb506e74ef712f413ed324e84adf219bd7c93bac6586d3cd0",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
+        },
+        {
           "blind_reading": "For cZero: fan-in at zero, only infty steps into infty, and zero steps only to zero.",
           "decl": "example@L1699",
           "elaborated_type": "(ZeroParadox.Motion.ofFun ZeroParadox.Miniature.Pole.cZero).FanIn\n    ZeroParadox.Miniature.Pole.zero ∧\n  (∀ (a : ZeroParadox.Miniature.Pole),\n      (ZeroParadox.Motion.ofFun ZeroParadox.Miniature.Pole.cZero).step a ZeroParadox.Miniature.Pole.infty →\n        a = ZeroParadox.Miniature.Pole.infty) ∧\n    ∀ (b : ZeroParadox.Miniature.Pole),\n      (ZeroParadox.Motion.ofFun ZeroParadox.Miniature.Pole.cZero).step ZeroParadox.Miniature.Pole.zero b →\n        b = ZeroParadox.Miniature.Pole.zero",
@@ -130673,6 +130833,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-aae9308c-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "on the integers, x ↦ max x 0 is inflationary and fixes 0, yet it does not send the nonzero integers into themselves and the preimage of the nonzero integers is not the nonzero integers; the type does not itself state that 0 is not minimal.",
+          "decl": "example@L518",
+          "elaborated_type": "(∀ (x : ℤ), x ≤ max x 0) ∧ max 0 0 = 0 ∧ ¬Set.MapsTo (fun x => max x 0) {x | x ≠ 0} {x | x ≠ 0} ∧ (fun x => max x 0) ⁻¹' {x | x ≠ 0} ≠ {x | x ≠ 0}",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "3db1997c-f257-55d8-b88c-ee2be80d6136",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 518,
+          "line_sha256": "d64c68c511e7fd421957b447f454868bef95d2a75f349aa95a28b30cfec7b2d9",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
         },
         {
           "blind_reading": "Tapes agreeing below n have equal length-n prefixes. Matches.",
@@ -148801,6 +148977,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-505b637f-WD-DCBP4-2026-11-26"
+        },
+        {
+          "blind_reading": "On the two-phase machine type, the preimage of {x ≠ c₀} under x ↦ x join c₁ is not equal to {x ≠ c₀}.",
+          "decl": "example@L489",
+          "elaborated_type": "(fun x => ZeroParadox.ZPSemilattice.join x ZeroParadox.c₁) ⁻¹' {x | x ≠ ZeroParadox.c₀} ≠ {x | x ≠ ZeroParadox.c₀}",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "4593f3e7-1dba-5397-bc10-acf95099c787",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 489,
+          "line_sha256": "a22709c380a9aab80545c1d37557b68a36a89b9c3636ed33866f4bb2ca5c12bd",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "For any motion on a pseudo-extended-metric space, the identity is a bi-Lipschitz isomorphism of it with itself.",
@@ -171793,6 +171985,22 @@
           "registry_id": "d8dc77e7-c0eb-4d05-9481-c8301f80fe55",
           "registry_id_reason": null,
           "run_id": "rc-8d5e325e-DIEP3-2026-11-19"
+        },
+        {
+          "blind_reading": "In any partial order, a monotone sequence s with s 0 = b, b minimal, that is different from b at some index has exactly one index n with s n = b and s (n+1) ≠ b. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.monotone_leaves_isMin_once",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {s : ℕ → α}, Monotone s → ∀ {b : α}, IsMin b → s 0 = b → (∃ (m : ℕ), s m ≠ b) → ∃! n : ℕ, s n = b ∧ s (n + 1) ≠ b",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "5068dd71-195f-5feb-a7bf-202e57896068",
+          "is_example": false,
+          "key_kind": "decl_name",
+          "kind": "reading",
+          "line": 459,
+          "line_sha256": "080aa936ea45b08c7c43b2ea7a5c38b3288ef1c0d3eef2ef547746ae732a7d7b",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "no live entry in ssot.json's declarations for this name (2027-01-01)",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "Under any LE, with non-increasing steps, a point with nothing else below it steps only to itself.",
@@ -199041,6 +199249,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-f53a7c9e-DCBP2-2026-11-19"
+        },
+        {
+          "blind_reading": "For any type with no order, any family g n, any point b and the sequence s with s 0 = b and s (n+1) = g n (s n), s is constantly b if and only if every g n fixes b.",
+          "decl": "example@L511",
+          "elaborated_type": "∀ {α : Type u_1} {g : ℕ → α → α} {b : α} {s : ℕ → α}, s 0 = b → (∀ (n : ℕ), s (n + 1) = g n (s n)) → ((∀ (n : ℕ), s n = b) ↔ ∀ (n : ℕ), g n b = b)",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "5ccfa383-cb2f-5197-bca4-8bb3a6a483f3",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 511,
+          "line_sha256": "c09f26889f27c4e5ba331e62431e33fb0e5688fa59dc6df9b49ce890e459251e",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "A map Part Nat -> NInf tagging membership exactly yields excluded middle.",
@@ -269123,6 +269347,22 @@
           "run_id": "bd-B02a-2026-11-16"
         },
         {
+          "blind_reading": "there is some order-type instance on Bool (its class is not printed) for which every element is ≤ false and false is minimal, yet the constant-false map neither sends the complement of false into itself nor has that complement as its own preimage; so with the instance a preorder, antisymmetry cannot be dropped. Which order each of ≤ and IsMin refers to is not visible in the printed type.",
+          "decl": "example@L507",
+          "elaborated_type": "∃ inst, (∀ (x : Bool), x ≤ false) ∧ IsMin false ∧ ¬Set.MapsTo (fun x => false) {x | x ≠ false} {x | x ≠ false} ∧ (fun x => false) ⁻¹' {x | x ≠ false} ≠ {x | x ≠ false}",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "7d8ff764-20bb-5755-bb7e-55848e3f1d5e",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 507,
+          "line_sha256": "801fa635029e1af9a3b138c1b1a07d7176b0f5723a465b92a3100c65ed3a08a3",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
+        },
+        {
           "blind_reading": "kSwap sends ∞ ↦ 1/2, 0 ↦ −1, 1 ↦ 2. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.CornerTwin.kSwap_corners",
           "elaborated_type": "ZeroParadox.CornerTwin.kSwap OnePoint.infty = ↑(1 / 2) ∧ ZeroParadox.CornerTwin.kSwap ↑0 = ↑(-1) ∧ ZeroParadox.CornerTwin.kSwap ↑1 = ↑2",
@@ -307507,6 +307747,22 @@
           "run_id": "rc-0070f2e0-UpAndOver-2026-11-21"
         },
         {
+          "blind_reading": "in the two-phase carrier with its join, the join of c₀ and c₁ is not c₀, and the preimage of the complement of c₀ under x ↦ x ∨ c₁ is not the complement of c₀; so the fixed-point side and the preimage side both fail together for this map.",
+          "decl": "example@L491",
+          "elaborated_type": "ZeroParadox.ZPSemilattice.join ZeroParadox.c₀ ZeroParadox.c₁ ≠ ZeroParadox.c₀ ∧ (fun x => ZeroParadox.ZPSemilattice.join x ZeroParadox.c₁) ⁻¹' {x | x ≠ ZeroParadox.c₀} ≠ {x | x ≠ ZeroParadox.c₀}",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "8ff7053b-0674-552e-9d9f-7c8cec0ef424",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 491,
+          "line_sha256": "71c7068ac08e3cead6a24284290a49cfdfea94b79397454a0a1d725e46318edb",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
+        },
+        {
           "blind_reading": "No map A -> (A -> Prop) is surjective.",
           "decl": "example@L2516",
           "elaborated_type": "∀ {A : Type} (e : A → A → Prop), ¬Function.Surjective e",
@@ -314865,6 +315121,22 @@
           "registry_id": "546da64d-c888-460e-950a-42dad7d0de42",
           "registry_id_reason": null,
           "run_id": "bd-B31-2026-11-16"
+        },
+        {
+          "blind_reading": "The order dual: in any partial order, for g with g x ≤ x everywhere and t maximal, the preimage under g of the complement of {t} equals that complement if and only if g fixes t.",
+          "decl": "example@L483",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {g : α → α}, (∀ (x : α), g x ≤ x) → ∀ {t : α}, IsMax t → (g ⁻¹' {x | x ≠ t} = {x | x ≠ t} ↔ g t = t)",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "93485032-e8ef-5923-9d88-a380525f0fb2",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 483,
+          "line_sha256": "967558e80afd40b4796ac67b36715309c304b88b6efbce78716d2fbfb1c22706",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "ChainFan has a least element.",
@@ -330721,6 +330993,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "bd-B21-2026-11-16"
+        },
+        {
+          "blind_reading": "on any type with no order, for a sequence starting at b and driven by step maps g n that may change with n, the sequence is constantly b if and only if every g n fixes b.",
+          "decl": "example@L540",
+          "elaborated_type": "∀ {α : Type u_1} {g : ℕ → α → α} {b : α} {s : ℕ → α}, s 0 = b → (∀ (n : ℕ), s (n + 1) = g n (s n)) → ((∀ (n : ℕ), s n = b) ↔ ∀ (n : ℕ), g n b = b)",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "9ad553c2-a78c-5571-bd6f-301822cd52c8",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 540,
+          "line_sha256": "176b1d9b232b13b03004da426c16c5079673661d6060074d863108997e6303a7",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
         },
         {
           "blind_reading": "In the extended-natural model (join min, bottom top) bottom is the unique point of valuation top and still has no cover.",
@@ -384145,6 +384433,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "reconstruct-2026-12-13-c2a"
+        },
+        {
+          "blind_reading": "On Bool, negation does not map {x ≠ false} into itself, and for the constant map to false the preimage of {x ≠ false} is not {x ≠ false}; two facts about sets, with no order hypothesis stated.",
+          "decl": "example@L495",
+          "elaborated_type": "¬Set.MapsTo not {x | x ≠ false} {x | x ≠ false} ∧ (fun x => false) ⁻¹' {x | x ≠ false} ≠ {x | x ≠ false}",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "b2cc6792-ed7f-554f-a450-f86023c694a6",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 495,
+          "line_sha256": "bcf3001793b969a6a6a5f4ec2c832f20620d88ed3599600ff62dcdce4f2ccbad",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "For every closure-operator-with-covers structure on a partial order in Type, its derived record has the over-then-up pattern, both legs are inflationary, and the legs oppose in neither the order nor its dual.",
@@ -445916,6 +446220,22 @@
           "registry_id": "88ba8e04-8227-4999-a029-63bf53498ba0",
           "registry_id_reason": null,
           "run_id": "rc-140aea6e-DIEP2-2026-11-19"
+        },
+        {
+          "blind_reading": "In any partial order, if g satisfies x ≤ g x for every x and b is a minimal element, then g sends every element other than b to an element other than b (g is not assumed monotone, b is minimal and not assumed least); one direction only, no axioms. []",
+          "decl": "ZeroParadox.inflationary_mapsTo_off_isMin",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {g : α → α}, (∀ (x : α), x ≤ g x) → ∀ {b : α}, IsMin b → Set.MapsTo g {x : α | x ≠ b} {x : α | x ≠ b}",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "c9f31a10-58e5-5b9e-adb0-8bdc97d38684",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 431,
+          "line_sha256": "08033c6f1b7539cc75119f41133888199bf3a26b0b20b0c5707a23b5e6b35e27",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "15767026-83de-425b-b817-2e5cf3765784",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "Projection.",
@@ -513774,6 +514094,22 @@
           "run_id": "bd-M2-2026-11-16"
         },
         {
+          "blind_reading": "the order dual of the preimage iff: in a partial order, if g x ≤ x for every x and t is a maximal element, then the preimage of the complement of t equals the complement of t if and only if g t = t.",
+          "decl": "example@L485",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {g : α → α}, (∀ (x : α), g x ≤ x) → ∀ {t : α}, IsMax t → (g ⁻¹' {x | x ≠ t} = {x | x ≠ t} ↔ g t = t)",
+          "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+          "id": "e8c1ddcb-cda3-5433-90d1-4e4ce5dd58c5",
+          "is_example": true,
+          "key_kind": "example_line",
+          "kind": "reading",
+          "line": 485,
+          "line_sha256": "d3273d8033fab9b10d5f6ea5f1b8323212341dde674a96d7627d3c0bfa208d77",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": null,
+          "registry_id_reason": "anonymous example; no registry entry",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2"
+        },
+        {
           "blind_reading": "for left-cancellable c, equivalent: the map is injective; it fixes the adjoined zero; something maps to the adjoined zero; the translation is the adjoined zero. [propext, Classical.choice, Quot.sound]",
           "decl": "ZeroParadox.StepSettings.step_tfae",
           "elaborated_type": "∀ {K : Type u_1} [inst : Ring K] {c : K}, IsLeftRegular c → ∀ (z : WithZero K), [Function.Injective (ZeroParadox.StepSettings.step c z), ZeroParadox.StepSettings.step c z 0 = 0, ∃ x, ZeroParadox.StepSettings.step c z x = 0, z = 0].TFAE",
@@ -526300,6 +526636,22 @@
           "registry_id": null,
           "registry_id_reason": "anonymous example; no registry entry",
           "run_id": "rc-c8a2c52d-DCBP1-2026-11-18"
+        },
+        {
+          "blind_reading": "In any partial order, for a step-indexed family g n of maps each with x ≤ g n x everywhere, b minimal, and the sequence s with s 0 = b and s (n+1) = g n (s n), the sequence is constantly b if and only if for every n the preimage under g n of the complement of {b} equals that complement. [propext, Classical.choice, Quot.sound]",
+          "decl": "ZeroParadox.run_stays_iff_preimage_eq",
+          "elaborated_type": "∀ {α : Type u_1} [inst : PartialOrder α] {g : ℕ → α → α}, (∀ (n : ℕ) (x : α), x ≤ g n x) → ∀ {b : α}, IsMin b → ∀ {s : ℕ → α}, s 0 = b → (∀ (n : ℕ), s (n + 1) = g n (s n)) → ((∀ (n : ℕ), s n = b) ↔ ∀ (n : ℕ), g n ⁻¹' {x : α | x ≠ b} = {x : α | x ≠ b})",
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "ee50af8f-4997-5f6c-84f4-d43a3dbf500b",
+          "is_example": false,
+          "key_kind": "registry_id",
+          "kind": "reading",
+          "line": 447,
+          "line_sha256": "ecb188d3397b49c97a0f4b98220d4bd436c23b6455ca46e9cbca29fd0c33af06",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "registry_id": "af6c9985-54be-40c3-9464-a11b338662c2",
+          "registry_id_reason": null,
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1"
         },
         {
           "blind_reading": "In the reachability preorder of 0 to 1, 1 to 2, 2 to 1, the point 1 covers 0.",
@@ -573178,6 +573530,72 @@
           "signature": "ZeroParadox.MobiusClasses.zpExample_L870 : ∃ M, orderOf (ProjGenLinGroup.mk M) = 0 ∧ orderOf (ProjGenLinGroup.mk ZeroParadox.MobiusOrder.shift) = 0 ∧ ¬IsConj (ProjGenLinGroup.mk M) (ProjGenLinGroup.mk ZeroParadox.MobiusOrder.shift)"
         },
         {
+          "decl": "ZeroParadox.zpExample_L519",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "a71c7da88f1f281db7c7441425eb1922823f4b2dd1bbcc97b9f84273a9e72195",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2027-01-01. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "5af9f53c7808b10900dca00c192b42ff5012f29a3dec8b8ab02a5cff6750d94d",
+              "reason": "Fixed in the next revision: the comment names the theorems the control tests, and the control is now one that fails both.",
+              "utc": "2027-01-02T03:29:31+00:00"
+            }
+          ],
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "gate-reconstruct-2027-01-01-b26-half-seal-r1#1",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "necessity claimed without naming the conclusion. The sentence does not say which result needs `IsMin b`. It is a genuine control for `inflationary_mapsTo_off_isMin` only. At this map and b = 0 of ℤ both sides of `preimage_off_isMin_eq_iff` are false, so that iff still holds (probe C); `IsMin b` is needed there too, but by a different map (probe D). For `monotone_leaves_isMin_once`, in the same added block, `IsMin b` is not needed at all (probe A, compiled). Read over the block the sentence is false; read over the first theorem it is true. ORDINARY.",
+          "line": 518,
+          "line_sha256": "a71c7da88f1f281db7c7441425eb1922823f4b2dd1bbcc97b9f84273a9e72195",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "prose": "-- Statement: CONTROL, `IsMin b` is needed: `x ↦ x + 1` on ℤ sends -1, a point other than 0 of ℤ, to 0.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1",
+          "signature": "ZeroParadox.zpExample_L519 : (∀ (x : ℤ), x ≤ x + 1) ∧ ¬Set.MapsTo (fun x => x + 1) {x | x ≠ 0} {x | x ≠ 0}"
+        },
+        {
+          "decl": "ZeroParadox.zpExample_L489",
+          "diff_kind": "other",
+          "dispositions": [
+            {
+              "decided_by": null,
+              "disposition": "open",
+              "line_sha256": "164110addc131788b3b1d288627c28fecbd95d74e19be94606e7032ab3749c6d",
+              "reason": null,
+              "utc": null
+            },
+            {
+              "decided_by": "caller of the reader (orchestrating session), 2027-01-01. Not a Tim ruling.",
+              "disposition": "applied",
+              "line_sha256": "bd80d341490bcbac0d5919792f1583e8edb68daa524b85cb0d240ac673f5d2ef",
+              "reason": "Fixed in the next revision: the example now states that the join with c1 moves c0.",
+              "utc": "2027-01-02T03:29:31+00:00"
+            }
+          ],
+          "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+          "id": "gate-reconstruct-2027-01-01-b26-half-seal-r1#2",
+          "key_kind": "prose_line",
+          "kind": "diff1",
+          "kind_detail": "first clause not in the type. Minor. The type states only the preimage inequality. 'The join with c₁ moves c₀' is true (probe F, by decide) and appears inside the proof term, but the example does not state it. ORDINARY.",
+          "line": 487,
+          "line_sha256": "164110addc131788b3b1d288627c28fecbd95d74e19be94606e7032ab3749c6d",
+          "path": "ZeroParadox/Order/Snap.lean",
+          "prose": "-- Statement: on `MachinePhase`, the join with `c₁` moves `c₀`, and the points other than `c₀` are not\n-- their own preimage under it.",
+          "registry_id": null,
+          "registry_id_reason": "prose location (docstring or section text), not a declaration",
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1",
+          "signature": "ZeroParadox.zpExample_L489 : (fun x => ZeroParadox.ZPSemilattice.join x ZeroParadox.c₁) ⁻¹' {x | x ≠ ZeroParadox.c₀} ≠ {x | x ≠ ZeroParadox.c₀}"
+        },
+        {
           "decl": "example@L255",
           "diff_kind": "other",
           "dispositions": [
@@ -619446,6 +619864,62 @@
           "run_id": "gate-reconstruct-2027-01-01-b25-cleanup-r2",
           "skipped": [],
           "started_utc": "2027-01-02T02:32:49+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "99ea0c5e51799e72227f85bd174d368b131a9eb9",
+          "diff1_count": 2,
+          "examined": [
+            {
+              "git_blob_id": "f3808f9105932e9988d4b0166f6102f36dfdb81e",
+              "path": "ZeroParadox/Order/Snap.lean"
+            },
+            {
+              "git_blob_id": "15f38fe9932a9862b5974de6af1fc31be8e02255",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2027-01-02T03:29:31+00:00",
+          "line_sha256": "4a7626bd963ae0e923cfc135774da3329066398033541ea7cc641510e957d09d",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "99a398d7d81a126d930c21518a3a0ee512fba5e9",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/99a398d7d81a126d930c21518a3a0ee512fba5e9.md"
+          },
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r1",
+          "skipped": [],
+          "started_utc": "2027-01-02T03:16:20+00:00"
+        },
+        {
+          "brief": {
+            "git_blob_id": "9b9291354fcddf5356fc175be8a5bd529e2391e4",
+            "path": ".claude/commands/reconstruct.md"
+          },
+          "commit": "b64dc2f2ea6c3a558beb843b2052e330be160ec9",
+          "diff1_count": 0,
+          "examined": [
+            {
+              "git_blob_id": "08dcdd075fbc13c9336c958b8647db5fbad7babf",
+              "path": "ZeroParadox/Order/Snap.lean"
+            },
+            {
+              "git_blob_id": "3f618b9ebe7eb9078acd14a3062e8a270a547655",
+              "path": "ZeroParadox/Order/SnapCannotBe.lean"
+            }
+          ],
+          "finished_utc": "2027-01-02T03:42:13+00:00",
+          "line_sha256": "17a97389ca7e31b50167ec14b172922f40eb83b183e01605b8265a36503e134c",
+          "reader_model": "opus",
+          "reader_prompt": {
+            "git_blob_id": "806ea9131a95cf60cda449f717ce79b4cc385d44",
+            "path": ".claude-local/notes/reconstruct_runs/prompts/806ea9131a95cf60cda449f717ce79b4cc385d44.md"
+          },
+          "run_id": "gate-reconstruct-2027-01-01-b26-half-seal-r2",
+          "skipped": [],
+          "started_utc": "2027-01-02T03:38:19+00:00"
         }
       ],
       "schema_version": "1"
@@ -620126,8 +620600,8 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8863,
-        "files": 340
+        "declarations": 8897,
+        "files": 341
       },
       "entries": [
         {
@@ -625562,6 +626036,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "047998a1-defc-41d2-a9c3-ceb36973ea5d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_iff_two",
+            "short": "exponent_iff_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_iff_two",
+            "short": "exponent_iff_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -666093,6 +666604,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "23c73fd2-faba-493e-80a2-f6535fbb41cf",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_continuous_polar",
+            "short": "exists_continuous_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_continuous_polar",
+            "short": "exists_continuous_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "23d77e10-ff66-4de9-acd6-cc3f127a0c3d",
           "new": {
             "file": "ZeroParadox/Valuation/KolmogorovComputableBounds.lean",
@@ -672956,6 +673504,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "28ffc08c-902b-48d9-bc18-fea7828d91c1",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_of_orderOf_eq_two",
+            "short": "exists_homeo_of_orderOf_eq_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_of_orderOf_eq_two",
+            "short": "exists_homeo_of_orderOf_eq_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "29050cb7-36d0-48b1-9ead-f9fb8a2e724f",
           "new": {
@@ -674948,6 +675533,43 @@
           "verify": {
             "axioms": "[propext, Classical.choice, Quot.sound]",
             "sorry_free": true
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "2a9fea68-402b-48b1-a21a-3dc0037a76f9",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.orderOf_eq_of_conj_norm_one",
+            "short": "orderOf_eq_of_conj_norm_one"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.orderOf_eq_of_conj_norm_one",
+            "short": "orderOf_eq_of_conj_norm_one",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
           }
         },
         {
@@ -685545,6 +686167,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "32f3f81b-0ef9-4e91-af1a-4a69d0d0a017",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.oneModPow_homeo_cantor",
+            "short": "oneModPow_homeo_cantor"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.oneModPow_homeo_cantor",
+            "short": "oneModPow_homeo_cantor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "32f8e679-7321-451e-ade6-bdb9d37b500f",
           "new": {
             "file": "ZeroParadox/Order/AtlasDie.lean",
@@ -686430,6 +687089,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "33a2bb9c-c0b8-4d9f-ac76-90613eb79651",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.digits_homeo_cantor",
+            "short": "digits_homeo_cantor"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.digits_homeo_cantor",
+            "short": "digits_homeo_cantor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "33a6a47a-e4f0-40ad-a53e-f64373538ece",
           "new": {
             "file": "ZeroParadox/Multihomed/MobiusOrder.lean",
@@ -687119,6 +687815,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "346864b1-b435-47bc-a1b1-912c62a01f3c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.finite_prod_homeo_cantor",
+            "short": "finite_prod_homeo_cantor"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.finite_prod_homeo_cantor",
+            "short": "finite_prod_homeo_cantor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -687897,6 +688630,43 @@
             ]
           },
           "reason": "ontology-revamp: new HEAD declaration",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "34f9fc7e-e979-484c-8937-88040b37bade",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.homeo_digits",
+            "short": "homeo_digits"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.homeo_digits",
+            "short": "homeo_digits",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -694930,6 +695700,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "3aec134e-6abd-4014-9578-492e8542251c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.not_isOfFinOrder_two",
+            "short": "not_isOfFinOrder_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.not_isOfFinOrder_two",
+            "short": "not_isOfFinOrder_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "3aed82d9-64f7-4765-ac53-49b6f2588d4e",
           "new": {
             "file": "ZeroParadox/Category/ChoicePerCarrier.lean",
@@ -696772,6 +697579,43 @@
             ]
           },
           "reason": "Per-operator adjoint rows landed in the operators' home files (survey item 2, operator_adjoint_survey 2026-12-04): no upper adjoint where the operator moves the least element, lower adjoints from AdjointTemplate T6, snapLower sends epsilon-zero to 0 of Ordinal, join-map lower adjoints and the DiamondM3 control, ceil/floor pair, Kleene first-recursion functional, successor on the extended naturals.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "3c4fa62a-4aad-4593-b09d-18d278ab75a2",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.pow_eq_one_of_conj",
+            "short": "pow_eq_one_of_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.pow_eq_one_of_conj",
+            "short": "pow_eq_one_of_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -702985,6 +703829,43 @@
             ]
           },
           "reason": "WalshCoin.lean § G: depth-n Walsh orthonormality under a measure on Z_[2] iff it integrates every function of the residue mod 2^n as haarZp does; chained with the coefficient-formula iff.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "418605d8-c70b-481f-9b36-ebb936606cae",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.isInducing_units",
+            "short": "isInducing_units"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.isInducing_units",
+            "short": "isInducing_units",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -739157,6 +740038,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "5d4a1912-d121-4c7d-9c33-e552c08ba993",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.log_norm_div_log_norm",
+            "short": "log_norm_div_log_norm"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.log_norm_div_log_norm",
+            "short": "log_norm_div_log_norm",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "5d521d6c-781a-43cc-9f49-1ef9f4f5b9be",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -743518,6 +744436,43 @@
             ]
           },
           "reason": "Die stage/closure shape and registration switch (Die.lean § VI-VII), with its two face maps in their existing homes (Epsilon0LeastFP, Occurrence)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "60d0b83e-5369-465c-8416-e191c23b818a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.tpFactPrimeFive",
+            "short": "tpFactPrimeFive"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.tpFactPrimeFive",
+            "short": "tpFactPrimeFive",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -752572,6 +753527,43 @@
             ]
           },
           "reason": "Ruling 130 items 1, 2, 5 (2026-11-28): the offset reader readAt k = gapDecode after shiftTape k, its law at every fixed offset, its run as a Motion.IsRun of codeStep, halting as arrival in runMotion codeStepOpt, every code read a.s. at some offset (fence: a tape-dependent offset is not a fixed k), both dial variants related, and the prefix (history) order on valid partial runs of a step function (OffsetReader.lean).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "67ff1b6f-cfcd-4464-88e7-68b02b31322d",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.tendsto_pow_prime_pow",
+            "short": "tendsto_pow_prime_pow"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.tendsto_pow_prime_pow",
+            "short": "tendsto_pow_prime_pow",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -774287,6 +775279,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "7a4f9be4-c75b-4eee-9758-e01f7aa88a1a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.units_homeo",
+            "short": "units_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.units_homeo",
+            "short": "units_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "7a755be2-f7d4-4ca3-82a0-6d8a58019bae",
           "new": {
             "file": "ZeroParadox/Multihomed/OrbitDie.lean",
@@ -792871,6 +793900,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "89571e05-9b60-4553-8e7a-f6319f564d5f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.padicInt_homeo_cantor",
+            "short": "padicInt_homeo_cantor"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.padicInt_homeo_cantor",
+            "short": "padicInt_homeo_cantor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "895f6533-ad48-4187-affa-ae1e6d8613f9",
           "new": {
             "file": "ZeroParadox/Multihomed/BendDie.lean",
@@ -799027,6 +800093,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "8edf9b6b-f396-49c6-a9a3-1c0eada5f3d3",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.contraction_conj_iff_two",
+            "short": "contraction_conj_iff_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.contraction_conj_iff_two",
+            "short": "contraction_conj_iff_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -813834,6 +814937,43 @@
             ]
           },
           "reason": "Price of a self-copy map on every infinite type (SelfCopyPrice.lean, 2026-12-23)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "9909eeb6-50b9-445e-938e-1226cbc9946b",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_two_sided_bound",
+            "short": "exists_two_sided_bound"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_two_sided_bound",
+            "short": "exists_two_sided_bound",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -838893,6 +840033,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "ad6347eb-57ce-4e66-9b2a-d8ba0857a3ff",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.norm_one_conj_iff_two",
+            "short": "norm_one_conj_iff_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.norm_one_conj_iff_two",
+            "short": "norm_one_conj_iff_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "ad81dfff-d4ab-4c4b-835b-36da3d9ca470",
           "new": {
             "file": "ZeroParadox/Multihomed/TwoAdicBend.lean",
@@ -847168,6 +848345,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "b3c6cde0-db79-4d52-91aa-73117c657f74",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_prefix_code",
+            "short": "exists_prefix_code"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_prefix_code",
+            "short": "exists_prefix_code",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -882383,6 +883597,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "cea2e7e3-4372-4a3c-af6c-42c9bb2d885a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.pow_sub_one_mem",
+            "short": "pow_sub_one_mem"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.pow_sub_one_mem",
+            "short": "pow_sub_one_mem",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "cea40b7b-8573-41e0-864b-88faf5abc5da",
           "new": {
             "file": "ZeroParadox/Settheory/ForkSchema.lean",
@@ -884653,6 +885904,43 @@
             ]
           },
           "reason": "Land RoundedNorm (2026-11-30 probe): log2WithBot of the 2-adic norm is minus q2Val on all of Z_2, 0 sent to bottom of WithBot Z; lossless on N2, lossy on R.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d0795ab5-b1b6-4b2e-80c7-ccdc597564f0",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_prod_zpowers",
+            "short": "exists_homeo_prod_zpowers"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_prod_zpowers",
+            "short": "exists_homeo_prod_zpowers",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -894249,6 +895537,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d7b4b535-6459-4430-9443-bdb42123281c",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.conj_eq_zero_iff",
+            "short": "conj_eq_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.conj_eq_zero_iff",
+            "short": "conj_eq_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d7ba20f9-5425-4a70-92be-0b2186752cb2",
           "new": {
             "file": "ZeroParadox/Valuation/TowerTape.lean",
@@ -895984,6 +897309,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "d8d98989-d1e5-4418-a456-bb536d0d766a",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.bound_near_zero_iff",
+            "short": "bound_near_zero_iff"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.bound_near_zero_iff",
+            "short": "bound_near_zero_iff",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "d8dc77e7-c0eb-4d05-9481-c8301f80fe55",
           "new": {
             "file": "ZeroParadox/Die.lean",
@@ -896265,6 +897627,43 @@
             ]
           },
           "reason": "UniversalChoiceFree: a universal code for Nat.Partrec.Code at [propext, Quot.sound], by Kleene normal form over a small-step machine for Code; Nat.Primrec closure of its step on ℕ; control zero_not_universal",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "d90ba90e-8176-41f9-9fff-abe3ecbb90f6",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_control_three_two",
+            "short": "exponent_control_three_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_control_three_two",
+            "short": "exponent_control_three_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -900430,6 +901829,43 @@
             ]
           },
           "reason": "WalshCoin.lean § F: the depth-n Walsh basis on Z_[2] through toZModPow n and padicTape; walsh_mul_walsh; cell lemmas in appr form.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "dbea6507-f9ea-42b4-b560-35762abcbdeb",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.padic_homeo",
+            "short": "padic_homeo"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.padic_homeo",
+            "short": "padic_homeo",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -907594,6 +909030,43 @@
             "citations": [],
             "witness_of": []
           },
+          "disposition": "new",
+          "id": "e155e61a-9800-43a3-814b-5b7562b1ac1f",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.units_homeo_cantor",
+            "short": "units_homeo_cantor"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.units_homeo_cantor",
+            "short": "units_homeo_cantor",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
           "disposition": "renamed",
           "id": "e156248d-69e6-4a42-be7f-6093ec7c9798",
           "new": {
@@ -907620,6 +909093,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e158a4f9-c026-492b-9b15-61b7e447a2ce",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.expansion_conj_iff_two",
+            "short": "expansion_conj_iff_two"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.expansion_conj_iff_two",
+            "short": "expansion_conj_iff_two",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -908285,6 +909795,43 @@
             ]
           },
           "reason": "Land TapeRace (2026-11-30 probe): the join of two tapes has the earlier hitting time and its run is the orElse race of the two runs; on End the join has minimum depth; the meet has no such law.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e2440555-cab9-458b-a162-6f8eab20395e",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_polar",
+            "short": "exists_homeo_polar"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_polar",
+            "short": "exists_homeo_polar",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -912726,6 +914273,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "e525c8d4-9e17-4fc5-b6a9-ebcb41de5398",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_prime_prime",
+            "short": "exists_homeo_prime_prime"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exists_homeo_prime_prime",
+            "short": "exists_homeo_prime_prime",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "e5294ae7-de4c-4cc9-b54c-ffa55e3ff1a9",
           "new": {
             "file": "ZeroParadox/Settheory/MetaFork.lean",
@@ -914597,6 +916181,43 @@
             "role": []
           },
           "reason": "die-double-1111: two copies of a motion (Die § XXVI): interleaving pairing for the doubling premise; doubling, fixed pole and non-degeneracy as three separate premises; lockstep pairing as the lax product with its counterexample; carrier controls in DoublingAndTree § IX. Tim ruling 2026-11-11",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e6ad3201-6e8b-459e-9172-2ee4be4fc404",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.norm_two_five",
+            "short": "norm_two_five"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.norm_two_five",
+            "short": "norm_two_five",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -918075,6 +919696,43 @@
             ]
           },
           "reason": "Diamond return-trip landing (diamond_return_trip_probe 2026-12-04): join-map lower adjoint iff distributive (finite), fork shape, CL control; DiamondM3/PentagonN5 as Mathlib lattices; atoms per route and the two-bit plane order iso; Walsh products one stage at a time.",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "e8eae92e-5f44-406a-9ac1-40fc632da000",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_iff_one_prime",
+            "short": "exponent_iff_one_prime"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_iff_one_prime",
+            "short": "exponent_iff_one_prime",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
@@ -930077,6 +931735,43 @@
             "witness_of": []
           },
           "disposition": "new",
+          "id": "f27f8da4-53ab-4e12-9ade-b4b7c94d6245",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.semiconj_zpow_smul",
+            "short": "semiconj_zpow_smul"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.semiconj_zpow_smul",
+            "short": "semiconj_zpow_smul",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
           "id": "f28441ff-992f-4c94-8152-7d754c786aae",
           "new": {
             "file": "ZeroParadox/Computability/UniversalChoiceFree.lean",
@@ -933589,6 +935284,43 @@
             ]
           },
           "reason": "Land 2026-11-10 cells-joint, local-towers, interleave probes and the new one-way-flow results into ZeroParadox/Valuation (CellsJoint, Interleave, LocalTowers, OneWayFlow).",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "f598c152-817b-4f34-ae73-b8aaa4f50c69",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_control_sq",
+            "short": "exponent_control_sq"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.exponent_control_sq",
+            "short": "exponent_control_sq",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27: new module ZeroParadox/Multihomed/TwoPrimes.lean",
           "verify": {
             "axioms": null,
             "sorry_free": null
