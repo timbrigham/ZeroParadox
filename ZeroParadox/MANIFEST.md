@@ -414,6 +414,8 @@ The index above is where the precise line between proved and conjectural is kept
 - `ZeroParadox/Multihomed/TwoAdicBend.lean` - The 2-adic bend: multiplier maps on `OnePoint ℚ_[2]` up to topological conjugacy
   - ride-along docs: `ZeroParadox/Multihomed/TwoAdicBend.md` - TwoAdicBend — multiplier maps on `OnePoint ℚ_[2]` up to topological conjugacy
 - `ZeroParadox/Multihomed/TwoFacesBot.lean` - Direction B — the two faces of ⊥ at the seam: VACUOUS (they coincide, but only as a bare singleton)
+- `ZeroParadox/Multihomed/TwoPrimes.lean` - Multipliers on `ℚ_[p]` and `ℚ_[q]` up to topological conjugacy
+  - ride-along docs: `ZeroParadox/Multihomed/TwoPrimes.md` - TwoPrimes: multipliers on `ℚ_[p]` and `ℚ_[q]` up to topological conjugacy
 - `ZeroParadox/Multihomed/TwoSolenoids.lean` - Two dyadic solenoids in the 3-sphere, exchanged by one flip that reverses the motion
   - ride-along docs: `ZeroParadox/Multihomed/TwoSolenoids.md` - TwoSolenoids — two dyadic solenoids in the 3-sphere, exchanged by one flip that reverses the motion
 - `ZeroParadox/Multihomed/UnitMultiplierConj.lean` - Unit multipliers on `ℚ_[p]` up to topological conjugacy

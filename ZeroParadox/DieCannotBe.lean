@@ -86,6 +86,7 @@ import ZeroParadox.Multihomed.BendDie
 import ZeroParadox.Multihomed.TwoAdicBend
 import ZeroParadox.Multihomed.UnitMultiplierConj
 import ZeroParadox.Multihomed.ContractingMultiplierConj
+import ZeroParadox.Multihomed.TwoPrimes
 import ZeroParadox.Multihomed.ThreeMotions
 import ZeroParadox.Multihomed.ScaleTrades
 import ZeroParadox.Multihomed.SlowOrbit
@@ -5788,6 +5789,11 @@ example : ¬ ZeroParadox.Motion.unitMotion.Loop := fun ⟨_, _, _, _, hne, _⟩ 
 #check @ZeroParadox.ContractingMultiplierConj.scaleConj_iff_of_norm_ne_one -- Statement: on `OnePoint ℚ_[p]`, for `‖c‖ ≠ 1`, `×c` and `×d` are conjugate iff `‖d‖ ≠ 1`: one class (`onePointInvHomeo` carries `×c` to `×c⁻¹`, `lm_onePointInv_conj_scale`); the `HomeoIso` form is `homeoIso_padic_of_norm_ne_one`; `scaleConj_of_norm_ne_one` is the "if" half at `p = 2` (an `example`)
 #check @ZeroParadox.ContractingMultiplierConj.scale_north_south_iff -- Statement: on `OnePoint K`, `K` any normed field: `‖c‖ < 1` iff, for each neighbourhood of `∞` and each of `0` of `K`, every late power of `×c` carries the complement of the first into the second, and that of `×c⁻¹` the reverse, at the same exponent, how late depending on the two; `1 < ‖c‖` iff the same with `0` of `K` and `∞` exchanged (`scale_south_north_iff`). Known for `K` with compact closed balls (Lonjou, Przytycki, Urech, arXiv:2307.01334v2, p. 11)
 #check @ZeroParadox.ContractingMultiplierConj.exists_untwist -- Statement: for a homeomorphism `T` of `X`, `(n, x) ↦ (n + 1, x)` and `(n, x) ↦ (n + 1, T x)` are conjugate on `ℤ × X`, by `(n, x) ↦ (n, (T ^ n) x)`; CONTROL: with `n` held fixed, only for `T` the identity (an `example`). At `p = 5`, `×2` and `×4` are not conjugate, `×(5 * 2)` and `×(5 * 4)` are (an `example`)
+-- Statement: CARRIER — two primes `p`, `q`; conjugate means by a homeomorphism from `ℚ_[p]` to `ℚ_[q]` carrying `×c` to `×d`. Credits: `ZeroParadox/Multihomed/TwoPrimes.md`.
+#check @ZeroParadox.TwoPrimes.contraction_conj_iff_two -- Statement: for nonzero `c` in `ℚ_[p]`, `d` in `ℚ_[q]` with `‖c‖ < 1`: conjugate iff `‖d‖ < 1`, the two primes equal or not; for `1 < ‖c‖` and any `d`, iff `1 < ‖d‖` (`expansion_conj_iff_two`)
+#check @ZeroParadox.TwoPrimes.norm_one_conj_iff_two -- Statement: for `p ≠ q` and `‖c‖ = 1`: conjugate iff `c` has finite order and `d` has the same order; CONTROL: at `p = q = 5`, `×2` is conjugate to itself and `2` has infinite order (an `example`)
+#check @ZeroParadox.TwoPrimes.padic_homeo -- Statement: `ℚ_[p]` and `ℚ_[q]` are homeomorphic for any two primes; `ℤ_[p]` is homeomorphic to `ℕ → Bool` (`padicInt_homeo_cantor`)
+#check @ZeroParadox.TwoPrimes.exponent_iff_two -- Statement: for `0 < ‖c‖ < 1` and `d ≠ 0`, every conjugating `e` has `‖e x‖ ≤ C ‖x‖ ^ b` near `0` for some `C` iff `b ≤ log ‖d‖ / log ‖c‖`; for one prime that is `ord d / ord c` (`exponent_iff_one_prime`)
 
 /-! ### § XXXIX. The givens as predicates on a motion, per chart -/
 -- Reading: CARRIER — each given is a `Prop`, never a class field (all but `GConnected` and `GJoined`

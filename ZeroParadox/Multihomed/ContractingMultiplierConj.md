@@ -56,10 +56,22 @@ With the shell moving, turning is a choice of coordinates.
 
 Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
-## Not proved here
+## Two primes, and the growth exponent
 
-- Two different primes: Proposition 7.1 gives a homeomorphism from `ℚ_{p_1}` to `ℚ_{p_2}`.
-- The growth bound `|h(x)| ≤ C |x| ^ (ord π_1 / ord π_2)` of Proposition 7.1, and the optimality of its exponent.
+Both are in `ZeroParadox/Multihomed/TwoPrimes.lean`: multipliers on `ℚ_[p]` and `ℚ_[q]` for two primes, and how fast a conjugacy shrinks near 0.
+
+## To follow up
+
+- `exponent_iff_one_prime` (`ZeroParadox/Multihomed/TwoPrimes.lean`) and one exponent in a paper do not agree, as of 2027-01-01, and the difference
+  is not resolved. The exponent is in Proposition 7.1 of Jenkins and Spallone (Sources), p. 26. For a homeomorphism `h` from `ℚ_{p_1}` to `ℚ_{p_2}`
+  that carries multiplication by `π_1` to multiplication by `π_2`, both contracting, it says that `h` and `C > 0` may be chosen with
+  `|h(x)| ≤ C |x| ^ (ord π_1 / ord π_2)`, and that "This exponent cannot be improved." For one prime we find `ord π_2 / ord π_1`, the same quotient the
+  other way up, for every such `h`. At `π_1 = p²` and `π_2 = p` the printed exponent is 2, and no such `h` satisfies that bound near 0
+  (`exponent_control_sq`). For two primes ours is `(ord π_2 log p_2) / (ord π_1 log p_1)` (`exponent_iff_two`, `log_norm_div_log_norm`). At `π_1 = 3`
+  on `ℚ_3` and `π_2 = 2` on `ℚ_2` the printed exponent is 1, and no such `h` satisfies that bound near 0 (`exponent_control_three_two`). The norm and
+  `ord` are the usual ones in both (their pp. 5-6). The existence of `h`, the first part of their proposition, agrees with ours. Of the exponent
+  their proof says that it "is straightforward", and prints no calculation, so there is none to compare with ours. Read for this note: pp. 1-7 and
+  26-29 of v1, the one version in the arXiv listing. We have not located a journal version or a correction. We have not raised this with the authors.
 
 ## Sources
 
@@ -119,3 +131,5 @@ Not located as of 2026-12-26: a formal proof of Proposition 7.1 or of its one-pr
 the pinned Mathlib, with `exact?`; local papers; theoremsearch, informal and formal phrasings; GitHub code search for Lean,
 Rocq, Agda and Isabelle; pinned public repositories, the set.mm database of Metamath among them; Reservoir; the open web.
 LeanExplore gave no answer. A null result says nothing about what exists.
+
+For two primes, a later search is in `ZeroParadox/Multihomed/TwoPrimes.md`.
