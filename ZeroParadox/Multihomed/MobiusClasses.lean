@@ -17,8 +17,8 @@ defer to my AI assistant regarding the specifics of how the internals work.
 
 ## Formal Overview (AI-assisted)
 
-Conjugacy in Mathlib's `Matrix.ProjGenLinGroup (Fin 2) K`, written `PGL(2, K)`: decided by trace and determinant,
-and the number of `ConjClasses` of each order.
+Conjugacy in Mathlib's `Matrix.ProjGenLinGroup (Fin 2) K`, written `PGL(2, K)`: decided, for two elements other than the
+identity, by trace and determinant; and the number of `ConjClasses` of each order.
 -/
 
 set_option maxHeartbeats 400000
@@ -673,18 +673,18 @@ example {K : Type*} [Field K] : (1 : GL (Fin 2) K).val.trace = (shift : GL (Fin 
   refine ⟨by rw [t]; simp, by rw [d]; simp, fun h => i fun y => ?_⟩
   rw [isConj_one_right.1 h, one_smul]
 
-/-- `Statement:` CONTROL for `isConj_mk_iff_value` without nonzero trace: over `ZMod 3`, `x ↦ 1 / x` and `x ↦ -1 / x` both have value `0`, neither is the identity, and they are not conjugate. -/
-theorem value_control_trace : ∃ M N : GL (Fin 2) (ZMod 3), (¬ ∀ y : OnePoint (ZMod 3), M • y = y) ∧
-    (¬ ∀ y : OnePoint (ZMod 3), N • y = y) ∧ M.val.trace ^ 2 / M.val.det = N.val.trace ^ 2 / N.val.det ∧
-    ¬ IsConj (ProjGenLinGroup.mk M) (ProjGenLinGroup.mk N) := by
+/-- `Statement:` CONTROL for `isConj_mk_iff_value` without nonzero trace: over `ZMod 3`, `x ↦ 1 / x` and `x ↦ -1 / x` both have trace `0`, so value `0`, neither is the identity, and they are not conjugate. -/
+theorem value_control_trace : (¬ ∀ y : OnePoint (ZMod 3), invMat (1 : ZMod 3) (by decide) • y = y) ∧
+    (¬ ∀ y : OnePoint (ZMod 3), invMat (-1 : ZMod 3) (by decide) • y = y) ∧
+    (invMat (1 : ZMod 3) (by decide)).val.trace = 0 ∧ (invMat (-1 : ZMod 3) (by decide)).val.trace = 0 ∧
+    ¬ IsConj (ProjGenLinGroup.mk (invMat (1 : ZMod 3) (by decide))) (ProjGenLinGroup.mk (invMat (-1 : ZMod 3) (by decide))) := by
   have a : (1 : ZMod 3) ≠ 0 := by decide
   have b : (-1 : ZMod 3) ≠ 0 := by decide
-  refine ⟨invMat 1 a, invMat (-1) b, invMat_not_trivial a, invMat_not_trivial b, ?_, fun h => ?_⟩
-  · rw [(invMat_trace_det a).1, (invMat_trace_det b).1]; simp
-  · have := isSquare_of_isConj h
-    rw [(invMat_trace_det a).2, (invMat_trace_det b).2] at this
-    rw [show (-1 : ZMod 3) / -(-1) = -1 by rw [neg_neg, div_one]] at this
-    revert this; decide
+  refine ⟨invMat_not_trivial a, invMat_not_trivial b, (invMat_trace_det a).1, (invMat_trace_det b).1, fun h => ?_⟩
+  have := isSquare_of_isConj h
+  rw [(invMat_trace_det a).2, (invMat_trace_det b).2] at this
+  rw [show (-1 : ZMod 3) / -(-1) = -1 by rw [neg_neg, div_one]] at this
+  revert this; decide
 
 /-- `Statement:` CONTROL for `isConj_mk_iff_value` without "not the identity": over any field, the identity matrix and `shift` both have value `4`, nonzero trace when `2 ≠ 0`, and are not conjugate in `PGL(2, K)`. -/
 theorem value_control_identity {K : Type*} [Field K] :
@@ -734,12 +734,13 @@ example : Nat.card (classesOfOrder ℚ 5) = 0 ∧ Nat.totient 5 / 2 = 2 := by
   rw [(classesOfOrder_eq_empty_iff (by norm_num)).2 (by rw [mobiusOrders_rat]; simp)]; simp
 
 /-- `Statement:` CONTROL for `isConj_mk_iff_isSquare` without trace `0`: over `ℚ`, `diag(1, 4)` and `diag(1, 9)` are not the identity as maps, their determinants have a square ratio, and they are not conjugate. -/
-theorem square_control_trace : ∃ M N : GL (Fin 2) ℚ, (¬ ∀ y : OnePoint ℚ, M • y = y) ∧
-    (¬ ∀ y : OnePoint ℚ, N • y = y) ∧ IsSquare (M.val.det / N.val.det) ∧
-    ¬ IsConj (ProjGenLinGroup.mk M) (ProjGenLinGroup.mk N) := by
+theorem square_control_trace : (¬ ∀ y : OnePoint ℚ, diagMat (1 : ℚ) 4 (by norm_num) • y = y) ∧
+    (¬ ∀ y : OnePoint ℚ, diagMat (1 : ℚ) 9 (by norm_num) • y = y) ∧
+    IsSquare ((diagMat (1 : ℚ) 4 (by norm_num)).val.det / (diagMat (1 : ℚ) 9 (by norm_num)).val.det) ∧
+    ¬ IsConj (ProjGenLinGroup.mk (diagMat (1 : ℚ) 4 (by norm_num))) (ProjGenLinGroup.mk (diagMat (1 : ℚ) 9 (by norm_num))) := by
   obtain ⟨t, d, i⟩ := diagMat_facts (1 : ℚ) 4 (by norm_num)
   obtain ⟨t', d', i'⟩ := diagMat_facts (1 : ℚ) 9 (by norm_num)
-  refine ⟨_, _, by rw [i]; norm_num, by rw [i']; norm_num, ⟨2 / 3, by rw [d, d']; norm_num⟩, fun h => ?_⟩
+  refine ⟨by rw [i]; norm_num, by rw [i']; norm_num, ⟨2 / 3, by rw [d, d']; norm_num⟩, fun h => ?_⟩
   have := value_eq_of_isConj h
   rw [t, d, t', d'] at this
   norm_num at this
@@ -802,12 +803,10 @@ example : ¬ Set.InjOn classValue (classesOfOrder (ZMod 7) 2) := fun h => by
   rw [← Nat.card_coe_set_eq, count_control_two.2.2.1] at h1
   omega
 
-/-- `Statement:` CONTROL for `add_inv_eq_iff` without nonzero elements: in `ℚ`, Lean's `0⁻¹ = 0` gives `0 + 0⁻¹ = 0`, and no nonzero rational has sum `0`. -/
-example : ¬ ∃ z : ℚ, z ≠ 0 ∧ z + z⁻¹ = 0 + 0⁻¹ := by
-  rintro ⟨z, hz, h⟩
-  rw [_root_.inv_zero, add_zero] at h
-  field_simp at h
-  nlinarith [sq_nonneg z]
+/-- `Statement:` CONTROL for `add_inv_eq_iff` without `z ≠ 0`: in `ZMod 5`, `2 + 2⁻¹ = 0` and Lean's `0⁻¹ = 0` gives `0 + 0⁻¹ = 0`, while `2` is neither `0` nor `0⁻¹`. -/
+example : (2 : ZMod 5) + 2⁻¹ = 0 + 0⁻¹ ∧ ¬ ((2 : ZMod 5) = 0 ∨ (2 : ZMod 5) = 0⁻¹) := by
+  have e : (2 : ZMod 5)⁻¹ = 3 := inv_eq_of_mul_eq_one_right (by decide)
+  rw [e, _root_.inv_zero]; decide
 
 /-- `Statement:` CONTROL for `card_image_value` at `n = 2`: in `ℚ`, `-1` is a primitive second root of unity, so there is a value, while `φ 2 / 2 = 0`. -/
 example : IsPrimitiveRoot (-1 : ℚ) 2 ∧ ((primitiveRoots 2 ℚ).image fun w => 2 + w + w⁻¹).card ≠ Nat.totient 2 / 2 := by
@@ -836,8 +835,10 @@ theorem infinite_classesOfOrder_two_rat : (classesOfOrder ℚ 2).Infinite ∧ Na
   exact ⟨h, by rw [Nat.card_coe_set_eq, h.ncard]⟩
 
 /-- `Statement:` CONTROL for `card_classesOfOrder_two_of_even` without a finite field, and for `card_classesOfOrder_char` at `p = 2`: over `RatFunc (ZMod 2)`, of characteristic `2`, `x ↦ X / x` and `x ↦ 1 / x` have order `2` and are not conjugate, so there is not exactly one class of order `2`. -/
-theorem ratFunc_control : ∃ M N : GL (Fin 2) (RatFunc (ZMod 2)), orderOf (ProjGenLinGroup.mk M) = 2 ∧
-    orderOf (ProjGenLinGroup.mk N) = 2 ∧ ¬ IsConj (ProjGenLinGroup.mk M) (ProjGenLinGroup.mk N) ∧
+theorem ratFunc_control : orderOf (ProjGenLinGroup.mk (invMat (RatFunc.X : RatFunc (ZMod 2)) RatFunc.X_ne_zero)) = 2 ∧
+    orderOf (ProjGenLinGroup.mk (invMat (1 : RatFunc (ZMod 2)) one_ne_zero)) = 2 ∧
+    ¬ IsConj (ProjGenLinGroup.mk (invMat (RatFunc.X : RatFunc (ZMod 2)) RatFunc.X_ne_zero))
+      (ProjGenLinGroup.mk (invMat (1 : RatFunc (ZMod 2)) one_ne_zero)) ∧
     Nat.card (classesOfOrder (RatFunc (ZMod 2)) 2) ≠ 1 := by
   classical
   have hX : (RatFunc.X : RatFunc (ZMod 2)) ≠ 0 := RatFunc.X_ne_zero
@@ -851,7 +852,7 @@ theorem ratFunc_control : ∃ M N : GL (Fin 2) (RatFunc (ZMod 2)), orderOf (Proj
     have := congrArg RatFunc.intDegree hk
     rw [RatFunc.intDegree_X, RatFunc.intDegree_mul hk0 hk0] at this
     omega
-  refine ⟨_, _, a, b, hn, fun h => hn (ConjClasses.mk_eq_mk_iff_isConj.1 ?_)⟩
+  refine ⟨a, b, hn, fun h => hn (ConjClasses.mk_eq_mk_iff_isConj.1 ?_)⟩
   rw [Nat.card_coe_set_eq, Set.ncard_eq_one] at h
   obtain ⟨c, hc⟩ := h
   have a' := (mk_mem_classesOfOrder _).2 a
@@ -867,12 +868,12 @@ example : ¬ IsSquare (-1 : ZMod 3) ∧ Nat.card (classesOfOrder (ZMod 3) 2) = 2
 example : Nat.card (classesOfOrder (ZMod 2) 2) ≠ 2 := by rw [card_classesOfOrder_two_zmod_two]; norm_num
 
 /-- `Statement:` CONTROL for `card_classesOfOrder_char` in characteristic `0`: over `ℚ`, `shift` has infinite order, recorded as `0`, and so does `x ↦ 2 x`, which is not conjugate to it. -/
-example : ∃ M : GL (Fin 2) ℚ, orderOf (ProjGenLinGroup.mk M) = 0 ∧
+example : orderOf (ProjGenLinGroup.mk (diagMat (2 : ℚ) 1 (by norm_num))) = 0 ∧
     orderOf (ProjGenLinGroup.mk (shift : GL (Fin 2) ℚ)) = 0 ∧
-    ¬ IsConj (ProjGenLinGroup.mk M) (ProjGenLinGroup.mk shift) := by
+    ¬ IsConj (ProjGenLinGroup.mk (diagMat (2 : ℚ) 1 (by norm_num))) (ProjGenLinGroup.mk shift) := by
   obtain ⟨t, d, -⟩ := diagMat_facts (2 : ℚ) 1 (by norm_num)
   obtain ⟨t', d', -⟩ := shift_facts (K := ℚ)
-  refine ⟨diagMat (2 : ℚ) 1 (by norm_num), ?_, (orderOf_mk _).trans (mapOrder_shift 0), fun h => ?_⟩
+  refine ⟨?_, (orderOf_mk _).trans (mapOrder_shift 0), fun h => ?_⟩
   · rw [orderOf_mk, mapOrder_of_ne (L := ℚ) _ (l := 2) (m := 1) (by rw [t]; rfl) (by rw [d]; rfl) (by norm_num),
       div_one, orderOf_eq_zero_iff']
     intro k hk e

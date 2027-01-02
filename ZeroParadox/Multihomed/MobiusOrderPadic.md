@@ -84,10 +84,10 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   counts classes of automorphisms of order `n` of SL(2, k), which are conjugations by matrices in GL(2, k) (the proof of its Lemma 3.1, PDF p. 3). Such a
   conjugation has the same order as the Möbius map of its matrix, since each is trivial exactly when the matrix is scalar. For
   `k = ZMod p` with `p` odd, and `n > 2`, it gives some only when `n` divides `p - 1`. Our list also has `p` and the divisors of `p + 1`
-  (`mobiusOrders_zmod`): at `p = 3`, the orders `3` and `4`. Theorem 6.2 of Brown and Leary (Sources) gives the same
-  list as ours. The second is Theorem 6.2 (PDF p. 9), over a field of characteristic other than `2`: for `m > 2` the number of classes of order `m` is
+  (`mobiusOrders_zmod`): at `p = 3`, the orders `3` and `4`. The theorem of Brown and Leary in Sources gives the
+  same list as ours. The second is Theorem 6.2 of the same paper of Benim, Hunnell and Sutherland (PDF p. 9), over a field of characteristic other than `2`: for `m > 2` the number of classes of order `m` is
   `φ(m) / 2` or `0`. Ours is the same count (`card_classesOfOrder`, in `ZeroParadox/Multihomed/MobiusClasses.lean`), except when `m` is the characteristic. There we
-  find one class (`card_classesOfOrder_char`), and the two agree only at `3`. We have not read the journal's version (Communications in Algebra, 2017,
+  find one class (`card_classesOfOrder_char`), and `φ(m) / 2` is one only for `m = 3`. We have not read the journal's version (Communications in Algebra, 2017,
   doi:10.1080/00927872.2017.1298770), and have not raised this with the authors.
 
 ## Sources
