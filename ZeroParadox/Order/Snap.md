@@ -144,3 +144,77 @@ The not-approached half as a statement of its own was not located as of 2026-12-
 - Metamath `set.mm` and `iset.mm`, for the three names of such maps: 0. theoremsearch, informal and
   formal phrasings: fixed-point theorems, and suprema and limits of monotone sequences. Reservoir, a
   local index of papers, and one web search: nothing.
+
+## When nothing crosses the edge of a minimal point
+
+In plain terms: take a map that never moves a point down, a point `b` with nothing below it, and the set
+of all the other points. Nothing in that set is ever sent to `b`. Something outside it can be sent in, and
+the only point outside is `b` itself. So the set exchanges nothing with the rest exactly when `b` does not
+move.
+
+A set that is its own preimage under a map is called completely invariant; a set that the map sends into
+itself is called forward invariant. An engineer's reading: forward invariant is a one-way valve, completely
+invariant is a wall.
+
+| Declaration | Direction |
+| --- | --- |
+| `inflationary_mapsTo_off_isMin` | `x ≤ g x` everywhere and `b` minimal: the points other than `b` are forward invariant; one way |
+| `preimage_off_isMin_eq_iff` | for such a `g`, they are completely invariant iff `g b = b`; both directions |
+| `run_stays_iff_preimage_eq` | a run from `b`, with a map of that kind at each stage that may differ from stage to stage, stays at `b` iff they are completely invariant under the map of every stage; both directions |
+| `state_sequence_stays_iff` | the ZP form: joins that may differ at each stage, from ⊥ of `L`; both directions |
+| `monotone_leaves_isMin_once` | a monotone sequence that starts at `b` and is somewhere off it leaves `b` at exactly one stage |
+
+`Reading:` taking the snap as the step off ⊥ of `L`, a run that snaps has a stage at which the points other
+than ⊥ of `L` are forward invariant and not completely invariant. They are never left, and they are entered
+once. That the snap occurs is not in these statements; for that, see the DA-1 row of `CLAIMS.md`.
+
+Controls, each an `example` beside the declarations:
+
+- `x ≤ g x`: the swap on `Bool` sends `true` back to `false`, the least point. The constant map to `false`
+  fixes `false`, and the points other than `false` are not completely invariant.
+- Minimal: `x ↦ x + 1` on ℤ sends -1 to 0 of ℤ.
+- Antisymmetry: on `Bool` with every pair related, the swap has `x ≤ g x` everywhere and sends `true` to
+  the minimal point `false`.
+
+That a run stays at `b` iff every stage's map fixes `b` needs no order (an `example`). The order is what
+turns "fixes `b`" into complete invariance, and what makes the leaving happen once.
+
+The other end, a map that never moves a point up and a maximal point, is an `example` by order dual.
+
+Nearby statements: `never_floor_of_le_map` (`ZeroParadox/Givens.lean`), forward invariance for least points,
+in any preorder; `reverse_selfOnlyAt_ofFun_iff` (`ZeroParadox/Information/ForgetConfirm.lean`), the
+preimage condition at the single point, with no order; `oneWay_closed_iff` and `oneWay_not_complemented`
+(`ZeroParadox/Die.lean`), one-way closure for a motion on two states; `joinMotion_faces` (`ZeroParadox/Order/SnapMotion.lean`), that ⊥ leaves
+under the join with `a` iff `a ≠ ⊥`.
+
+### Credit and search record (2027-01-01)
+
+These are short consequences of standard facts. The names:
+
+- Forward invariant and completely invariant: R. Stankewitz, "Completely invariant sets of normality for
+  rational semigroups", arXiv:math/9810099v1, Definition 2, p. 2, where completely invariant asks that the
+  image and the preimage both lie in the set; that is the same as the set being its own preimage.
+- A run whose map changes with the stage is a non-autonomous discrete dynamical system, and a set sent into
+  itself by the map of every stage is strong + invariant: P. Chiranjeevi and R. Gupta, "Various notions of
+  topological transitivity in non-autonomous and generic dynamical systems", arXiv:2501.11359v1,
+  Definition 2.2 (ii), p. 5.
+- In program logic a predicate that holds forever once established is called stable: L. C. Paulson,
+  "Mechanizing UNITY in Isabelle", p. 2 of the author's copy.
+
+The nearest formal statement located is `strict_increasingD` in Isabelle's `HOL/UNITY/UNITY.thy`
+(seL4/isabelle at `fa7495c0`): if a function of the state with values in the naturals never falls under any
+action of a program, then "greater than `z`" is stable. At `z = 0`, with the state itself as the function, it
+is the forward-invariance line on the naturals. Mathlib's `Nat.exists_not_and_succ_of_not_zero_of_exists`
+gives the stage at which the sequence leaves.
+
+Neither the equivalence with `g b = b` nor the two statements about runs was located as worded, as of
+2027-01-01, searched as follows.
+
+- This corpus: the statements under "Nearby statements".
+- The pinned Mathlib: `exact?` closed neither the equivalence nor the run statements.
+- GitHub code search in Lean, Agda, Rocq and Isabelle; GigaLean, snapshot `snap-745f2ca816b190d5`; pinned
+  public repositories; Metamath `set.mm` and `iset.mm`; Reservoir; LeanExplore. Long result lists were read
+  in part.
+- theoremsearch, informal and formal phrasings; a local index of papers; web searches. Acosta and
+  Gómez-Ramos, on invariant sets in nonautonomous discrete dynamical systems (Topology and its Applications,
+  2025), was not read.
