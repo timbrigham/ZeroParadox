@@ -162,30 +162,33 @@ invariant is a wall.
 | `preimage_off_isMin_eq_iff` | for such a `g`, they are completely invariant iff `g b = b`; both directions |
 | `run_stays_iff_preimage_eq` | a run from `b`, with a map of that kind at each stage that may differ from stage to stage, stays at `b` iff they are completely invariant under the map of every stage; both directions |
 | `state_sequence_stays_iff` | the ZP form: joins that may differ at each stage, from ⊥ of `L`; both directions |
-| `monotone_leaves_isMin_once` | a monotone sequence that starts at `b` and is somewhere off it leaves `b` at exactly one stage |
+| `monotone_leaves_start_once` | a monotone sequence in a partial order that is somewhere off its starting point leaves that point at exactly one stage, minimal or not; one way |
 
 `Reading:` taking the snap as the step off ⊥ of `L`, a run that snaps has a stage at which the points other
 than ⊥ of `L` are forward invariant and not completely invariant. They are never left, and they are entered
 once. That the snap occurs is not in these statements; for that, see the DA-1 row of `CLAIMS.md`.
 
-Controls, each an `example` beside the declarations:
+Controls, each an `example` beside the declarations. In the first three the map fixes the point named, and
+the other points are neither forward invariant nor completely invariant, so each breaks both
+`inflationary_mapsTo_off_isMin` and `preimage_off_isMin_eq_iff`.
 
-- `x ≤ g x`: the swap on `Bool` sends `true` back to `false`, the least point. The constant map to `false`
-  fixes `false`, and the points other than `false` are not completely invariant.
-- Minimal: `x ↦ x + 1` on ℤ sends -1 to 0 of ℤ.
-- Antisymmetry: on `Bool` with every pair related, the swap has `x ≤ g x` everywhere and sends `true` to
-  the minimal point `false`.
+- `x ≤ g x`: the constant map to `false` on `Bool`, at the minimal point `false`.
+- Minimal: `x ↦ max x 0` on ℤ, at 0 of ℤ; it has `x ≤ g x` everywhere.
+- Antisymmetry: on `Bool` with every pair related, the constant map to `false`, at `false`; it has `x ≤ g x`
+  everywhere, and `false` is minimal.
+- For `monotone_leaves_start_once`: 0, 1, 0, 1, … on ℕ is not monotone and leaves 0 more than once; on
+  `Bool` with every pair related, an alternating sequence is monotone and leaves `false` more than once.
 
 That a run stays at `b` iff every stage's map fixes `b` needs no order (an `example`). The order is what
 turns "fixes `b`" into complete invariance, and what makes the leaving happen once.
 
 The other end, a map that never moves a point up and a maximal point, is an `example` by order dual.
 
-Nearby statements: `never_floor_of_le_map` (`ZeroParadox/Givens.lean`), forward invariance for least points,
-in any preorder; `reverse_selfOnlyAt_ofFun_iff` (`ZeroParadox/Information/ForgetConfirm.lean`), the
+Nearby statements: `never_floor_of_le_map` (`ZeroParadox/Givens.lean`), forward invariance of the
+points that are not least, in any preorder; `reverse_selfOnlyAt_ofFun_iff` (`ZeroParadox/Information/ForgetConfirm.lean`), the
 preimage condition at the single point, with no order; `oneWay_closed_iff` and `oneWay_not_complemented`
-(`ZeroParadox/Die.lean`), one-way closure for a motion on two states; `joinMotion_faces` (`ZeroParadox/Order/SnapMotion.lean`), that ⊥ leaves
-under the join with `a` iff `a ≠ ⊥`.
+(`ZeroParadox/Die.lean`), one-way closure for a motion on two states; `joinMotion_faces` (`ZeroParadox/Order/SnapMotion.lean`), that ⊥ of `α`
+leaves under the join with `a` iff `a` is not ⊥ of `α`.
 
 ### Credit and search record (2027-01-01)
 
@@ -194,27 +197,38 @@ These are short consequences of standard facts. The names:
 - Forward invariant and completely invariant: R. Stankewitz, "Completely invariant sets of normality for
   rational semigroups", arXiv:math/9810099v1, Definition 2, p. 2, where completely invariant asks that the
   image and the preimage both lie in the set; that is the same as the set being its own preimage.
-- A run whose map changes with the stage is a non-autonomous discrete dynamical system, and a set sent into
-  itself by the map of every stage is strong + invariant: P. Chiranjeevi and R. Gupta, "Various notions of
-  topological transitivity in non-autonomous and generic dynamical systems", arXiv:2501.11359v1,
-  Definition 2.2 (ii), p. 5.
+- For maps that change with the stage the names are borrowed from non-autonomous discrete dynamical systems,
+  where the space is compact metric and the maps are continuous; neither is assumed here. P. Chiranjeevi and
+  R. Gupta, "Various notions of topological transitivity in non-autonomous and generic dynamical systems",
+  arXiv:2501.11359v1: the system, p. 2; a set sent into itself by the map of every stage is strong +
+  invariant, and one that contains its preimage under every stage's map is strong − invariant,
+  Definition 2.2 (ii) and (iv), p. 5. Their Lemma 2.6 (ii), p. 9, for surjective maps, says that a set is its
+  own preimage under every stage's map iff it is both, the condition in `run_stays_iff_preimage_eq`.
 - In program logic a predicate that holds forever once established is called stable: L. C. Paulson,
   "Mechanizing UNITY in Isabelle", p. 2 of the author's copy.
 
-The nearest formal statement located is `strict_increasingD` in Isabelle's `HOL/UNITY/UNITY.thy`
-(seL4/isabelle at `fa7495c0`): if a function of the state with values in the naturals never falls under any
-action of a program, then "greater than `z`" is stable. At `z = 0`, with the state itself as the function, it
-is the forward-invariance line on the naturals. Mathlib's `Nat.exists_not_and_succ_of_not_zero_of_exists`
-gives the stage at which the sequence leaves.
+Forward invariance is one step from Mathlib: `IsMin.eq_of_le` gives it at a minimal point, and
+`ne_bot_of_le_ne_bot` at a least element. In program logic, `strict_increasingD` in Isabelle's
+`HOL/UNITY/UNITY.thy` (seL4/isabelle at `fa7495c0`) says that if a function of the state with values in the
+naturals never falls under any action of a program, then "greater than `z`" is stable; at `z = 0`, with the
+state itself as the function, it is the same line on the naturals. Mathlib's
+`Nat.exists_not_and_succ_of_not_zero_of_exists` gives the stage at which the sequence leaves.
 
-Neither the equivalence with `g b = b` nor the two statements about runs was located as worded, as of
-2027-01-01, searched as follows.
+Not located as worded, as of 2027-01-01, searched as follows: `preimage_off_isMin_eq_iff`,
+`run_stays_iff_preimage_eq`, `state_sequence_stays_iff` and `monotone_leaves_start_once`.
 
 - This corpus: the statements under "Nearby statements".
-- The pinned Mathlib: `exact?` closed neither the equivalence nor the run statements.
-- GitHub code search in Lean, Agda, Rocq and Isabelle; GigaLean, snapshot `snap-745f2ca816b190d5`; pinned
-  public repositories; Metamath `set.mm` and `iset.mm`; Reservoir; LeanExplore. Long result lists were read
-  in part.
-- theoremsearch, informal and formal phrasings; a local index of papers; web searches. Acosta and
-  Gómez-Ramos, on invariant sets in nonautonomous discrete dynamical systems (Topology and its Applications,
-  2025), was not read.
+- The pinned Mathlib: `exact?`, with `import Mathlib`, closed none of the first, second and fourth; it was not
+  tried on the third, which is an instance of the second.
+- GitHub code search in Lean: "inflationary IsMin MapsTo" (0 results), "inflationary bot IsFixedPt iterate"
+  (63, 10 seen), "stable unless UNITY" (79, 10 seen). On inflationary maps in Agda (7) and Rocq (4); in
+  Isabelle, "inflationary bottom minimal" (0). None states them.
+- GigaLean, snapshot `snap-745f2ca816b190d5`, by name fragment: "inflationary" and "nonautonomous" (each cut
+  off at 100), "preimage_compl_singleton" (2), "unique_crossing" (cut off at 40), "stable_unless" and
+  "leaves_once" (0). None states them.
+- Pinned public repositories, 87 of them as of 2027-01-01: 146 files with "inflationary", 20 seen. Queries
+  over every repository this project cites were not sent.
+- Metamath `set.mm` and `iset.mm` at `08c56fb6`: "inflationary", "progressive" and "nonautonomous", 0.
+- theoremsearch, informal and formal phrasings; LeanExplore, data of 2026-07-14; Reservoir; a local index of
+  papers; web searches: fixed-point theorems and definitions. Acosta and Gómez-Ramos, "Invariant sets in
+  nonautonomous discrete dynamical systems" (Topology and its Applications, 2025), was not read.

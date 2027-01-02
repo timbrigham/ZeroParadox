@@ -781533,13 +781533,13 @@
             "citations": [],
             "witness_of": []
           },
-          "disposition": "new",
+          "disposition": "renamed",
           "id": "805647ed-94b4-4dc6-b0ef-5e7708ea47d4",
           "new": {
             "file": "ZeroParadox/Order/Snap.lean",
             "namespace": "ZeroParadox",
-            "qualified": "ZeroParadox.monotone_leaves_isMin_once",
-            "short": "monotone_leaves_isMin_once"
+            "qualified": "ZeroParadox.monotone_leaves_start_once",
+            "short": "monotone_leaves_start_once"
           },
           "old": {
             "file": "ZeroParadox/Order/Snap.lean",
@@ -781561,7 +781561,7 @@
               "no-go"
             ]
           },
-          "reason": "Batch 26: five theorems on inflationary maps and a minimal point, ZeroParadox/Order/Snap.lean",
+          "reason": "Minimality hypothesis dropped; the name says start, not minimal point",
           "verify": {
             "axioms": null,
             "sorry_free": null
