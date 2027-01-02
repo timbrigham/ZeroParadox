@@ -61,8 +61,8 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 ## Not proved here
 
-- Germs at `0` for two primes, except the "only if" half of the first row, which `norm_lt_one_of_semiconj`
-  (`ZeroParadox/Multihomed/ContractingMultiplierConj.lean`) gives near `0`. The maps here are homeomorphisms of the whole fields.
+- The "only if" half of the third row near `0`: whether two multipliers of norm 1 over different primes, conjugate by a homeomorphism between
+  neighbourhoods of `0` only, must have the same finite order. The maps here are homeomorphisms of the whole fields.
 - Whether a conjugacy can be Lipschitz away from `0`. § V is about the point `0` only. For `p ≠ q` no homeomorphism between the whole fields is
   bi-Lipschitz, by a theorem of D. Cooper (Sources).
 
@@ -71,10 +71,18 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - The exponent of § V and the one printed by Jenkins and Spallone: the section of the same name in `ZeroParadox/Multihomed/ContractingMultiplierConj.md`.
 - The third row and a remark of Jenkins and Spallone, p. 29 (quoted in Sources), as of 2027-01-01. The remark says that indifferent and nontrivial
   multiplier maps over two different primes are not locally homeomorphic: no homeomorphism between invariant neighbourhoods of `0` carries one to the
-  other. "Nontrivial" is not defined there. If it means "not a root of unity", the remark agrees with the third row, and says more, being about
-  neighbourhoods of `0`. If it means "not the identity", the two do not agree: we find that `×(-1)` on `ℚ_[p]` and `×(-1)` on `ℚ_[q]` are conjugate by a
-  homeomorphism of the whole fields that takes `0` to `0`, for any two primes (`neg_one_conj`). Which is meant is not resolved. The remark is given
-  without a separate proof. Read for this note: pp. 1-7 and 26-29 of v1. We have not located a correction. We have not raised this with the authors.
+  other. "Nontrivial" is not defined there.
+  - If it means "not a root of unity", the remark and the third row agree. The remark covers neighbourhoods of `0`, and every complete
+    extension of `ℚ_p` (Definition 3.1, p. 6), which the third row does not; it leaves out roots of unity, which the third row settles.
+  - If it means "not the identity", the two agree except for two roots of unity of the same order above 1, where they do not:
+    we find that `×(-1)` on `ℚ_[p]` and `×(-1)` on `ℚ_[q]` are conjugate by a homeomorphism of the whole fields that takes `0` to `0`, for any two
+    primes (`neg_one_conj`).
+  - Three passages bear on the word. P. 1 calls a multiplier of norm 1 that is not a root of unity "indifferent irrational", a term the remark does not use.
+    P. 3 introduces an orbit count `N(a)` for "`a` indifferent", and Definition 7.3, p. 27, defines it only for `a` not a root of unity.
+    Proposition 8.3, which follows the remark, leaves out only the identity.
+
+  Which is meant is not resolved. The remark is given without a separate proof. Read for this note: pp. 1-7 and 26-29 of v1. We have not located a
+  correction. We have not raised this with the authors.
 
 ## Sources
 
@@ -86,19 +94,23 @@ Searched 2027-01-01. A null result says nothing about what exists.
     homeomorphic to the Cantor set, and extends it by the two multipliers. They note that the expanding case can be deduced.
   - Norm 1, one field: the opening of § 7, p. 26, says that for a primitive `k`-th root of unity `a`, the maps of `a` and `a'` are equivalent iff `a'` is
     also a primitive `k`-th root of unity. The relation there is conjugacy by a homeomorphic germ at `0`.
-  - Two different primes, § 8, p. 28: Corollary 8.2: two maps of their family `f_{m,a}`, `m ≥ 2`, tangent to the identity, over two different primes
-    have no conjugacy near `0`. It rests on Lemma 8.1, about a bijection of any metric space whose `k p ^ n`-th and `k q ^ n`-th iterates tend to the identity uniformly: it is the identity.
+  - Two different primes, § 8, p. 28. Corollary 8.2: two maps of their family `f_{m,a}`, `m ≥ 2`, tangent to the identity, over two different primes
+    have no conjugacy near `0`. It rests on Lemma 8.1, about a bijection of any metric space whose `k p ^ n`-th and `k q ^ n`-th iterates tend to the
+    identity as `n` grows, uniformly in the point and in the integer `k`: it is the identity.
     The proof of `pow_eq_one_of_conj` uses the idea of Lemma 8.1, applied to powers of the multipliers.
   - Two different primes, norm 1: a remark on p. 29, "It similarly follows from Lemma 8.1 that indifferent (and nontrivial) multiplier maps `L_{a_i}`
-    on different `p_i`-adic fields are not locally homeomorphic." For multipliers of infinite order the third row agrees with it; for roots of unity
-    other than 1 it does only if "nontrivial", not defined there, leaves them out (To follow up). Proposition 8.3, p. 29, extends Corollary 8.2 to
-    `f_i(x) = x + O(x^2)`, `f_i` not the identity. After Proposition 7.1, p. 26, they say that homeomorphisms between different fields are "special to" the
-    contracting case.
+    on different `p_i`-adic fields are not locally homeomorphic." For two multipliers of infinite order the third row agrees with
+    it; for the others, see To follow up. Proposition 8.3, p. 29, extends Corollary 8.2 to
+    `f_i(x) = x + O(x^2)`, `f_i` not the identity. After the proof of Proposition 7.1, p. 26,
+    they say that homeomorphisms exist "between contracting maps defined on different p-adic fields" and that this is "special to this case".
 - The Cantor set. A. Bendikov and P. Krupski, arXiv:1308.4883v2: Proposition 2.1 (p. 5) characterises it among topological spaces, and Example 2.6 (p. 7)
   says that `ℚ_p` is homeomorphic to the Cantor set minus a point. So any two of these fields are homeomorphic, as Jenkins and Spallone say on p. 28.
+- Maps of finite order on a Cantor set in the plane: S. Afton, D. Calegari, L. Chen and R. A. Lyman, arXiv:2002.09760v3, Theorem 7 (p. 4). For a Cantor set
+  `K`, the elements of order `n ≥ 2` in the mapping class group of the plane minus `K` form `2φ(n)` conjugacy classes, told apart by a rotation number and
+  by whether one point of `K` is fixed or none. Related to the third row; it does not state it.
 - The exponent, over the real numbers: A. Nolte, arXiv:2402.16584v1, Lemma 4.2 (p. 15). A homeomorphism `φ` between two curves, with `φ(g p) = h φ(p)` for
-  diagonalizable `g` and `h`, and under further conditions on the curves and their tangents, is not Hölder at any exponent above a quotient: on top, for
-  `h`, the gap between the logarithms of the two largest eigenvalues, and below, the same gap for `g`. § V has the same order, with `d` on top.
+  diagonalizable `g` and `h`, and under further conditions on the curves, their tangents and `φ`, is not Hölder at any exponent above a quotient: on top,
+  for `h`, the gap between the logarithms of the absolute values of the two largest eigenvalues, and below, the same gap for `g`. § V has the same order, with `d` on top.
 - In Lean, `ℤ_[p]`, and the nonempty compact open subsets of a wider class of spaces: [TauCeti](https://github.com/TauCetiProject/TauCeti) at commit `0670fb52`,
   `TauCeti/NumberTheory/Padics/PadicInt/CantorSpace.lean`, `PadicInt.nonempty_homeomorph_cantor`, and
   `TauCeti/Topology/Instances/CantorSpace/Copies.lean`, `IsOpen.nonempty_homeomorph_cantor`. Read at that commit; not built. The proof here was written
@@ -107,11 +119,18 @@ Searched 2027-01-01. A null result says nothing about what exists.
   bi-Lipschitz equivalent iff `p` and `q` are powers of one integer. Cooper's own text was not opened.
 - In Lean, locally compact spaces such as `ℚ_[p]`: [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit
   `e40841e3`, `PaperLib/Topology/Instances/PuncturedCantor.lean`, `nonempty_homeomorph_punctured_cantorSet_iff`; and
-  `PaperLib/Topology/MetricSpace/MichonTree/CantorSpace.lean`: `PadicInt.instIsCantorSpace`, `Padic.instIsLocalCantorSpace` and
-  `IsCantorSpace.nonempty_homeomorph_nat_bool`, which together give the first statement of § I. Read, not built.
+  `PaperLib/Topology/MetricSpace/MichonTree/CantorSpace.lean`: `PadicInt.instIsCantorSpace` and `IsCantorSpace.nonempty_homeomorph_nat_bool`, which
+  together give the first statement of § I, and `Padic.instIsLocalCantorSpace`, for `ℚ_[p]`. Read, not built.
 
-Not located as of 2027-01-01: the "only if" half of the first row for two different primes, in print; the "if" half of the third row for two different
-primes, in print; the exponent of § V for two primes, in print; and a formal proof of any row of the table for two primes.
+Not located as of 2027-01-01, in print and for two different primes:
+
+- the "only if" half of the first row, apart from the sentence of Jenkins and Spallone, p. 26, quoted above;
+- the "if" half of the third row;
+- the "only if" half of the third row when `c` or `d` has finite order, which the remark on p. 29 states, for multipliers other than `1`, only if
+  "nontrivial" there means "not the identity";
+- the exponent of § V.
+
+A formal proof of any row of the table for two primes was not located either (same date, same search).
 
 Searched as follows: our corpus; the pinned Mathlib, by text and with `exact?`; the local papers library; theoremsearch, informal and formal phrasings; GitHub
 code search for Lean, Rocq, Isabelle and Agda; the pinned public repositories; GigaLean, by fragments of declaration names; Metamath's `set.mm`;
