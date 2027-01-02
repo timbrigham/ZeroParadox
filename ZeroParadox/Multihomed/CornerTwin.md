@@ -153,7 +153,8 @@ The one-swap test (`closed_one_iff` and its three cases) is elementary. Three re
   `problems/erdos_0835/lean/involution.lean`, `invariant_triple`. No field or projective line there. Read at that commit; not built.
 - Over the field with `q` elements, `q` odd: P. J. Cameron, G. R. Omidi and B. Tayfeh-Rezaie, "3-Designs from PGL(2,q)", Electronic Journal
   of Combinatorics 13 (2006), #R50, count the `k`-element sets that a subgroup of PGL2 carries into itself from the sizes of its orbits (§ 6,
-  PDF p. 9); Lemma 7 (PDF p. 6) gives the number of points a cyclic subgroup fixes. They do not state the one-swap test.
+  PDF p. 9); Lemma 7 (PDF p. 6) gives the number of points fixed by a cyclic subgroup of order dividing `q - 1` or `q + 1`. They do not
+  state the one-swap test.
 
 Not located as of 2027-01-01: the statement that one swap is enough iff the field has only the elements `0` and `1`. Searched as follows:
 our corpus; the pinned Mathlib, by text and with `exact?`; the local papers library; theoremsearch, informal and formal phrasings; GitHub

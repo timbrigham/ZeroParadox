@@ -112,8 +112,8 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - Simon's Corollary 5.4, over every field of characteristic other than `2`, for semisimple elements of nonzero trace (To follow up).
 - Two maps that each fix two points of the line, and two that each fix exactly one: O. Veblen and J. W. Young, "Projective Geometry", volume I (1910),
   § 74, Theorems 4 and 5 (pp. 208-209). The chapter assumes H₀ (p. 205, footnote; stated on p. 45), which excludes characteristic `2`. The first two
-  are conjugate iff their characteristic cross ratios are equal: that of the two fixed points, a point and its image, which is inverted when the
-  fixed points are exchanged (p. 205). The second two are always conjugate.
+  are conjugate iff their characteristic cross ratios are equal. The characteristic cross ratio of a map is the cross ratio of its two fixed
+  points, a point and its image; exchanging the fixed points inverts it (p. 205). The second two are always conjugate.
 - Order `2`, in PGL2 itself: A. Beauville, "Finite subgroups of PGL2(K)", arXiv:0909.3942v1, Theorem 4.2 (PDF p. 6), over every field of
   characteristic other than `2`: the classes correspond to `Kˣ` modulo squares, `α` going to `z ↦ α / z`. And J. Blanc, "Elements and cyclic subgroups of
   finite order of the Cremona group", arXiv:0809.4673v2, Lemma 3.2 (PDF pp. 10-11), over a field of characteristic `0` that contains all roots of unity.
