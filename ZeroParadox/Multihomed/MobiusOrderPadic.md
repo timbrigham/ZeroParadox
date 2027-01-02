@@ -75,17 +75,19 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 - The list over other finite fields, or over finite extensions of `ℚ_[p]`.
 - Which finite groups of Möbius maps occur over these fields. Only the orders of single maps are listed.
-- How many maps, or how many conjugacy classes, have a given order.
+- How many maps have a given order. Conjugacy classes are counted in `ZeroParadox/Multihomed/MobiusClasses.lean`.
 
 ## To follow up
 
-- Our list over `ZMod p` and a theorem in an arXiv paper do not agree, as of 2027-01-01, and the difference is not resolved. The theorem is Theorem 7.9 of
+- Our results and two theorems in an arXiv paper do not agree, as of 2027-01-01, and the difference is not resolved. The first is Theorem 7.9 of
   R. W. Benim, M. Hunnell and A. K. Sutherland, "Isomorphy classes of finite order automorphisms of SL(2, k)", arXiv:1504.00036v1 (PDF pp. 12-13). It
   counts classes of automorphisms of order `n` of SL(2, k), which are conjugations by matrices in GL(2, k) (the proof of its Lemma 3.1, PDF p. 3). Such a
   conjugation has the same order as the Möbius map of its matrix, since each is trivial exactly when the matrix is scalar. For
   `k = ZMod p` with `p` odd, and `n > 2`, it gives some only when `n` divides `p - 1`. Our list also has `p` and the divisors of `p + 1`
   (`mobiusOrders_zmod`): at `p = 3`, the orders `3` and `4`. Theorem 6.2 of Brown and Leary (Sources) gives the same
-  list as ours. We have not read the journal's version (Communications in Algebra, 2017,
+  list as ours. The second is Theorem 6.2 (PDF p. 9), over a field of characteristic other than `2`: for `m > 2` the number of classes of order `m` is
+  `φ(m) / 2` or `0`. Ours is the same count (`card_classesOfOrder`, in `ZeroParadox/Multihomed/MobiusClasses.lean`), except when `m` is the characteristic. There we
+  find one class (`card_classesOfOrder_char`), and the two agree only at `3`. We have not read the journal's version (Communications in Algebra, 2017,
   doi:10.1080/00927872.2017.1298770), and have not raised this with the authors.
 
 ## Sources
@@ -140,5 +142,5 @@ Searched as follows: our corpus; the pinned Mathlib, by text and with `exact?`; 
 phrasings; GitHub code search for Lean, Rocq, Isabelle and Agda; the pinned public repositories; GigaLean, by fragments of declaration names;
 Metamath's `set.mm`; Reservoir, by package name and description; LeanExplore, on a local copy with data of 2026-07-14; the open web; and the
 citation lists, by title, of Conder and Schillewaert, of Beauville, of Cantat and Jang, and of M. van der Put and H. H. Voskuil, "Discontinuous
-subgroups of PGL2(K)", J. Algebra 271 (2004), which we have not read. Five outside repositories were downloaded and searched by text; the
+subgroups of PGL2(K)", J. Algebra 271 (2004), of which we have searched the text and not read the whole. Five outside repositories were downloaded and searched by text; the
 others with possible matches were not.

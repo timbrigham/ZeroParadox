@@ -93,6 +93,7 @@ import ZeroParadox.Multihomed.CornerTwin
 import ZeroParadox.Multihomed.CornerCentralizer
 import ZeroParadox.Multihomed.MobiusOrder
 import ZeroParadox.Multihomed.MobiusOrderPadic
+import ZeroParadox.Multihomed.MobiusClasses
 import ZeroParadox.Multihomed.Tumble
 import ZeroParadox.Multihomed.TurnOrder
 import ZeroParadox.Multihomed.PowerMap
@@ -6010,5 +6011,18 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.MobiusOrderPadic.mem_padic_iff_mem_zmod -- Statement: when `p ∤ n`, `n` is the order of some Möbius map over `ℚ_[p]` iff it is over `ZMod p`
 #check @ZeroParadox.MobiusOrderPadic.zmod_eq_padic_union_iff -- Statement: the finite orders over `ZMod p` are those over `ℚ_[p]` together with `p` iff `5 ≤ p`, and `p` is not one of those over `ℚ_[p]` iff `5 ≤ p`
 #check @ZeroParadox.MobiusOrderPadic.small_primes_control -- Statement: CONTROL: orders `2`, `4`, `6` over `ℚ_[2]` and `3`, `6` over `ℚ_[3]` occur and divide neither `p - 1` nor `p + 1`
+
+/-! ### § LI. Conjugacy classes of Möbius maps, by order -/
+-- Statement: CARRIER — how many classes of an order there are depends on the field; results in `ZeroParadox/Multihomed/MobiusClasses.lean`. Conjugate means conjugate in `PGL(2, K)`, that is, by the map of a matrix over `K` (`isConj_mk_iff_smul`).
+#check @ZeroParadox.MobiusClasses.isConj_mk_iff -- Statement: over any field, two matrices are conjugate as maps iff both or neither act as the identity, `trace ^ 2 / det` agrees, and, if the trace is `0`, the ratio of the determinants is a square
+#check @ZeroParadox.MobiusClasses.isConj_mk_inv -- Statement: INVARIANT: over any field, every element of `PGL(2, K)` is conjugate to its inverse
+#check @ZeroParadox.MobiusClasses.isConj_iff_trace_det -- Statement: over any field, two matrices outside the centre of `GL (Fin 2) K` are conjugate there iff their traces and their determinants agree
+#check @ZeroParadox.MobiusClasses.card_classesOfOrder -- Statement: over any field, for `n > 2` other than the characteristic, there are `φ n / 2` classes of order `n` if `n` is the order of some Möbius map over `K`, and none if not; for every `n > 2` they are finitely many (`finite_classesOfOrder`)
+#check @ZeroParadox.MobiusClasses.classesTwoEquiv -- Statement: over any field, the classes of order `2` correspond one to one to `Kˣ` modulo squares; two classes over a finite field of characteristic other than `2` (`card_classesOfOrder_two_of_odd`), one over a finite field of characteristic `2` (`card_classesOfOrder_two_of_even`)
+#check @ZeroParadox.MobiusClasses.classesOfOrder_char -- Statement: in odd prime characteristic `p`, the only class of order `p` is that of `x ↦ x + 1`
+#check @ZeroParadox.MobiusClasses.card_classesOfOrder_zmod -- Statement: for `p` an odd prime, the number of classes of each order over `ZMod p`: `1` for order `1`, `2` for order `2`, `1` for order `p`, `φ n / 2` for any other divisor `n` of `p - 1` or `p + 1`, `0` for the rest
+#check @ZeroParadox.MobiusClasses.card_classesOfOrder_padic -- Statement: for every prime `p` and `n > 2`, over `ℚ_[p]` there are `φ n / 2` classes of order `n` if `n` is the order of some Möbius map, and none if not
+#check @ZeroParadox.MobiusClasses.value_control_trace -- Statement: CONTROL: over `ZMod 3`, `x ↦ 1 / x` and `x ↦ -1 / x` have the same `trace ^ 2 / det` and are not conjugate; `diag(1, 4)` and `diag(1, 9)` over `ℚ` have determinants with a square ratio and are not conjugate (`square_control_trace`)
+#check @ZeroParadox.MobiusClasses.count_control_char -- Statement: CONTROL: over `ZMod 5` there is one class of order `5`, while `φ 5 / 2 = 2`
 
 end DieCannotBeIndex
