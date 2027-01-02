@@ -428,6 +428,122 @@ example : (∀ n : ℕ, 1 + n % 2 ≠ 0) ∧ (∀ k, ¬ IsGLB ((fun n : ℕ => 1
 -- divisibility 0 of ℤ_[2] is greatest and doubling climbs toward it. The snap arc's images return in
 -- the limit to the same 0 of ℤ_[2] (`snap_arc_z2_loop`, `ZeroParadox/Ordinal/CnfBridge.lean`).
 
+/-- `Statement:` a map `g` with `x ≤ g x` everywhere sends the points other than a minimal point `b` to
+    points other than `b`. One way. -/
+theorem inflationary_mapsTo_off_isMin {α : Type*} [PartialOrder α] {g : α → α} (hg : ∀ x, x ≤ g x)
+    {b : α} (hb : IsMin b) : Set.MapsTo g {x | x ≠ b} {x | x ≠ b} :=
+  fun x hx h => hx (_root_.le_antisymm (h ▸ hg x) (hb (h ▸ hg x)))
+
+/-- `Statement:` for a map `g` with `x ≤ g x` everywhere and a minimal point `b`, the set of points other
+    than `b` is its own preimage under `g` (a completely invariant set) iff `g b = b`. Both directions. -/
+theorem preimage_off_isMin_eq_iff {α : Type*} [PartialOrder α] {g : α → α} (hg : ∀ x, x ≤ g x)
+    {b : α} (hb : IsMin b) : g ⁻¹' {x | x ≠ b} = {x | x ≠ b} ↔ g b = b := by
+  refine ⟨fun h => by_contra fun hc => ?_, fun h => ?_⟩
+  · have : b ∈ {x | x ≠ b} := h ▸ (show b ∈ g ⁻¹' {x | x ≠ b} from hc)
+    exact this rfl
+  · ext x
+    exact ⟨fun hx hxb => hx (by rw [hxb, h]), fun hx => inflationary_mapsTo_off_isMin hg hb hx⟩
+
+/-- `Statement:` a run from a minimal point `b`, whose map `g n` may differ at each stage and has
+    `x ≤ g n x` everywhere, stays at `b` iff at every stage the set of points other than `b` is its own
+    preimage under `g n`. Both directions. -/
+theorem run_stays_iff_preimage_eq {α : Type*} [PartialOrder α] {g : ℕ → α → α} (hg : ∀ n x, x ≤ g n x)
+    {b : α} (hb : IsMin b) {s : ℕ → α} (h0 : s 0 = b) (hs : ∀ n, s (n + 1) = g n (s n)) :
+    (∀ n, s n = b) ↔ ∀ n, g n ⁻¹' {x | x ≠ b} = {x | x ≠ b} := by
+  simp only [preimage_off_isMin_eq_iff (hg _) hb]
+  refine ⟨fun h n => by simpa [hs, h n] using h (n + 1), fun h n => ?_⟩
+  induction n with
+  | zero => exact h0
+  | succ n ih => rw [hs, ih, h]
+
+/-- `Statement:` a monotone sequence in a partial order that starts at `b` and is somewhere off it has
+    exactly one stage at `b` whose next stage is not at `b`. The point `b` need not be minimal. -/
+theorem monotone_leaves_start_once {α : Type*} [PartialOrder α] {s : ℕ → α} (hs : Monotone s) {b : α}
+    (h0 : s 0 = b) (hm : ∃ m, s m ≠ b) : ∃! n, s n = b ∧ s (n + 1) ≠ b := by
+  obtain ⟨m, h1, h2⟩ := Nat.exists_not_and_succ_of_not_zero_of_exists (p := fun n => s n ≠ b)
+    (not_not.2 h0) hm
+  have key : ∀ i j, s (i + 1) ≠ b → i < j → s j ≠ b := fun i j hi hij hj =>
+    hi (_root_.le_antisymm (hj ▸ hs hij) (h0 ▸ hs (Nat.zero_le _)))
+  refine ⟨m, ⟨not_not.1 h1, h2⟩, ?_⟩
+  rintro j ⟨hj, hj'⟩
+  rcases lt_trichotomy j m with h | h | h
+  · exact absurd (not_not.1 h1) (key j m hj' h)
+  · exact h
+  · exact absurd hj (key m j h2 h)
+
+/-- `Statement:` the ZP form: joins with `α n`, which may differ at each stage, from ⊥ of `L`. The
+    sequence stays at ⊥ of `L` iff at every stage the points other than ⊥ of `L` are their own preimage
+    under the join with `α n`. Both directions. -/
+theorem state_sequence_stays_iff {L : Type*} [ZPSemilattice L] {S α : ℕ → L} (h0 : S 0 = bot)
+    (hS : ∀ n, S (n + 1) = join (S n) (α n)) :
+    (∀ n, S n = bot) ↔ ∀ n, (fun x => join x (α n)) ⁻¹' {x | x ≠ bot} = {x | x ≠ bot} := by
+  let _ := zpSemilatticeSup L
+  exact run_stays_iff_preimage_eq (g := fun n x => join x (α n)) (fun n x => (le_sup_left : x ≤ x ⊔ α n))
+    (IsBot.isMin ZPSemilattice.bot_le) h0 hS
+
+-- Statement: the other end, by order dual: a map with `g x ≤ x` everywhere and a maximal point `t`.
+example {α : Type*} [PartialOrder α] {g : α → α} (hg : ∀ x, g x ≤ x) {t : α} (ht : IsMax t) :
+    g ⁻¹' {x | x ≠ t} = {x | x ≠ t} ↔ g t = t :=
+  preimage_off_isMin_eq_iff (α := αᵒᵈ) hg (fun _ h => ht h)
+
+-- Statement: on `MachinePhase`, the join with `c₁` moves `c₀`, and the points other than `c₀` are not
+-- their own preimage under it.
+example : join c₀ c₁ ≠ c₀ ∧ (fun x => join x c₁) ⁻¹' {x | x ≠ c₀} ≠ {x | x ≠ c₀} :=
+  ⟨by decide, fun h => absurd (show c₀ ∈ {x | x ≠ c₀} from h ▸ (show join c₀ c₁ ≠ c₀ by decide))
+    (fun h => h rfl)⟩
+
+-- Statement: CONTROL, `x ≤ g x` is needed in `inflationary_mapsTo_off_isMin` and in
+-- `preimage_off_isMin_eq_iff`: the constant map to `false` on `Bool` fixes the minimal point `false`, and
+-- the points other than `false` are neither sent into themselves nor their own preimage.
+example : IsMin false ∧ (fun _ : Bool => false) false = false ∧
+    ¬ Set.MapsTo (fun _ : Bool => false) {x | x ≠ false} {x | x ≠ false} ∧
+    (fun _ : Bool => false) ⁻¹' {x | x ≠ false} ≠ {x | x ≠ false} :=
+  ⟨fun _ _ => Bool.false_le _, rfl, fun h => h (show true ≠ false by decide) rfl,
+    fun h => (h.symm ▸ (show true ∈ {x | x ≠ false} by decide) :
+      true ∈ (fun _ : Bool => false) ⁻¹' {x | x ≠ false}) rfl⟩
+
+-- Statement: CONTROL, antisymmetry is needed in the same two: in the preorder on `Bool` relating every
+-- pair, `false` is minimal and that constant map has `x ≤ g x` everywhere.
+example : ∃ inst : Preorder Bool, (∀ x, @LE.le Bool inst.toLE x false) ∧ @IsMin Bool inst.toLE false ∧
+    ¬ Set.MapsTo (fun _ : Bool => false) {x | x ≠ false} {x | x ≠ false} ∧
+    (fun _ : Bool => false) ⁻¹' {x | x ≠ false} ≠ {x | x ≠ false} :=
+  ⟨{ le := fun _ _ => True, le_refl := fun _ => trivial, le_trans := fun _ _ _ _ _ => trivial,
+      lt := fun _ _ => False, lt_iff_le_not_ge := fun _ _ => by simp },
+    fun _ => trivial, fun _ _ => trivial, fun h => h (show true ≠ false by decide) rfl,
+    fun h => (h.symm ▸ (show true ∈ {x | x ≠ false} by decide) :
+      true ∈ (fun _ : Bool => false) ⁻¹' {x | x ≠ false}) rfl⟩
+
+-- Statement: CONTROL, `IsMin b` is needed in the same two: `x ↦ max x 0` on ℤ has `x ≤ g x` everywhere
+-- and fixes 0 of ℤ, and the points other than 0 are neither sent into themselves nor their own preimage.
+example : (∀ x : ℤ, x ≤ max x 0) ∧ max (0 : ℤ) 0 = 0 ∧
+    ¬ Set.MapsTo (fun x : ℤ => max x 0) {x | x ≠ 0} {x | x ≠ 0} ∧
+    (fun x : ℤ => max x 0) ⁻¹' {x | x ≠ 0} ≠ {x | x ≠ 0} :=
+  ⟨fun x => le_max_left x 0, by decide, fun h => h (show (-1 : ℤ) ≠ 0 by decide) (by decide),
+    fun h => (h.symm ▸ (show (-1 : ℤ) ∈ {x : ℤ | x ≠ 0} by decide) :
+      (-1 : ℤ) ∈ (fun x : ℤ => max x 0) ⁻¹' {x | x ≠ 0}) (by decide)⟩
+
+-- Statement: CONTROL, `Monotone` is needed in `monotone_leaves_start_once`: 0, 1, 0, 1, … on ℕ does not
+-- have exactly one stage at 0 whose next stage is off 0.
+example : ¬ ∃! n : ℕ, n % 2 = 0 ∧ (n + 1) % 2 ≠ 0 := fun h =>
+  absurd (h.unique (y₁ := 0) (y₂ := 2) (by decide) (by decide)) (by decide)
+
+-- Statement: CONTROL, antisymmetry is needed in `monotone_leaves_start_once`: in the preorder on `Bool`
+-- relating every pair, the alternating sequence from `false` is monotone, and the same conclusion fails.
+example : ∃ inst : Preorder Bool, @Monotone ℕ Bool _ inst (fun n => n % 2 == 1) ∧
+    ¬ ∃! n : ℕ, (n % 2 == 1) = false ∧ ((n + 1) % 2 == 1) ≠ false :=
+  ⟨{ le := fun _ _ => True, le_refl := fun _ => trivial, le_trans := fun _ _ _ _ _ => trivial,
+      lt := fun _ _ => False, lt_iff_le_not_ge := fun _ _ => by simp },
+    fun _ _ _ => trivial, fun h => absurd (h.unique (y₁ := 0) (y₂ := 2) (by decide) (by decide)) (by decide)⟩
+
+-- Statement: no order is needed for this half: for any maps `g n`, the run from `b` stays at `b` iff
+-- every `g n` fixes `b`.
+example {α : Type*} {g : ℕ → α → α} {b : α} {s : ℕ → α} (h0 : s 0 = b)
+    (hs : ∀ n, s (n + 1) = g n (s n)) : (∀ n, s n = b) ↔ ∀ n, g n b = b :=
+  ⟨fun h n => by have e := hs n; rw [h n, h (n + 1)] at e; exact e.symm, fun h n => by
+    induction n with
+    | zero => exact h0
+    | succ n ih => rw [hs, ih, h]⟩
+
 -- Statement: for `a ≠ ⊥` of `α`, the join map `· ⊔ a` has no upper adjoint
 -- (`no_upper_adjoint_of_moves_bot`).
 example {α : Type*} [SemilatticeSup α] [OrderBot α] {a : α} (ha : a ≠ ⊥) :
@@ -1008,6 +1124,11 @@ open ZeroParadox ZeroParadox ZPSemilattice ZeroParadox
 #print axioms antitone_off_isMax
 #print axioms antitone_off_isMax_not_clusterPt
 #print axioms state_sequence_off_bot
+#print axioms inflationary_mapsTo_off_isMin
+#print axioms preimage_off_isMin_eq_iff
+#print axioms run_stays_iff_preimage_eq
+#print axioms monotone_leaves_start_once
+#print axioms state_sequence_stays_iff
 #print axioms sup_lower_gc_linear
 #print axioms machinePhase_snap_adjoints
 #print axioms DiamondM3
