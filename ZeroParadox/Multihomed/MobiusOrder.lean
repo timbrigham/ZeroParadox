@@ -20,8 +20,8 @@ defer to my AI assistant regarding the specifics of how the internals work.
 
 ## Formal Overview (AI-assisted)
 
-The order of a matrix as a permutation of `OnePoint K` (`OnePoint.instGLAction`): read off its trace and
-determinant, and the set of orders that occur, per field.
+The order of a matrix as a permutation of `OnePoint K` (`OnePoint.instGLAction`): for a matrix that does not
+act as the identity, read off its trace and determinant; and the set of finite orders that occur, per field.
 -/
 
 set_option maxHeartbeats 400000
@@ -729,7 +729,7 @@ theorem not_mem_mobiusOrders_q2 {n : ℕ} (h1 : 1 < n) (h2 : ¬ 2 ∣ n) (h3 : �
   exact one_ne_zero e
 
 open Classical in
-/-- `Statement:` the orders of Möbius maps over `ℚ_[2]` are exactly `1, 2, 3, 4, 6`; the finite orders of elements of `ℚ_[2]` are `1, 2` (`torsionOrders_q2`). -/
+/-- `Statement:` the finite orders of Möbius maps over `ℚ_[2]` are exactly `1, 2, 3, 4, 6`; the finite orders of elements of `ℚ_[2]` are `1, 2` (`torsionOrders_q2`). -/
 theorem mobiusOrders_q2 : mobiusOrders ℚ_[2] = {1, 2, 3, 4, 6} := by
   have h2 : (2 : ℚ_[2]) ≠ 0 := two_ne_zero
   have h3 : (3 : ℚ_[2]) ≠ 0 := three_ne_zero
@@ -750,7 +750,7 @@ theorem mobiusOrders_q2 : mobiusOrders ℚ_[2] = {1, 2, 3, 4, 6} := by
     exacts [one_mem_mobiusOrders, two_mem_mobiusOrders, three_mem_mobiusOrders, (four_six_mem h2).1,
       (four_six_mem h2).2 h3]
 
-/-- `Statement:` the orders of Möbius maps over `ℚ` are exactly `1, 2, 3, 4, 6`. -/
+/-- `Statement:` the finite orders of Möbius maps over `ℚ` are exactly `1, 2, 3, 4, 6`. -/
 theorem mobiusOrders_rat : mobiusOrders ℚ = {1, 2, 3, 4, 6} := by
   classical
   apply Set.Subset.antisymm
@@ -775,7 +775,7 @@ theorem mobiusOrders_real : mobiusOrders ℝ = {n | 0 < n} := by
 
 end Padic
 
-/-! ## § IX. CONTROL: `ℚ` with a square root of `-1` adjoined has no order 8 -/
+/-! ## § IX. CONTROLS: orders 3, 8 and 12 over `ℚ` with a square root of `-1` adjoined, and 8 over `ZMod 3` -/
 
 section Gauss
 
@@ -973,7 +973,7 @@ example : (1 : ℚ) + 1 = algebraMap ℚ ℚ (1 : GL (Fin 2) ℚ).val.trace ∧
     (1 : ℚ) * 1 = algebraMap ℚ ℚ (1 : GL (Fin 2) ℚ).val.det ∧ mapOrder (1 : GL (Fin 2) ℚ) = 1 :=
   ⟨by simp; norm_num, by simp, (mapOrder_eq_one_iff 1).2 fun y => one_smul _ y⟩
 
-/-- `Statement:` CONTROL for `mapOrder_eq_iff` at `n = 1`: over `ℚ`, `shift` has the value `2 + 1 + 1⁻¹` and does not have order `1`. -/
+/-- `Statement:` CONTROL for `mapOrder_eq_iff` at `n = 1`: over `ℚ`, some matrix has the value `2 + 1 + 1⁻¹` and does not have order `1`; the proof uses `shift`. -/
 example : ∃ M : GL (Fin 2) ℚ, (∃ z : AlgebraicClosure ℚ, IsPrimitiveRoot z 1 ∧
     algebraMap ℚ (AlgebraicClosure ℚ) (M.val.trace ^ 2 / M.val.det) = 2 + z + z⁻¹) ∧ mapOrder M ≠ 1 := by
   refine ⟨shift, ⟨1, IsPrimitiveRoot.one, ?_⟩, by rw [mapOrder_shift 0]; norm_num⟩
@@ -1035,7 +1035,7 @@ example : 4 ∉ mobiusOrders (ZMod 2) ∧ 6 ∉ mobiusOrders (ZMod 2) ∧ 6 ∉ 
     not_mem_of_char 3 (by norm_num) (by norm_num)⟩
 
 open Classical in
-/-- `Statement:` CONTROL for `mapOrder_eq_char` without finite order: over `RatFunc (ZMod p)`, `x ↦ X * x` has infinite order, recorded as `0`, which `p` divides. -/
+/-- `Statement:` CONTROL for `mapOrder_eq_char` without finite order: over `RatFunc (ZMod p)`, some matrix has an order that `p` divides and that is not `p`; the proof uses `x ↦ X * x`, of infinite order, recorded as `0`. -/
 example (p : ℕ) [Fact p.Prime] : ∃ M : GL (Fin 2) (RatFunc (ZMod p)), p ∣ mapOrder M ∧ mapOrder M ≠ p := by
   let M : GL (Fin 2) (RatFunc (ZMod p)) :=
     Matrix.GeneralLinearGroup.mkOfDetNeZero !![RatFunc.X, 0; 0, 1] (by simp [Matrix.det_fin_two_of, RatFunc.X_ne_zero])

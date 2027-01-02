@@ -22,7 +22,7 @@ only elements of `K` (`closed_s01_iff`, `closed_s0i_iff`,
   containing a corner is the corners (`corner_closure`); when `2 ≠ 0`, one containing `1/2` contains `2` and `-1` (`half_closure`). When
   `3 = 0`, `1/2`, `2` and `-1` are one point, and no instance contains it (`exactly_one_char_three`). The three fixed-point fields of
   `Instance` follow from the three-point and closure fields (`instance_iff_closed`, through `Equiv.Perm.exists_fixed_point_of_prime` in the
-  pinned Mathlib), and for the two-point set `{0, 1}` over `ℚ` closure under `s01` gives no fixed point (the CONTROL `example` in § II).
+  pinned Mathlib), and for the two-point set `{0, 1}` over `ℚ` closure under `s01` holds and `s01` fixes neither point (the CONTROL `example` in § II).
   Two swaps are enough: `s1i` is `s0i`, then `s01`, then `s0i` (`s1i_eq`), so a set of three points that `s01` and `s0i` carry into
   itself is an instance (`instance_iff_closed_two`), and any map commuting with those two commutes with the third (`commutes_iff_two`).
   One swap is enough iff `0` and `1` are the only elements of `K`: for each of the three, "every set of three points that the swap
@@ -113,8 +113,8 @@ the open web; and RamanujanPetersson and TauCeti, read at the commits below.
   anharmonic group; the orbit of `-1`, of `2` and of `1/2` is `{-1, 2, 1/2}` when `2 ≠ 0` (`legendreOrbit_neg_one`, `legendreOrbit_two`,
   `legendreOrbit_two_inv`), with three elements when also `3 ≠ 0` (`card_neg_one_two_inv`); and, when `2 ≠ 0`, `3 ≠ 0` and `l` is neither
   `0` nor `1`, the size of the orbit of `l` times an automorphism index is 6 (`card_orbit_mul_jAutIndex`). Closure under two of the maps
-  is its hypothesis too: when `2 ≠ 0`, a finite set without `0` and `1` that `l ↦ 1 - l` and `l ↦ l⁻¹` carry into itself contains the
-  orbit of each of its points (from `legendreOrbit_filter`). Read at that commit; not built.
+  is the hypothesis of `legendreOrbit_filter`: from it, when `2 ≠ 0`, a finite set without `0` and `1` that `l ↦ 1 - l` and `l ↦ l⁻¹` carry
+  into itself contains the orbit of each of its points. Read at that commit; not built.
 - In Lean, over any field: [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at commit `38ecd6e1`,
   `TauCeti/Topology/Compactification/OnePoint/CrossRatio/Basic.lean`, on the projective line `OnePoint K`: the cross ratio, and the action
   of the transpositions of four points on it through `t ↦ 1 - t`, `t ↦ t / (t - 1)` and `t ↦ t⁻¹`, which it calls the anharmonic group
@@ -126,6 +126,10 @@ the open web; and RamanujanPetersson and TauCeti, read at the commits below.
   Read at that commit; not built. `s1i_eq` is the second form on the whole projective line over a field, with the corners included. At the
   same commit, `TauCeti/AlgebraicTopology/ThricePuncturedSphere/Anharmonic.lean` has it over `ℂ` without `0` and `1`, with `z ↦ 1 / z`
   as the composite of the other two (`mob01_mob1Inf_mob01`, `mob1Inf_mob01_mob1Inf`).
+- In Lean, the same identity over any field without `0` and `1`: [nickgou-nuke/info-geometry-lean](https://github.com/nickgou-nuke/info-geometry-lean)
+  at commit `73513a3e`, `lean/InfoGeometry/Geometry/AnharmonicField.lean`: `z ↦ 1 - z` and `z ↦ z⁻¹` composed as first, second, first and as
+  second, first, second agree (`exchange_inversion_exchange`), and the third transposition is `z ↦ z / (z - 1)`
+  (`axisAction_swap_zero_one_val`). Read at that commit; not built.
 - In Lean, over `ℂ`: [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit `e40841e3`,
   `PaperLib/AlgebraicTopology/Sphere/ThricePuncturedSphere/Symmetry.lean`: an action of the symmetric group on three letters on `ℂ` with
   `0` and `1` removed, one Möbius map for each permutation of the punctures `0`, `1`, `∞` (`anharmonicHom`), the harmonic points `1/2`,
@@ -139,7 +143,7 @@ the open web; and RamanujanPetersson and TauCeti, read at the commits below.
   `LowDimensionalTopology/Geometry/Mobius/CrossRatio/AnharmonicGroup.lean`, over `ℂ`: the Möbius maps carrying `{0, 1, ∞}` to itself
   form a group isomorphic to the permutations of three letters (`zeroOneInftyEquivPermThree`). Read at that commit; not built.
 
-The one-swap test (`closed_one_iff` and its three cases) is elementary. Two related facts are known; the proof here uses neither:
+The one-swap test (`closed_one_iff` and its three cases) is elementary. Three related facts are known; the proof here uses none of them:
 
 - PGL2 of any field is sharply 3-transitive on the projective line. In Lean: TauCeti at commit `0670fb52`,
   `TauCeti/Topology/Compactification/OnePoint/MultipleTransitivity.lean`, on `OnePoint K` (`instIsMultiplyPretransitivePGL`,
@@ -147,6 +151,9 @@ The one-swap test (`closed_one_iff` and its three cases) is elementary. Two rela
 - An involution that carries a set of three points into itself and moves one of them fixes another. In Lean, for an involution of any type:
   [73is37backwards/loose-ends](https://github.com/73is37backwards/loose-ends) at commit `edc51f50`,
   `problems/erdos_0835/lean/involution.lean`, `invariant_triple`. No field or projective line there. Read at that commit; not built.
+- Over the field with `q` elements, `q` odd: P. J. Cameron, G. R. Omidi and B. Tayfeh-Rezaie, "3-Designs from PGL(2,q)", Electronic Journal
+  of Combinatorics 13 (2006), #R50, count the `k`-element sets that a subgroup of PGL2 carries into itself from the sizes of its orbits (§ 6,
+  PDF p. 9); Lemma 7 (PDF p. 6) gives the number of points a cyclic subgroup fixes. They do not state the one-swap test.
 
 Not located as of 2027-01-01: the statement that one swap is enough iff the field has only the elements `0` and `1`. Searched as follows:
 our corpus; the pinned Mathlib, by text and with `exact?`; the local papers library; theoremsearch, informal and formal phrasings; GitHub

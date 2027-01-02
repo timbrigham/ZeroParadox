@@ -40,7 +40,7 @@ theorem near_fixed {f : K → K} {d : K} (hf0 : f 0 = 0) (hd : HasDerivAt f d 0)
   filter_upwards [(hasDerivAt_iff_isLittleO.1 hd).def hε] with x hx
   simpa [hf0, mul_comm] using hx
 
-/-- `Statement:` in any normed field: if `‖x‖ ≤ ‖f x‖` near `0`, an orbit of `f` that tends to `0` reaches `0`. -/
+/-- `Statement:` in any nontrivially normed field: if `‖x‖ ≤ ‖f x‖` near `0`, an orbit of `f` that tends to `0` reaches `0`. -/
 theorem reaches_zero_of_norm_le {f : K → K} (hf : ∀ᶠ x in 𝓝 (0 : K), ‖x‖ ≤ ‖f x‖) {z : K}
     (h0 : Tendsto (fun n => f^[n] z) atTop (𝓝 0)) : ∃ N : ℕ, f^[N] z = 0 := by
   obtain ⟨N, hN⟩ := eventually_atTop.1 (h0.eventually hf)
@@ -82,7 +82,7 @@ theorem reaches_zero_of_one_le [IsUltrametricDist K] {f : K → K} {d : K} (hd :
   rw [sub_add_cancel, max_eq_right h4.le] at this
   rw [this]; exact h3
 
-/-- `Statement:` a bound `C * r ^ k` from step `N` on gives one from the start. -/
+/-- `Statement:` for `0 < r < 1` and terms at least `0`: a bound `r ^ k * u N` on the term `k` steps after `N` gives a bound `C * r ^ n` on every term. -/
 theorem geometric_of_eventually {u : ℕ → ℝ} (hu : ∀ n, 0 ≤ u n) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) {N : ℕ}
     (hN : ∀ k, u (N + k) ≤ r ^ k * u N) : ∃ C : ℝ, ∀ n : ℕ, u n ≤ C * r ^ n := by
   refine ⟨(∑ i ∈ Finset.range (N + 1), u i) * (r ^ N)⁻¹, fun n => ?_⟩
@@ -100,7 +100,7 @@ theorem geometric_of_eventually {u : ℕ → ℝ} (hu : ∀ n, 0 ≤ u n) {r : �
       _ ≤ r ^ k * ∑ i ∈ Finset.range (N + 1), u i := by gcongr; exact hs N le_rfl
       _ = _ := by rw [pow_add]; field_simp
 
-/-- `Statement:` an orbit that reaches the fixed point `0` is below `C * (1 / 2) ^ n`. -/
+/-- `Statement:` an orbit that reaches the fixed point `0` has norm at most `C * r ^ n` for some `C` and some `0 < r < 1`; the proof takes `r = 1 / 2`. -/
 theorem geometric_of_reaches {f : K → K} (hf0 : f 0 = 0) {z : K} (h : ∃ N : ℕ, f^[N] z = 0) :
     ∃ r < (1 : ℝ), 0 < r ∧ ∃ C : ℝ, ∀ n : ℕ, ‖f^[n] z‖ ≤ C * r ^ n := by
   obtain ⟨N, hz⟩ := h

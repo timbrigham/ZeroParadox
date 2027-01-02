@@ -5869,7 +5869,7 @@ example {f : Ordinal.{u} → Ordinal.{u}} (hf : Order.IsNormal f)
 #check @ZeroParadox.HistoryTree.reverseTipIso -- Statement: `List.reverse` is a strict isomorphism from `tipMotion σ N` to the stack tree with `σ ∘ List.reverse`, and a relation isomorphism from the prefix order to the suffix order (`reversePrefixSuffix`); any two policies give strictly isomorphic `tipMotion`s (`tipMotionIso`, `ZeroParadox/Order/HistoryReverse.lean`)
 #check @ZeroParadox.HistoryCode.cons_is_pushHist_step -- Statement: under `List.ofFn`, prepending a letter to a binary word is a step of `pushHist Bool`; prepending the same bit to both words keeps Hamming distance (`hammingDist_cons_same`), and the first-letter split gives `A(n+1,d,w+1) ≤ A(n,d,w+1) + A(n,d,w)` (`maxConstWeightCode_succ_le`); `A(24,10,8) ≥ 39` by `decide` (`le_maxConstWeightCode_24_10_8`, `ZeroParadox/Order/HistoryCode.lean`)
 
-/-! ### § XLII. Translation on `OnePoint ℚ_[2]`, the parabolic element ("the gap") -/
+/-! ### § XLII. Translation on `OnePoint ℚ_[2]`, the parabolic element ("the gap"); scalings compared across fields; how fast orbits approach an end -/
 -- Reading: CARRIER — the results are in `ZeroParadox/Valuation/RiemannSphere.lean` § XI, where the orbit
 -- results and the determinant-one result sit beside an ℝ control, as does the ℝ control for
 -- `add_image_ballLine_iff` (`ZeroParadox/Valuation/BallLine.lean` § VI); ℝ and `ℚ_[2]` are two carriers,

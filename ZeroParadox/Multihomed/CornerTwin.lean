@@ -504,7 +504,7 @@ example : s01 (∞ : OnePoint ℚ) = ∞ ∧ s0i (OnePoint.some (-1 : ℚ)) = On
     s1i (OnePoint.some (2 : ℚ)) = OnePoint.some 2 := by
   refine ⟨rfl, ?_, ?_⟩ <;> norm_num [s0i, s1i]
 
-/-- `Statement:` CONTROL for `instance_iff_closed`: closure alone does not give a fixed point on a set of even size. Over `ℚ`, the
+/-- `Statement:` CONTROL for `exists_fixed_of_odd_card` without odd size: closure alone need not give a fixed point. Over `ℚ`, the
 two-point set `{0, 1}` is carried into itself by `s01`, and `s01` fixes neither point. -/
 example : (∀ y ∈ ({OnePoint.some 0, OnePoint.some 1} : Finset (OnePoint ℚ)), s01 y ∈
       ({OnePoint.some 0, OnePoint.some 1} : Finset (OnePoint ℚ))) ∧
