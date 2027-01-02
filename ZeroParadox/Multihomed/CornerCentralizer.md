@@ -166,7 +166,7 @@ separate argument.
 So when `2 ≠ 0` and `3 ≠ 0`, `centralizer_iff` with `halfTurn_trivial_iff` agrees with the case `r = 3` of that table, again reading the
 anharmonic group as `D_3`.
 
-Two papers work over the complex numbers. The first argues that the centralizer is not trivial, and states the value; the second argues
+Two papers over the complex numbers support the two-element value. The first argues that the centralizer is not trivial, and states the value; the second argues
 the value, leaving part of the case `p = 2` to the reader.
 
 - M. Heusener and J. Porti, "The variety of characters in PSL2(C)", arXiv:math/0302075v2, in the proof of Proposition 3.16 (PDF p. 12):
@@ -186,8 +186,8 @@ Sylow `p`-subgroup. Reading the anharmonic group as the symmetric group on three
 `centralizer_iff_char_three`).
 
 So the number of commuting Möbius maps is known in every case. Those papers count over a separable closure, and the theorems here over
-`K` itself. The two counts agree: a Möbius map over `K` that commutes with the swaps also commutes over the closure, and `halfTurn` has
-its entries in `K`. What this file adds is `halfTurn` written in the coordinates of the corner swaps, one statement for all fields
+`K` itself. The two counts agree: a Möbius map over `K` that commutes with the swaps also commutes over the closure, since its matrix has
+one of the two forms in `centralizer_entries`, and `halfTurn` has its entries in `K`. What this file adds is `halfTurn` written in the coordinates of the corner swaps, one statement for all fields
 (`centralizer_nontrivial_iff`), and a Lean proof.
 
 ## Not proved here
