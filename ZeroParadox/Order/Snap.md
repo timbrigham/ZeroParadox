@@ -197,13 +197,13 @@ These are short consequences of standard facts. The names:
 - Forward invariant and completely invariant: R. Stankewitz, "Completely invariant sets of normality for
   rational semigroups", arXiv:math/9810099v1, Definition 2, p. 2, where completely invariant asks that the
   image and the preimage both lie in the set; that is the same as the set being its own preimage.
-- For maps that change with the stage the names are borrowed from non-autonomous discrete dynamical systems,
-  where the space is compact metric and the maps are continuous; neither is assumed here. P. Chiranjeevi and
-  R. Gupta, "Various notions of topological transitivity in non-autonomous and generic dynamical systems",
-  arXiv:2501.11359v1: the system, p. 2; a set sent into itself by the map of every stage is strong +
-  invariant, and one that contains its preimage under every stage's map is strong − invariant,
-  Definition 2.2 (ii) and (iv), p. 5. Their Lemma 2.6 (ii), p. 9, for surjective maps, says that a set is its
-  own preimage under every stage's map iff it is both, the condition in `run_stays_iff_preimage_eq`.
+- For maps that change with the stage, the corresponding names are in P. Chiranjeevi and R. Gupta, "Various
+  notions of topological transitivity in non-autonomous and generic dynamical systems", arXiv:2501.11359v1. A
+  non-autonomous discrete dynamical system there is a compact metric space with a sequence of continuous maps
+  (p. 2); neither assumption is made here. A set sent into itself by the map of every stage is strong +
+  invariant, and one that contains its preimage under every stage's map is strong − invariant, Definition 2.2
+  (ii) and (iv), p. 5. Their Lemma 2.6 (ii), pp. 8 and 9, for surjective maps, says that a set is its own
+  preimage under every stage's map iff it is both, the condition in `run_stays_iff_preimage_eq`.
 - In program logic a predicate that holds forever once established is called stable: L. C. Paulson,
   "Mechanizing UNITY in Isabelle", p. 2 of the author's copy.
 
@@ -212,23 +212,41 @@ Forward invariance is one step from Mathlib: `IsMin.eq_of_le` gives it at a mini
 `HOL/UNITY/UNITY.thy` (seL4/isabelle at `fa7495c0`) says that if a function of the state with values in the
 naturals never falls under any action of a program, then "greater than `z`" is stable; at `z = 0`, with the
 state itself as the function, it is the same line on the naturals. Mathlib's
-`Nat.exists_not_and_succ_of_not_zero_of_exists` gives the stage at which the sequence leaves.
+`Nat.exists_not_and_succ_of_not_zero_of_exists` gives a stage at which the sequence leaves, and
+`Monotone.eq_of_ge_of_le`, that a monotone map is constant between two equal values, gives that there is only
+one. The nearest relative located in another project is in TauCetiProject/TauCeti at `a58a4a25`,
+`TauCeti/Data/Fin/Crossing.lean`: along a finite monotone path in a preorder at most one step crosses a given
+value (`Monotone.eq_of_castSucc_le_and_lt_succ`), and on a linear order a path that starts at or below a value
+and ends above it has a decreasing step or crosses the value in exactly one step. Here the sequence is infinite,
+the order is partial and the value is the start.
 
 Not located as worded, as of 2027-01-01, searched as follows: `preimage_off_isMin_eq_iff`,
-`run_stays_iff_preimage_eq`, `state_sequence_stays_iff` and `monotone_leaves_start_once`.
+`run_stays_iff_preimage_eq`, `state_sequence_stays_iff` and `monotone_leaves_start_once`. The searches were run
+for the first three, and for the fourth in a form with a minimal start; `exact?` and the searches in the last
+item were run for the fourth as it stands.
 
 - This corpus: the statements under "Nearby statements".
 - The pinned Mathlib: `exact?`, with `import Mathlib`, closed none of the first, second and fourth; it was not
   tried on the third, which is an instance of the second.
-- GitHub code search in Lean: "inflationary IsMin MapsTo" (0 results), "inflationary bot IsFixedPt iterate"
-  (63, 10 seen), "stable unless UNITY" (79, 10 seen). On inflationary maps in Agda (7) and Rocq (4); in
-  Isabelle, "inflationary bottom minimal" (0). None states them.
+- GitHub code search, with results in brackets; where more than ten, the first ten were seen. Lean,
+  by file extension: "inflationary IsMin MapsTo" (0), "inflationary bot IsFixedPt iterate" (63); by GitHub's
+  language label: "stable unless UNITY" (79). By extension, Agda: "inflationary fixed minimal" (7); Rocq:
+  "inflationary Lemma Qed bottom" (4); Isabelle: "inflationary bottom minimal" (0). None of those seen states
+  them.
 - GigaLean, snapshot `snap-745f2ca816b190d5`, by name fragment: "inflationary" and "nonautonomous" (each cut
   off at 100), "preimage_compl_singleton" (2), "unique_crossing" (cut off at 40), "stable_unless" and
-  "leaves_once" (0). None states them.
-- Pinned public repositories, 87 of them as of 2027-01-01: 146 files with "inflationary", 20 seen. Queries
-  over every repository this project cites were not sent.
+  "leaves_once" (0). None of those seen states them.
+- Pinned public repositories, 87 of them as of 2027-01-01, for files with "inflationary" or "progressive",
+  with "minimal", "IsMin" or "bottom", and with "fixed" or "iterate": 146, the first 20 seen; none of those
+  states them. A GitHub search limited to repositories this project cites covered 16 of them, not all.
 - Metamath `set.mm` and `iset.mm` at `08c56fb6`: "inflationary", "progressive" and "nonautonomous", 0.
-- theoremsearch, informal and formal phrasings; LeanExplore, data of 2026-07-14; Reservoir; a local index of
-  papers; web searches: fixed-point theorems and definitions. Acosta and Gómez-Ramos, "Invariant sets in
-  nonautonomous discrete dynamical systems" (Topology and its Applications, 2025), was not read.
+- theoremsearch, informal and formal phrasings; LeanExplore, data of 2026-07-14; a local index of papers; web
+  searches: lemmas on fixed points, preimages, complements and monotone sequences, and definitions. Reservoir:
+  two unrelated packages. Acosta and Gómez-Ramos, "Invariant sets in nonautonomous discrete dynamical systems"
+  (Topology and its Applications, 2025), was not read.
+- `monotone_leaves_start_once` without minimality. GitHub code search in Lean for "∃! n" with "Monotone": 133
+  and 23 results in two phrasings, ten seen of each; in Agda, Rocq and Isabelle, two phrasings each, one
+  unrelated result in all. GigaLean, same snapshot, by name fragment: "unique_jump" (7), "unique_transition" (10),
+  "unique_step" (64). The pinned repositories, as of 2027-01-01: 37 declarations with "Monotone" and a unique
+  existence, 20 seen. LeanExplore, theoremsearch, the index of papers, Reservoir and one web search. None of those
+  seen states it.
