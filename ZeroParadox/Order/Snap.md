@@ -222,8 +222,8 @@ the order is partial and the value is the start.
 
 Not located as worded, as of 2027-01-01, searched as follows: `preimage_off_isMin_eq_iff`,
 `run_stays_iff_preimage_eq`, `state_sequence_stays_iff` and `monotone_leaves_start_once`. The searches were run
-for the first three, and for the fourth in a form with a minimal start; `exact?` and the searches in the last
-item were run for the fourth as it stands.
+for the first two and for the fourth in a form with a minimal start; the third is an instance of the second.
+`exact?` and the searches in the last item were run for the fourth as it stands.
 
 - This corpus: the statements under "Nearby statements".
 - The pinned Mathlib: `exact?`, with `import Mathlib`, closed none of the first, second and fourth; it was not
@@ -238,15 +238,21 @@ item were run for the fourth as it stands.
   "leaves_once" (0). None of those seen states them.
 - Pinned public repositories, 87 of them as of 2027-01-01, for files with "inflationary" or "progressive",
   with "minimal", "IsMin" or "bottom", and with "fixed" or "iterate": 146, the first 20 seen; none of those
-  states them. A GitHub search limited to repositories this project cites covered 16 of them, not all.
+  states them. A GitHub search for "inflationary" limited to 16 of the repositories this project cites,
+  not all of them, in two queries: 52 and 126 results, 30 seen of each; none of those seen states them.
 - Metamath `set.mm` and `iset.mm` at `08c56fb6`: "inflationary", "progressive" and "nonautonomous", 0.
 - theoremsearch, informal and formal phrasings; LeanExplore, data of 2026-07-14; a local index of papers; web
-  searches: lemmas on fixed points, preimages, complements and monotone sequences, and definitions. Reservoir:
-  two unrelated packages. Acosta and Gómez-Ramos, "Invariant sets in nonautonomous discrete dynamical systems"
-  (Topology and its Applications, 2025), was not read.
-- `monotone_leaves_start_once` without minimality. GitHub code search in Lean for "∃! n" with "Monotone": 133
-  and 23 results in two phrasings, ten seen of each; in Agda, Rocq and Isabelle, two phrasings each, one
-  unrelated result in all. GigaLean, same snapshot, by name fragment: "unique_jump" (7), "unique_transition" (10),
-  "unique_step" (64). The pinned repositories, as of 2027-01-01: 37 declarations with "Monotone" and a unique
-  existence, 20 seen. LeanExplore, theoremsearch, the index of papers, Reservoir and one web search. None of those
-  seen states it.
+  searches: lemmas on order, fixed points, preimages, complements and monotone sequences, and definitions.
+  Acosta and Gómez-Ramos, "Invariant sets in nonautonomous discrete dynamical systems" (Topology and its
+  Applications, 2025), was not read.
+- Reservoir, by package name, description and keywords: "fixed point" (0), "transition system" (1), "temporal
+  logic" (1), "dynamical" (3). Of these only mcdoll/DynamicalSystems was opened, at `6b37ab42`, searched by
+  pattern: it has forward invariance over a set of times, not these statements.
+- `monotone_leaves_start_once` without minimality. GitHub code search in Lean, by file extension, this project
+  left out: "∃! n" Monotone "n + 1" "≠" (133, ten seen); "Monotone" "∃! n" "= b" "succ" "unique" PartialOrder
+  (23, ten seen); "eq_of_ge_of_le" "∃!" Monotone, Mathlib left out too (2, both in TauCeti, the relative above).
+  In Agda, Rocq and Isabelle, two phrasings each, one unrelated result in all. GigaLean, same snapshot, by name
+  fragment: "unique_jump" (7), "unique_transition" (10), "unique_step" (64), "existsUnique" with "Monotone" (3),
+  "eq_of_ge_of_le" (2); "crossing" with "Monotone" timed out, so it says nothing. The pinned repositories, as of
+  2027-01-01: 37 declarations with "Monotone" and a unique existence, 20 seen. LeanExplore, theoremsearch, the
+  index of papers, Reservoir and one web search. None of those seen states it.
