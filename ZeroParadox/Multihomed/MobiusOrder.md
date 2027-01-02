@@ -114,7 +114,7 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 
 - Which finite groups of Möbius maps occur over these fields. Only the orders of single maps are listed.
 - The lists for `ℚ_[p]` with `p` other than `2`, and for `ZMod p`: `ZeroParadox/Multihomed/MobiusOrderPadic.lean`.
-- How many maps, or how many conjugacy classes, have a given order.
+- How many maps have a given order. Conjugacy classes are counted in `ZeroParadox/Multihomed/MobiusClasses.lean`.
 - A general count of fixed points by order. The corner swaps and the turn are counted in
   `ZeroParadox/Multihomed/CornerCentralizer.lean`.
 
@@ -128,7 +128,7 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
   eighth root of unity generates `F(z₁)`, and no map over `F` has order `8`. The example follows from the criterion of Beauville and of Faber (Sources).
   The earlier arXiv:1202.5557v2 (PDF p. 16) states the lemma by order instead of multiplier, and the example does not agree with that form either. We
   have not raised this with the authors.
-- Our list over `ZMod p` and a theorem in an arXiv paper: the section of the same name in `ZeroParadox/Multihomed/MobiusOrderPadic.md`.
+- Our list over `ZMod p`, our count of classes, and two theorems in an arXiv paper: the section of the same name in `ZeroParadox/Multihomed/MobiusOrderPadic.md`.
 
 ## Sources
 
