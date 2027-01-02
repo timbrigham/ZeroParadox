@@ -620600,7 +620600,7 @@
         "tree": "eacbc513a541d465b9937b33a53f923d3e9ea4b6"
       },
       "counts": {
-        "declarations": 8897,
+        "declarations": 8898,
         "files": 341
       },
       "entries": [
@@ -880485,6 +880485,43 @@
             ]
           },
           "reason": "reorg import mislabeled rename as present (2026-07-07 fix)",
+          "verify": {
+            "axioms": null,
+            "sorry_free": null
+          }
+        },
+        {
+          "claims": {
+            "citations": [],
+            "witness_of": []
+          },
+          "disposition": "new",
+          "id": "cc7f7ab7-c8cc-46aa-ae6a-758a2788e508",
+          "new": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "namespace": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.neg_one_conj",
+            "short": "neg_one_conj"
+          },
+          "old": {
+            "file": "ZeroParadox/Multihomed/TwoPrimes.lean",
+            "kind": null,
+            "line": null,
+            "prefix": "ZeroParadox.TwoPrimes",
+            "qualified": "ZeroParadox.TwoPrimes.neg_one_conj",
+            "short": "neg_one_conj",
+            "synthetic": true
+          },
+          "ontology": {
+            "domain": [
+              "valuation"
+            ],
+            "object": [],
+            "role": [
+              "scaffolding"
+            ]
+          },
+          "reason": "Batch 27 round 2: neg_one_conj",
           "verify": {
             "axioms": null,
             "sorry_free": null

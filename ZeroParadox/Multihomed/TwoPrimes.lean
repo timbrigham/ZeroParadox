@@ -1,4 +1,4 @@
--- multiplication maps on `ℚ_[p]` and `ℚ_[q]` for two primes, possibly equal: `ℤ_[p]` and its units are homeomorphic to `ℕ → Bool`, `ℚ_[p] ≃ₜ ℚ_[q]`; for nonzero `c`, `d` with `‖c‖ < 1`, `×c` and `×d` are conjugate iff `‖d‖ < 1` (the "if" half Jenkins and Spallone, arXiv:1011.2451v1, Proposition 7.1, p. 26, without its exponent); the expanding case; for `‖c‖ = 1` and `p ≠ q`, conjugate iff `c` has finite order and `d` has the same order; for `‖c‖ < 1`, the exponents `b` with `‖e x‖ ≤ C ‖x‖ ^ b` near `0`, for every conjugating `e`, are those at most `log ‖d‖ / log ‖c‖`.
+-- multiplication maps on `ℚ_[p]` and `ℚ_[q]` for two primes, possibly equal: `ℤ_[p]` and its units are homeomorphic to `ℕ → Bool`, `ℚ_[p] ≃ₜ ℚ_[q]`; for nonzero `c`, `d` with `‖c‖ < 1`, `×c` and `×d` are conjugate iff `‖d‖ < 1` (the "if" half Jenkins and Spallone, arXiv:1011.2451v1, Proposition 7.1, p. 26, without its exponent); the expanding case; for `‖c‖ = 1` and `p ≠ q`, conjugate iff `c` has finite order and `d` has the same order; for nonzero `c`, `d` with `‖c‖ < 1`, the exponents `b` with `‖e x‖ ≤ C ‖x‖ ^ b` near `0`, for every conjugating `e`, are those at most `log ‖d‖ / log ‖c‖`.
 import ZeroParadox.Multihomed.ContractingMultiplierConj
 import Mathlib.Tactic
 
@@ -17,7 +17,7 @@ defer to my AI assistant regarding the specifics of how the internals work.
 ## Formal Overview (AI-assisted)
 
 Two primes `p`, `q`, possibly equal. The "if" half of § III is a known result of Jenkins and Spallone. Credits, search, and
-one exponent on which § V and a paper do not agree: `TwoPrimes.md`.
+two points in that paper to compare with §§ IV-V: `TwoPrimes.md`.
 -/
 
 set_option maxHeartbeats 400000
@@ -549,6 +549,23 @@ theorem norm_one_conj_iff_two (hpq : p ≠ q) {c : ℚ_[p]} {d : ℚ_[q]} (hc : 
   rw [hinj, hinj] at h2
   exact exists_homeo_of_orderOf_eq_two (orderOf_pos_iff.1 (hinj p a ▸ h1.orderOf_pos)) h2
 
+/-- `Statement:` in `ℚ_[p]` and in `ℚ_[q]`, `-1` has norm 1 and is not `1`, and `×(-1)` and `×(-1)` are conjugate by
+    a homeomorphism that takes `0` to `0`; any two primes. -/
+theorem neg_one_conj (p q : ℕ) [Fact p.Prime] [Fact q.Prime] :
+    ‖(-1 : ℚ_[p])‖ = 1 ∧ (-1 : ℚ_[p]) ≠ 1 ∧ ‖(-1 : ℚ_[q])‖ = 1 ∧ (-1 : ℚ_[q]) ≠ 1 ∧
+      ∃ e : ℚ_[p] ≃ₜ ℚ_[q], e 0 = 0 ∧ ∀ x, e (-1 * x) = -1 * e x := by
+  have h2 : ∀ (r : ℕ) [Fact r.Prime], orderOf (-1 : ℤ_[r]ˣ) = 2 := fun r _ =>
+    orderOf_eq_prime (by simp) fun h => by
+      have h1 : (-1 : ℤ_[r]) = 1 := by simpa using congrArg Units.val h
+      norm_num at h1
+  obtain ⟨e, he⟩ := exists_homeo_of_orderOf_eq_two (p := p) (q := q) (a := -1) (b := -1)
+    (orderOf_pos_iff.1 (by rw [h2]; norm_num)) (by rw [h2, h2])
+  have he' : ∀ x, e (-1 * x) = -1 * e x := fun x => by simpa using he x
+  refine ⟨by simp, by norm_num, by simp, by norm_num, e, ?_, he'⟩
+  have h0 := he' 0
+  rw [mul_zero, neg_one_mul] at h0
+  exact self_eq_neg.1 h0
+
 /-- `Statement:` `2` has infinite order in `ℚ_[p]`. -/
 theorem not_isOfFinOrder_two : ¬ IsOfFinOrder (2 : ℚ_[p]) := fun h => by
   obtain ⟨n, hn, h1⟩ := isOfFinOrder_iff_pow_eq_one.1 h
@@ -800,6 +817,7 @@ open ZeroParadox.TwoPrimes
 #print axioms exists_homeo_prod_zpowers
 #print axioms exists_homeo_of_orderOf_eq_two
 #print axioms norm_one_conj_iff_two
+#print axioms neg_one_conj
 #print axioms not_isOfFinOrder_two
 #print axioms tpFactPrimeFive
 #print axioms norm_two_five

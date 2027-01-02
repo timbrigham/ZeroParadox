@@ -69,8 +69,9 @@ Both are in `ZeroParadox/Multihomed/TwoPrimes.lean`: multipliers on `ℚ_[p]` an
   other way up, for every such `h`. At `π_1 = p²` and `π_2 = p` the printed exponent is 2, and no such `h` satisfies that bound near 0
   (`exponent_control_sq`). For two primes ours is `(ord π_2 log p_2) / (ord π_1 log p_1)` (`exponent_iff_two`, `log_norm_div_log_norm`). At `π_1 = 3`
   on `ℚ_3` and `π_2 = 2` on `ℚ_2` the printed exponent is 1, and no such `h` satisfies that bound near 0 (`exponent_control_three_two`). The norm and
-  `ord` are the usual ones in both (their pp. 5-6). The existence of `h`, the first part of their proposition, agrees with ours. The arXiv listing
-  shows one version, v1, and we have not located a journal version or a correction. We have not raised this with the authors.
+  `ord` are the usual ones in both (their pp. 5-6). The existence of `h`, the first part of their proposition, agrees with ours. Of the exponent
+  their proof says that it "is straightforward", and prints no calculation, so there is none to compare with ours. Read for this note: pp. 1-7 and
+  26-29 of v1, the one version in the arXiv listing. We have not located a journal version or a correction. We have not raised this with the authors.
 
 ## Sources
 
@@ -126,8 +127,9 @@ Both are in `ZeroParadox/Multihomed/TwoPrimes.lean`: multipliers on `ℚ_[p]` an
 
 ## Search
 
-Not located as of 2026-12-26: a formal proof of Proposition 7.1 or of its one-prime case. For two primes, a later search is in
-`ZeroParadox/Multihomed/TwoPrimes.md`. Searched as follows: this corpus;
+Not located as of 2026-12-26: a formal proof of Proposition 7.1 or of its one-prime case. Searched as follows: this corpus;
 the pinned Mathlib, with `exact?`; local papers; theoremsearch, informal and formal phrasings; GitHub code search for Lean,
 Rocq, Agda and Isabelle; pinned public repositories, the set.mm database of Metamath among them; Reservoir; the open web.
 LeanExplore gave no answer. A null result says nothing about what exists.
+
+For two primes, a later search is in `ZeroParadox/Multihomed/TwoPrimes.md`.

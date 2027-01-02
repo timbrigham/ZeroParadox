@@ -119,7 +119,8 @@ Axiom footprints: the `PurityCheck` section at the end of `TwoAdicBend.lean`.
   `scaleConj_two_four` recover the topological part of it on `OnePoint ℚ_[2]`, the existence of a
   conjugating homeomorphism, and not its growth bound; the first has an explicit closed-form
   conjugacy. For every prime `p = p_1 = p_2`, on `ℚ_[p]`: `contraction_conj_iff`
-  (`ZeroParadox/Multihomed/ContractingMultiplierConj.lean`). Their proof builds `h` from a homeomorphism of fundamental domains `Δ_π = {|π| < |x| ≤ 1}` (Def. 3.6, p. 7),
+  (`ZeroParadox/Multihomed/ContractingMultiplierConj.lean`); for two primes, `contraction_conj_iff_two`
+  (`ZeroParadox/Multihomed/TwoPrimes.lean`). Their proof builds `h` from a homeomorphism of fundamental domains `Δ_π = {|π| < |x| ≤ 1}` (Def. 3.6, p. 7),
   and for `π = 4` that domain is units plus twice units. Its § 7 opening (p. 26) also asserts, without proof there, that
   for `a` a primitive `k`-th root of unity, `L_a` and `L_a'` are homeomorphically equivalent iff
   `a'` is also a primitive `k`-th root of unity, so for a root of unity the order `k` is an

@@ -241,7 +241,7 @@ noncomputable def scale24Homeo : HomeoIso (scaleMotion 2) (scaleMotion 4) where
 /-- `Statement:` CONTROL, dynamical. From `scaleMotion 2` to `scaleMotion 4` a `HomeoIso` exists and
     no `LipIso` exists. `Reading:` on `ℝ` both dilations expand; that expanding dilations of `ℝ` are
     topologically conjugate is standard (Fatehi Nia and Rezaei, arXiv:1701.08495, Corollary 2).
-    The p-adic counterparts: contracting dilations of `ℚ_[p]` and `ℚ_[q]` are conjugate by a homeomorphism
+    The p-adic counterparts: nonzero contracting dilations of `ℚ_[p]` and `ℚ_[q]` are conjugate by a homeomorphism
     (`contraction_conj_iff_two`, `ZeroParadox/Multihomed/TwoPrimes.lean`; Jenkins and Spallone, arXiv:1011.2451v1,
     Proposition 7.1, p. 26). Cited, not claimed: on `ℚ₅`, multiplication by 2 and by 4 are not lipeomorphically
     equivalent (the same paper, p. 27, after Proposition 7.5). -/
