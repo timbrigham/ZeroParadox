@@ -26,10 +26,9 @@ No novelty is claimed for any of these counts. Sources says what is published, a
 - § I. Conjugacy and order in Mathlib's `PGL(2, K)` are conjugacy and order of the maps on `OnePoint K` (`isConj_mk_iff_smul`, `orderOf_mk`).
 - § II. Two matrices that are not scalar are conjugate in `GL (Fin 2) K` iff their traces and their determinants agree
   (`isConj_iff_trace_det`).
-- § III. Conjugacy of two maps, neither of them the identity.
+- § III. Conjugacy of two maps. `isConj_mk_iff` is the one statement for every pair, the identity included. For two maps other than the identity:
   - If one has nonzero trace: conjugate iff their values agree (`isConj_mk_iff_value`).
   - If both have trace `0`: conjugate iff the ratio of their determinants is a square in `K` (`isConj_mk_iff_isSquare`).
-  - `isConj_mk_iff` is the one statement for every pair.
 - §§ IV and V, orders `n > 2` with `n ≠ 0` in `K`. The value is a bijection from the classes of order `n` to the elements of `K` of the form
   `2 + z + z⁻¹`, `z` a primitive `n`-th root of unity in the algebraic closure (`bijOn_classValue`). There are `φ(n)` such `z`. Two of them give the
   same element exactly when they are equal or inverse to each other (`add_inv_eq_iff`), which is where the half comes from.
@@ -74,8 +73,7 @@ Axiom footprints: the `PurityCheck` section at the end of the Lean file.
 - `isConj_mk_iff_value` without nonzero trace: the step that divides one trace by the other to find the scalar between the two matrices.
 - `card_classesOfOrder_of_mem` without `n ≠ 0` in `K`: the step that takes a primitive `n`-th root of unity. In characteristic `p` there is none when
   `p` divides `n`.
-- `card_classesOfOrder_of_mem` without `n > 2`: at `n = 2`, the step that says maps of order `n` have nonzero trace, so that the value tells their
-  classes apart. At `n = 1`, the step that says `z` and `z⁻¹` are different.
+- `card_classesOfOrder_of_mem` at `n = 2`: the step that says maps of order `n` have nonzero trace, so that the value tells their classes apart.
 
 ## Not proved here
 
@@ -112,18 +110,26 @@ Searched 2027-01-01. A null result says nothing about what exists.
 - A. W. Bluher, "Explicit Artin maps into PGL2", arXiv:1906.08944v4, Corollary 12.8 (PDF p. 42), over every finite field: two elements of PGL2 other
   than the identity with the same nonzero `trace² / det` are conjugate.
 - Simon's Corollary 5.4, over every field of characteristic other than `2`, for semisimple elements of nonzero trace (To follow up).
+- Two maps that each fix two points of the line, and two that each fix exactly one: O. Veblen and J. W. Young, "Projective Geometry", volume I (1910),
+  § 74, Theorems 4 and 5 (pp. 208-209), on assumptions that exclude characteristic `2` (p. 205, footnote). The first two are conjugate iff their
+  characteristic throws are equal; the second two are always conjugate.
 - Order `2`, in PGL2 itself: A. Beauville, "Finite subgroups of PGL2(K)", arXiv:0909.3942v1, Theorem 4.2 (PDF p. 6), over every field of
   characteristic other than `2`: the classes correspond to `Kˣ` modulo squares, `α` going to `z ↦ α / z`. And J. Blanc, "Elements and cyclic subgroups of
   finite order of the Cremona group", arXiv:0809.4673v2, Lemma 3.2 (PDF pp. 10-11), over a field of characteristic `0` that contains all roots of unity.
-- Order `2`, characteristic other than `2`, for SL(2, k): C. Ciobotaru and A. Leitner, "Chabauty limits of groups of involutions in SL(2,F) for local fields",
-  arXiv:2208.12247v2, Theorem 3.2 (PDF p. 6), stated for involutions of SL(2, k) and credited there to A. G. Helminck and L. Wu,
+  Its parts 1 and 2 also settle the other finite orders over such a field: those elements are diagonalisable, and `diag(1, a)` and `diag(1, b)` are
+  conjugate in PGL2 iff `a = b` or `a = b⁻¹`.
+- Order `2`, characteristic other than `2`, for automorphisms of SL(2, k): C. Ciobotaru and A. Leitner, "Chabauty limits of groups of involutions in SL(2,F) for local fields",
+  arXiv:2208.12247v2, Theorem 3.2 (PDF p. 6), stated for automorphisms of SL(2, k) of order `2` and credited there to A. G. Helminck and L. Wu,
   "Classification of involutions of SL(2,k)", Communications in Algebra 30 (2002), which we have not read: two are conjugate iff their parameters are
-  in the same square class, and the classes are as many as the square classes. The first sentence of Simon's Corollary 5.4 gives the same criterion.
-- Order `2`, characteristic `2`: N. J. Schwartz, "k-involutions of SL(n,k) over fields of characteristic 2", arXiv:1510.00054v1, Theorem 3.9 and
+  in the same square class, and the classes are as many as the square classes. For PGL2, the first sentence of
+  Simon's Corollary 5.4 fits this (To follow up).
+- Order `2`, characteristic `2`, for automorphisms of SL(2, k): N. J. Schwartz, "k-involutions of SL(n,k) over fields of characteristic 2", arXiv:1510.00054v1, Theorem 3.9 and
   Corollary 3.10 (PDF p. 6): the same criterion and the same count.
 - A map and its inverse: N. Gill and A. Singh, "Real and strongly real classes in finite linear groups", arXiv:0809.4412v2, § 13.3 (PDF p. 44): for
   `q` odd, `q + 2` classes of PGL2 over the field with `q` elements are closed under inverse. That is every class, by Lemma 2.2 of Demirkiran and Nart
-  below. Over a general field we have not located a statement of `isConj_mk_inv`.
+  below. In characteristic other than `2` it follows from Theorem 17 of Veblen and Young (§ 78, pp. 223-224), by which every such map is a product of two
+  involutions: if `g = s t` with `s` and `t` their own inverses, then `s g s = t s = g⁻¹`. Over a general field we have not located a statement of
+  `isConj_mk_inv`.
 - In Lean, order `2` over a finite field of odd order: [Qiuzhen-CFSG/CFSG](https://github.com/Qiuzhen-CFSG/CFSG) at commit `0c663552`,
   `GorensteinWalter/PGL2CanonicalOuterInvolutionFusion.lean`, `pgl2_outer_involutions_conjugate_of_odd_prime_power`: the involutions outside the
   image of PSL2 are all conjugate. Read at that commit; not built.
