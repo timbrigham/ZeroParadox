@@ -93,6 +93,7 @@ Please [open an issue](https://github.com/timbrigham/ZeroParadox/issues).
 | [Milan-Rosko/Proofcase](https://github.com/Milan-Rosko/Proofcase) | [Loeb.md](/ZeroParadox/Settheory/Loeb.md) |
 | [moreisee/collatz-conjecture-lean](https://github.com/moreisee/collatz-conjecture-lean) | [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md) |
 | [MPhoenix1/synthetic-proof-theory](https://github.com/MPhoenix1/synthetic-proof-theory) | [ChoiceCannotBe.md](/ZeroParadox/Category/ChoiceCannotBe.md), [ChoicePrices.md](/ZeroParadox/Category/ChoicePrices.md) |
+| [nickgou-nuke/info-geometry-lean](https://github.com/nickgou-nuke/info-geometry-lean) | [CornerTwin.md](/ZeroParadox/Multihomed/CornerTwin.md) |
 | [nil-commits/Arithmetica4](https://github.com/nil-commits/Arithmetica4) | [WeylTwist.md](/ZeroParadox/Multihomed/WeylTwist.md) |
 | [Oichkatzelesfrettschen/gororoba-math](https://github.com/Oichkatzelesfrettschen/gororoba-math) | [WheelFrac.md](/ZeroParadox/Algebra/WheelFrac.md) |
 | [openai/math](https://github.com/openai/math) | [FairCoinLadder.md](/ZeroParadox/Information/FairCoinLadder.md), [WalshCoin.md](/ZeroParadox/Information/WalshCoin.md), [WeylTwist.md](/ZeroParadox/Multihomed/WeylTwist.md) |
